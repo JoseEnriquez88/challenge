@@ -1,0 +1,12 @@
+// Each phase adds only the tables it needs, in its own migration.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/database/generated"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
