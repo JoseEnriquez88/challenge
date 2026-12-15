@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npx --yes pnpm@12.15.0 install --frozen-lockfile --filter orbita --filter \"@orbita/web...\"",
+  "buildCommand": "pnpm_config_verify_deps_before_run=false npx --yes pnpm@12.15.0 --filter \"@orbita/web...\" build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://orbita-api-2ls1.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
