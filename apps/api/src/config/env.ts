@@ -1,16 +1,51 @@
 import { z } from 'zod';
 
-const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().positive().default(3000),
-  DATABASE_URL: z
-    .string({ error: 'es obligatoria' })
-    .regex(/^postgres(ql)?:\/\//, 'debe ser una URL de PostgreSQL'),
-  /** Number of reverse proxies in front of the API. */
-  TRUST_PROXY: z.coerce.number().int().min(0).default(0),
-  RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(100),
-  LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error', 'silent']).default('info'),
-});
+/** Only used outside production, so a local setup works without extra configuration. */
+const DEV_JWT_SECRET = 'solo-para-desarrollo-local-no-usar-en-produccion';
+const DEV_DEMO_EMAIL = 'demo@orbita.dev';
+const DEV_DEMO_PASSWORD = 'orbita-demo-2026';
+
+const envSchema = z
+  .object({
+    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    PORT: z.coerce.number().int().positive().default(3000),
+    DATABASE_URL: z
+      .string({ error: 'es obligatoria' })
+      .regex(/^postgres(ql)?:\/\//, 'debe ser una URL de PostgreSQL'),
+    /** Number of reverse proxies in front of the API. */
+    TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+    RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(100),
+    /** Login and registration, per IP. */
+    AUTH_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(5),
+    LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error', 'silent']).default('info'),
+    JWT_SECRET: z.string().min(32, 'debe tener al menos 32 caracteres').optional(),
+    DEMO_LOGIN_ENABLED: z.stringbool().optional(),
+    DEMO_USER_EMAIL: z.email().optional(),
+    DEMO_USER_PASSWORD: z.string().min(10, 'debe tener al menos 10 caracteres').optional(),
+  })
+  .superRefine((env, ctx) => {
+    if (env.NODE_ENV === 'production' && !env.JWT_SECRET) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['JWT_SECRET'],
+        message: 'es obligatoria en producción',
+      });
+    }
+  })
+  .transform((env) => {
+    const isProduction = env.NODE_ENV === 'production';
+
+    return {
+      ...env,
+      JWT_SECRET: env.JWT_SECRET ?? DEV_JWT_SECRET,
+      // In production the demo account exists only if someone configures it on purpose.
+      DEMO_LOGIN_ENABLED: env.DEMO_LOGIN_ENABLED ?? !isProduction,
+      DEMO_USER_EMAIL: (
+        env.DEMO_USER_EMAIL ?? (isProduction ? undefined : DEV_DEMO_EMAIL)
+      )?.toLowerCase(),
+      DEMO_USER_PASSWORD: env.DEMO_USER_PASSWORD ?? (isProduction ? undefined : DEV_DEMO_PASSWORD),
+    };
+  });
 
 export type Env = z.infer<typeof envSchema>;
 

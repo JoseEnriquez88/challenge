@@ -19,11 +19,13 @@
   "dependencies": {
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
+    "@nestjs/jwt": "12.0.5",
     "@nestjs/platform-express": "12.6.3",
     "@nestjs/throttler": "6.8.0",
     "@orbita/contracts": "workspace:*",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "argon2": "0.45.3",
     "helmet": "9.0.0",
     "pino": "10.4.0",
     "pino-http": "11.0.0",
