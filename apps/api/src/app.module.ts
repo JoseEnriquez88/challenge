@@ -5,6 +5,8 @@ import { AppExceptionFilter } from './common/errors/app-exception.filter.js';
 import { ConfigModule } from './config/config.module.js';
 import type { Env } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
+import { AUTH_THROTTLER, skipUnlessAuthRateLimited } from './modules/auth/auth-rate-limit.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 
 @Module({})
@@ -16,8 +18,17 @@ export class AppModule {
         ConfigModule.register(env),
         DatabaseModule,
         ThrottlerModule.forRoot({
-          throttlers: [{ ttl: 60_000, limit: env.RATE_LIMIT_PER_MINUTE }],
+          throttlers: [
+            { name: 'default', ttl: 60_000, limit: env.RATE_LIMIT_PER_MINUTE },
+            {
+              name: AUTH_THROTTLER,
+              ttl: 60_000,
+              limit: env.AUTH_RATE_LIMIT_PER_MINUTE,
+              skipIf: skipUnlessAuthRateLimited,
+            },
+          ],
         }),
+        AuthModule,
         HealthModule,
       ],
       providers: [
