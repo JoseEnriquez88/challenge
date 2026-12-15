@@ -7,12 +7,14 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { AppModule } from '../src/app.module.js';
+import { Public } from '../src/common/auth/public.decorator.js';
 import { configureApp } from '../src/app.setup.js';
 import { ZodValidationPipe } from '../src/common/pipes/zod-validation.pipe.js';
 import { loadEnv } from '../src/config/env.js';
 
 const bodySchema = z.object({ name: z.string().min(1) });
 
+@Public()
 @Controller('echo')
 class EchoController {
   @Post()
