@@ -30,5 +30,6 @@ COPY apps/api/prisma.config.ts apps/api/
 WORKDIR /app/apps/api
 USER node
 EXPOSE 3000
-# Migrations first. `exec` lets Node receive SIGTERM directly.
-CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && exec node dist/main.js"]
+# Migrations first, then the demo user (idempotent; a failure must not stop the API).
+# `exec` lets Node receive SIGTERM directly.
+CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && (node dist/database/seed.js || echo 'Seed fallido: se continua sin usuario demo') && exec node dist/main.js"]
