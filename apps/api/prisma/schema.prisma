@@ -62,8 +62,23 @@ model Image {
   keywords    String[]    @default([])
 
   collectionItems CollectionItem[]
+  enrichments     ImageEnrichment[]
 
   @@unique([source, sourceId])
+}
+
+/// Text written by the AI about an image. It depends only on the image, so users share it.
+model ImageEnrichment {
+  id            String   @id @default(uuid())
+  imageId       String
+  locale        String
+  content       Json
+  model         String
+  promptVersion String
+  createdAt     DateTime @default(now())
+  image         Image    @relation(fields: [imageId], references: [id], onDelete: Cascade)
+
+  @@unique([imageId, locale, promptVersion, model])
 }
 
 model SearchCache {

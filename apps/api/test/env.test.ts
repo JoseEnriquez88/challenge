@@ -16,6 +16,18 @@ describe('loadEnv', () => {
   });
 });
 
+describe('loadEnv: AI', () => {
+  it('uses the simulated provider by default', () => {
+    expect(loadEnv({ DATABASE_URL }).AI_PROVIDER).toBe('mock');
+  });
+
+  it('requires the key and models of a real provider', () => {
+    expect(() => loadEnv({ DATABASE_URL, AI_PROVIDER: 'openai-compatible' })).toThrow(
+      /AI_API_KEY: es obligatoria/,
+    );
+  });
+});
+
 describe('loadEnv: authentication', () => {
   it('requires a JWT secret in production', () => {
     expect(() => loadEnv({ DATABASE_URL, NODE_ENV: 'production' })).toThrow(
