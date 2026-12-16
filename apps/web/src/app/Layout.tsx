@@ -2,7 +2,10 @@ import { NavLink, Outlet } from 'react-router';
 import { AuthNav, useRestoreSession } from '../features/auth';
 import { ServerStatusNotice } from '../features/system';
 
-const LINKS = [{ to: '/', label: 'Inicio' }];
+const LINKS = [
+  { to: '/', label: 'Inicio' },
+  { to: '/explorar', label: 'Explorar' },
+];
 
 export function Layout() {
   // Recovers the session once, whichever page the visit starts on.
