@@ -54,8 +54,14 @@ export class OpenAiCompatibleProvider extends AiProvider {
     schema,
     prompt,
     images = [],
+    imageLabels = [],
   }: GenerateObjectRequest<T>): Promise<T> {
     const dataUrls = await Promise.all(images.map((url) => this.images.download(url)));
+    const imageParts = dataUrls.flatMap((url, index) => {
+      const label = imageLabels[index];
+      const image = { type: 'image_url' as const, image_url: { url } };
+      return label ? [{ type: 'text' as const, text: label }, image] : [image];
+    });
     const jsonSchema: Record<string, unknown> = { ...z.toJSONSchema(schema) };
     delete jsonSchema.$schema;
 
@@ -68,10 +74,7 @@ export class OpenAiCompatibleProvider extends AiProvider {
           messages: [
             {
               role: 'user',
-              content: [
-                { type: 'text', text: prompt },
-                ...dataUrls.map((url) => ({ type: 'image_url' as const, image_url: { url } })),
-              ],
+              content: [{ type: 'text', text: prompt }, ...imageParts],
             },
           ],
           response_format: {
