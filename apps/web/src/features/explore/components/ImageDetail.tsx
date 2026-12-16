@@ -1,11 +1,12 @@
-import { type NasaImage, ROVER_CAMERAS } from '@orbita/contracts';
+import type { NasaImage } from '@orbita/contracts';
 import type { ReactNode } from 'react';
 import { readApiProblem } from '../../../shared/api/apiProblem';
+import { useGetImageQuery } from '../../../shared/api/images';
+import { cameraName, roverName } from '../../../shared/image/describeImage';
 import { formatDate } from '../../../shared/image/formatDate';
 import { SafeImage } from '../../../shared/image/SafeImage';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Skeleton } from '../../../shared/ui/Skeleton';
-import { useGetImageQuery } from '../api';
 
 interface ImageDetailProps {
   id: string;
@@ -39,15 +40,11 @@ interface DetailProps {
 }
 
 function Detail({ image, actions, panel }: DetailProps) {
-  const camera = image.rover
-    ? (ROVER_CAMERAS[image.rover].find((item) => item.id === image.camera)?.name ?? image.camera)
-    : image.camera;
-
   const metadata = [
     ['Fecha', image.takenAt && formatDate(image.takenAt)],
     ['Misión', image.mission],
-    ['Rover', image.rover && (image.rover === 'curiosity' ? 'Curiosity' : 'Perseverance')],
-    ['Cámara', camera],
+    ['Rover', roverName(image)],
+    ['Cámara', cameraName(image)],
     ['Sol', image.sol?.toString()],
     ['Crédito', image.credit],
     ['Identificador', image.sourceId],
