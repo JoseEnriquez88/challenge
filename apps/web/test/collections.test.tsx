@@ -61,7 +61,9 @@ function renderPage(page: ReactNode, path = '/', pattern = '/') {
 
 async function openPicker() {
   server.use(
-    http.get('*/api/images/*', () => HttpResponse.json(image)),
+    // The detail page also asks for the AI context, which nobody has generated here.
+    http.get('*/api/images/:id/enrichment', () => new HttpResponse(null, { status: 404 })),
+    http.get('*/api/images/:id', () => HttpResponse.json(image)),
     http.get('*/api/collections', () =>
       list([collection('c1', 'Marte'), collection('c2', 'Favoritas')]),
     ),

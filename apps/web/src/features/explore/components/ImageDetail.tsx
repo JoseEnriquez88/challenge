@@ -10,9 +10,11 @@ import { useGetImageQuery } from '../api';
 interface ImageDetailProps {
   id: string;
   renderActions?: (image: NasaImage) => ReactNode;
+  /** Shown under the NASA data, as its own block. */
+  renderPanel?: (image: NasaImage) => ReactNode;
 }
 
-export function ImageDetail({ id, renderActions }: ImageDetailProps) {
+export function ImageDetail({ id, renderActions, renderPanel }: ImageDetailProps) {
   const { currentData, isError, error, refetch } = useGetImageQuery(id);
 
   return (
@@ -23,12 +25,20 @@ export function ImageDetail({ id, renderActions }: ImageDetailProps) {
       onRetry={() => void refetch()}
       loading={<Skeleton className="h-96 w-full" />}
     >
-      {(image) => <Detail image={image} actions={renderActions?.(image)} />}
+      {(image) => (
+        <Detail image={image} actions={renderActions?.(image)} panel={renderPanel?.(image)} />
+      )}
     </AsyncContent>
   );
 }
 
-function Detail({ image, actions }: { image: NasaImage; actions?: ReactNode }) {
+interface DetailProps {
+  image: NasaImage;
+  actions?: ReactNode;
+  panel?: ReactNode;
+}
+
+function Detail({ image, actions, panel }: DetailProps) {
   const camera = image.rover
     ? (ROVER_CAMERAS[image.rover].find((item) => item.id === image.camera)?.name ?? image.camera)
     : image.camera;
@@ -71,6 +81,7 @@ function Detail({ image, actions }: { image: NasaImage; actions?: ReactNode }) {
         >
           Ver la imagen original
         </a>
+        {panel}
       </div>
     </article>
   );
