@@ -133,6 +133,8 @@ export const imageSchema = z.object({
   originalUrl: z.string(),
   credit: z.string().nullable(),
   keywords: z.array(z.string()),
+  /** The user's collections that hold this image. Only present when there is a session. */
+  collectionIds: z.array(z.string()).optional(),
 });
 
 export const imageSearchResponseSchema = z.object({

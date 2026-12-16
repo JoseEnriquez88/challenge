@@ -24,25 +24,29 @@ export class JwtAuthGuard implements CanActivate {
       context.getClass(),
     ]);
 
-    if (isPublic) return true;
-
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
-    const token = BEARER.exec(request.headers.authorization ?? '')?.[1];
+    const userId = await this.readUserId(request.headers.authorization);
 
-    if (!token) throw unauthenticated();
+    // On a public route a missing or expired token is just an anonymous visit.
+    if (userId) request.user = { id: userId };
+    else if (!isPublic) throw unauthenticated();
+
+    return true;
+  }
+
+  private async readUserId(authorization = ''): Promise<string | null> {
+    const token = BEARER.exec(authorization)?.[1];
+    if (!token) return null;
 
     try {
       const payload = await this.jwt.verifyAsync<{ sub?: unknown }>(token, {
         algorithms: ['HS256'],
       });
 
-      if (typeof payload.sub !== 'string') throw unauthenticated();
-      request.user = { id: payload.sub };
+      return typeof payload.sub === 'string' ? payload.sub : null;
     } catch {
-      throw unauthenticated();
+      return null;
     }
-
-    return true;
   }
 }
 

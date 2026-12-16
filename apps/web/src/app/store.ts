@@ -5,6 +5,7 @@ import {
   type SessionState,
   sessionEnded,
   sessionReducer,
+  sessionStarted,
 } from '../shared/session/sessionSlice';
 
 /** A factory, so each test gets an empty store. */
@@ -17,6 +18,17 @@ export function makeStore(preloadedSession?: SessionState) {
     effect: (_action, api) => {
       const before = api.getOriginalState() as SessionRootState;
       if (before.session.status === 'authenticated') api.dispatch(baseApi.util.resetApiState());
+    },
+  });
+
+  // Images read before signing in do not say in which collections they are: ask again.
+  listener.startListening({
+    actionCreator: sessionStarted,
+    effect: (_action, api) => {
+      const before = api.getOriginalState() as SessionRootState;
+      if (before.session.status !== 'authenticated') {
+        api.dispatch(baseApi.util.invalidateTags(['Image']));
+      }
     },
   });
 

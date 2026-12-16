@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router';
 import { ImageDetail } from '../features/explore';
+import { SaveImageAction } from './SaveImageAction';
 
 export default function ImagePage() {
   const { id = '' } = useParams();
@@ -10,7 +11,7 @@ export default function ImagePage() {
       <Link to={`/explorar${state?.search ?? ''}`} className="text-accent self-start">
         ← Volver a explorar
       </Link>
-      <ImageDetail id={id} />
+      <ImageDetail id={id} renderActions={(image) => <SaveImageAction image={image} />} />
     </div>
   );
 }
