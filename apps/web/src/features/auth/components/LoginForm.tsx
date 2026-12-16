@@ -1,35 +1,13 @@
-import { type FormEvent, useState } from 'react';
-import { loginRequestSchema } from '@orbita/contracts';
-import { readApiProblem } from '../../../shared/api/apiProblem';
-import { useSchemaForm } from '../../../shared/hooks/useSchemaForm';
 import { Button } from '../../../shared/ui/Button';
 import { Input } from '../../../shared/ui/Input';
-import { useLoginMutation } from '../api';
+import { useLoginForm } from '../hooks/useLoginForm';
 import { DemoLoginButton } from './DemoLoginButton';
 
 export function LoginForm() {
-  const form = useSchemaForm(loginRequestSchema, { email: '', password: '' });
-  const [login, { isLoading }] = useLoginMutation();
-  const [formError, setFormError] = useState<string | null>(null);
-
-  async function onSubmit(event: FormEvent) {
-    event.preventDefault();
-    setFormError(null);
-
-    const values = form.validate();
-    if (!values) return;
-
-    try {
-      await login(values).unwrap();
-    } catch (error) {
-      const problem = readApiProblem(error);
-      form.setFieldErrors(problem.fields);
-      setFormError(problem.message);
-    }
-  }
+  const { formError, setFormError, submit, isLoading, ...form } = useLoginForm();
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <Input
         label="Email"
         type="email"

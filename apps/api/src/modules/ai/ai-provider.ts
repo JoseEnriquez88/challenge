@@ -9,6 +9,8 @@ export interface GenerateObjectRequest<T> {
   prompt: string;
   /** Public image URLs. The provider decides whether it needs to download them. */
   images?: string[];
+  /** Text placed right before each image, in the same order, so the model can tell them apart. */
+  imageLabels?: string[];
   /** What the simulated provider answers. It must satisfy `schema`. */
   example: T;
 }

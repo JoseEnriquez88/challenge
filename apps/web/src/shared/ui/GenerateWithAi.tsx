@@ -1,25 +1,29 @@
-import { Button } from '../../../shared/ui/Button';
-import { Spinner } from '../../../shared/ui/Spinner';
+import { Button } from './Button';
+import { Spinner } from './Spinner';
 
-interface GenerateEnrichmentProps {
+interface GenerateWithAiProps {
+  label: string;
+  busyLabel: string;
+  busyHint: string;
   isGenerating: boolean;
   errorMessage?: string;
   onGenerate: () => void;
 }
 
 /** Generating is always a click, never automatic: it spends a limited quota. */
-export function GenerateEnrichment({
+export function GenerateWithAi({
+  label,
+  busyLabel,
+  busyHint,
   isGenerating,
   errorMessage,
   onGenerate,
-}: GenerateEnrichmentProps) {
+}: GenerateWithAiProps) {
   if (isGenerating) {
     return (
       <div className="flex flex-col items-center gap-1">
-        <Spinner label="Generando contexto" />
-        <p className="text-muted text-sm">
-          La IA está mirando la imagen. Puede tardar varios segundos.
-        </p>
+        <Spinner label={busyLabel} />
+        <p className="text-muted text-sm">{busyHint}</p>
       </div>
     );
   }
@@ -31,7 +35,7 @@ export function GenerateEnrichment({
           {errorMessage}
         </p>
       )}
-      <Button onClick={onGenerate}>{errorMessage ? 'Reintentar' : 'Generar contexto'}</Button>
+      <Button onClick={onGenerate}>{errorMessage ? 'Reintentar' : label}</Button>
     </div>
   );
 }

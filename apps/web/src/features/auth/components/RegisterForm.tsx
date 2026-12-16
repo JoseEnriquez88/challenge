@@ -1,34 +1,13 @@
-import { type FormEvent, useState } from 'react';
-import { PASSWORD_MIN_LENGTH, registerRequestSchema } from '@orbita/contracts';
-import { readApiProblem } from '../../../shared/api/apiProblem';
-import { useSchemaForm } from '../../../shared/hooks/useSchemaForm';
+import { PASSWORD_MIN_LENGTH } from '@orbita/contracts';
 import { Button } from '../../../shared/ui/Button';
 import { Input } from '../../../shared/ui/Input';
-import { useRegisterMutation } from '../api';
+import { useRegisterForm } from '../hooks/useRegisterForm';
 
 export function RegisterForm() {
-  const form = useSchemaForm(registerRequestSchema, { displayName: '', email: '', password: '' });
-  const [register, { isLoading }] = useRegisterMutation();
-  const [formError, setFormError] = useState<string | null>(null);
-
-  async function onSubmit(event: FormEvent) {
-    event.preventDefault();
-    setFormError(null);
-
-    const values = form.validate();
-    if (!values) return;
-
-    try {
-      await register(values).unwrap();
-    } catch (error) {
-      const problem = readApiProblem(error);
-      form.setFieldErrors(problem.fields);
-      setFormError(problem.message);
-    }
-  }
+  const { formError, submit, isLoading, ...form } = useRegisterForm();
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <Input
         label="Nombre visible"
         autoComplete="nickname"

@@ -1,10 +1,8 @@
 import {
   type ImageFiltersResponse,
   imageFiltersResponseSchema,
-  imageSchema,
   type ImageSearchResponse,
   imageSearchResponseSchema,
-  type NasaImage,
 } from '@orbita/contracts';
 import { baseApi } from '../../shared/api/baseApi';
 
@@ -20,11 +18,6 @@ export const exploreApi = baseApi.injectEndpoints({
       providesTags: (result) =>
         result?.items.map((image) => ({ type: 'Image' as const, id: image.id })) ?? [],
     }),
-    getImage: build.query<NasaImage, string>({
-      query: (id) => `images/${encodeURIComponent(id)}`,
-      transformResponse: (response) => imageSchema.parse(response),
-      providesTags: (_result, _error, id) => [{ type: 'Image', id }],
-    }),
     getImageFilters: build.query<ImageFiltersResponse, void>({
       query: () => 'images/filters',
       transformResponse: (response) => imageFiltersResponseSchema.parse(response),
@@ -32,4 +25,4 @@ export const exploreApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useSearchImagesQuery, useGetImageQuery, useGetImageFiltersQuery } = exploreApi;
+export const { useSearchImagesQuery, useGetImageFiltersQuery } = exploreApi;
