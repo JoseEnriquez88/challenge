@@ -1,4 +1,5 @@
 import { Link, useLocation, useParams } from 'react-router';
+import { CompareToggle } from '../features/comparison';
 import { ImageDetail } from '../features/explore';
 import { ImageContext } from './ImageContext';
 import { SaveImageAction } from './SaveImageAction';
@@ -14,7 +15,12 @@ export default function ImagePage() {
       </Link>
       <ImageDetail
         id={id}
-        renderActions={(image) => <SaveImageAction image={image} />}
+        renderActions={(image) => (
+          <>
+            <SaveImageAction image={image} />
+            <CompareToggle image={image} />
+          </>
+        )}
         renderPanel={(image) => <ImageContext imageId={image.id} />}
       />
     </div>

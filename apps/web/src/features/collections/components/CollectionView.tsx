@@ -1,4 +1,4 @@
-import type { CollectionDetail } from '@orbita/contracts';
+import type { CollectionDetail, NasaImage } from '@orbita/contracts';
 import { type ReactNode, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { readApiProblem } from '../../../shared/api/apiProblem';
@@ -13,7 +13,13 @@ import { CollectionItemControls } from './CollectionItemControls';
 import { DeleteCollectionDialog } from './DeleteCollectionDialog';
 import { EditCollectionDialog } from './EditCollectionDialog';
 
-export function CollectionView({ id }: { id: string }) {
+interface CollectionViewProps {
+  id: string;
+  /** Actions the page offers over each image, apart from the collection ones. */
+  renderActions?: (image: NasaImage) => ReactNode;
+}
+
+export function CollectionView({ id, renderActions }: CollectionViewProps) {
   const { currentData, isError, error, refetch } = useGetCollectionQuery(id);
 
   return (
@@ -26,7 +32,7 @@ export function CollectionView({ id }: { id: string }) {
       {(collection) => (
         <>
           <Header collection={collection} />
-          <Items collection={collection} />
+          <Items collection={collection} renderActions={renderActions} />
         </>
       )}
     </AsyncContent>
@@ -77,7 +83,13 @@ function Header({ collection }: { collection: CollectionDetail }) {
   );
 }
 
-function Items({ collection }: { collection: CollectionDetail }) {
+function Items({
+  collection,
+  renderActions,
+}: {
+  collection: CollectionDetail;
+  renderActions?: (image: NasaImage) => ReactNode;
+}) {
   const { move, saveNote, remove } = useCollectionItems(collection.id);
 
   if (collection.items.length === 0) {
@@ -97,13 +109,16 @@ function Items({ collection }: { collection: CollectionDetail }) {
           <ImageCard
             image={item.image}
             actions={
-              <CollectionItemControls
-                item={item}
-                total={collection.items.length}
-                onMove={(position) => move(item.image.id, position)}
-                onSaveNote={(note) => saveNote(item.image.id, note)}
-                onRemove={() => remove(item.image.id)}
-              />
+              <div className="flex w-full flex-col gap-2">
+                {renderActions?.(item.image)}
+                <CollectionItemControls
+                  item={item}
+                  total={collection.items.length}
+                  onMove={(position) => move(item.image.id, position)}
+                  onSaveNote={(note) => saveNote(item.image.id, note)}
+                  onRemove={() => remove(item.image.id)}
+                />
+              </div>
             }
           />
         </li>

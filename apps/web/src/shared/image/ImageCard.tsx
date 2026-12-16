@@ -30,7 +30,7 @@ export function ImageCard({ image, linkState, actions }: ImageCardProps) {
           </span>
         </span>
       </Link>
-      {actions && <div className="flex gap-2 p-3 pt-0">{actions}</div>}
+      {actions && <div className="flex flex-wrap gap-2 p-3 pt-0">{actions}</div>}
     </article>
   );
 }

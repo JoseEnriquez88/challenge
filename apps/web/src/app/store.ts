@@ -1,4 +1,5 @@
 import { configureStore, createListenerMiddleware } from '@reduxjs/toolkit';
+import { compareTrayReducer } from '../features/comparison';
 import { baseApi } from '../shared/api/baseApi';
 import {
   type SessionRootState,
@@ -33,7 +34,11 @@ export function makeStore(preloadedSession?: SessionState) {
   });
 
   return configureStore({
-    reducer: { [baseApi.reducerPath]: baseApi.reducer, session: sessionReducer },
+    reducer: {
+      [baseApi.reducerPath]: baseApi.reducer,
+      session: sessionReducer,
+      compareTray: compareTrayReducer,
+    },
     preloadedState: preloadedSession && { session: preloadedSession },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware().prepend(listener.middleware).concat(baseApi.middleware),
