@@ -5,6 +5,7 @@ import { ServerStatusNotice } from '../features/system';
 const LINKS = [
   { to: '/', label: 'Inicio' },
   { to: '/explorar', label: 'Explorar' },
+  { to: '/colecciones', label: 'Colecciones' },
 ];
 
 export function Layout() {

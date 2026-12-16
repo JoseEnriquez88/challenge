@@ -4,4 +4,4 @@ export { LoginForm } from './components/LoginForm';
 export { RegisterForm } from './components/RegisterForm';
 export { RequireAuth } from './components/RequireAuth';
 export { useRestoreSession, useSession } from './hooks/useSession';
-export { withNext } from './lib/redirect';
+export { loginPath, withNext } from './lib/redirect';
