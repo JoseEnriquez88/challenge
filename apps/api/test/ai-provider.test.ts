@@ -22,6 +22,7 @@ function providerAnswering(...responses: Response[]) {
       baseURL: 'https://ai.example.com/v1',
       model: 'model',
       embeddingModel: 'embedding',
+      reasoningEffort: 'low',
       fetch: network,
     },
     new ImageDownloader(network),
@@ -29,6 +30,17 @@ function providerAnswering(...responses: Response[]) {
 
   return { provider, network };
 }
+
+describe('OpenAiCompatibleProvider: request', () => {
+  it('asks for the configured reasoning effort', async () => {
+    const { provider, network } = providerAnswering(completion('{"answer":"ok"}'));
+
+    await provider.generateObject(request);
+
+    const body = network.mock.calls[0]?.[1]?.body;
+    expect(JSON.parse(String(body))).toMatchObject({ reasoning_effort: 'low' });
+  });
+});
 
 describe('OpenAiCompatibleProvider: validation', () => {
   it('asks again when the answer does not match the schema', async () => {

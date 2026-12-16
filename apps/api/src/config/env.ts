@@ -30,6 +30,11 @@ const envSchema = z
     AI_API_KEY: z.string().optional(),
     AI_MODEL: z.string().optional(),
     AI_EMBEDDING_MODEL: z.string().optional(),
+    /**
+     * How much the model thinks before answering. More takes longer and can pass the
+     * timeout. Empty leaves it out, for models that do not accept it.
+     */
+    AI_REASONING_EFFORT: z.enum(['', 'minimal', 'low', 'medium', 'high']).default('low'),
     /** AI generations, per user. */
     AI_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(10),
     AI_DAILY_LIMIT: z.coerce.number().int().positive().default(50),
