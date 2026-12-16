@@ -7,14 +7,17 @@ import type {
 } from '@orbita/contracts';
 import { SingleFlight } from '../../common/async/single-flight.js';
 import { AppError } from '../../common/errors/app-error.js';
+import { MembershipService } from '../collections/membership/membership.service.js';
 import { buildFilters, MISSIONS } from './images.catalog.js';
 import { toPublicImage } from './images.mapper.js';
-import { ImagesRepository, type SearchCacheRecord } from './images.repository.js';
+import { type ImageRecord, ImagesRepository, type SearchCacheRecord } from './images.repository.js';
 import { searchCacheKey } from './search-cache-key.js';
 import { CuriositySource } from './sources/curiosity.source.js';
 import { ImageLibrarySource } from './sources/image-library.source.js';
 import type { ImageSource, NewImage } from './sources/image-source.js';
 import { PerseveranceSource } from './sources/perseverance.source.js';
+
+export type { ImageRecord };
 
 const HOUR_MS = 60 * 60 * 1000;
 const LIBRARY_TTL_MS = 24 * HOUR_MS;
@@ -30,9 +33,19 @@ export class ImagesService {
     private readonly library: ImageLibrarySource,
     private readonly curiosity: CuriositySource,
     private readonly perseverance: PerseveranceSource,
+    private readonly membership: MembershipService,
   ) {}
 
-  async search(query: ImageSearchQuery): Promise<ImageSearchResponse> {
+  /** With a user, each image says which of their collections hold it. */
+  async search(query: ImageSearchQuery, userId?: string): Promise<ImageSearchResponse> {
+    const response = await this.searchShared(query);
+    if (!userId) return response;
+
+    return { ...response, items: await this.membership.annotate(userId, response.items) };
+  }
+
+  /** The part that is the same for everyone, and the only one that is cached. */
+  private async searchShared(query: ImageSearchQuery): Promise<ImageSearchResponse> {
     this.assertKnownMission(query.mission);
 
     const key = searchCacheKey(query);
@@ -49,11 +62,20 @@ export class ImagesService {
     }
   }
 
-  async getById(id: string): Promise<NasaImage> {
-    const image = await this.repository.findById(id);
-    if (!image) throw new AppError('NOT_FOUND', 'La imagen no existe');
+  async getById(id: string, userId?: string): Promise<NasaImage> {
+    const record = await this.repository.findById(id);
+    if (!record) throw new AppError('NOT_FOUND', 'La imagen no existe');
 
-    return toPublicImage(image);
+    const image = toPublicImage(record);
+    if (!userId) return image;
+
+    const [annotated] = await this.membership.annotate(userId, [image]);
+    return annotated ?? image;
+  }
+
+  /** The public shape of an image another module has read. */
+  present(record: ImageRecord): NasaImage {
+    return toPublicImage(record);
   }
 
   getFilters(): ImageFiltersResponse {
