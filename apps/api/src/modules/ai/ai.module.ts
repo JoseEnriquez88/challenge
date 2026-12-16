@@ -17,6 +17,7 @@ function createAiProvider(env: Env): AiProvider {
       baseURL: env.AI_BASE_URL!,
       model: env.AI_MODEL!,
       embeddingModel: env.AI_EMBEDDING_MODEL!,
+      reasoningEffort: env.AI_REASONING_EFFORT || undefined,
     },
     new ImageDownloader(),
   );
