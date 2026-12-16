@@ -36,3 +36,39 @@ model RefreshToken {
   @@index([userId])
   @@index([familyId])
 }
+
+enum ImageSource {
+  LIBRARY
+  MARS_RAW
+}
+
+/// Metadata of the images seen in searches. Only URLs are stored, never files.
+model Image {
+  id          String      @id @default(uuid())
+  source      ImageSource
+  sourceId    String
+  title       String
+  description String?
+  takenAt     DateTime?
+  mission     String?
+  rover       String?
+  camera      String?
+  sol         Int?
+  thumbUrl    String
+  mediumUrl   String
+  originalUrl String
+  credit      String?
+  keywords    String[]    @default([])
+
+  @@unique([source, sourceId])
+}
+
+model SearchCache {
+  key       String   @id
+  imageIds  String[] @default([])
+  total     Int
+  fetchedAt DateTime
+  expiresAt DateTime
+
+  @@index([fetchedAt])
+}
