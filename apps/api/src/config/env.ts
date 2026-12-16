@@ -24,6 +24,15 @@ const envSchema = z
     DEMO_LOGIN_ENABLED: z.stringbool().optional(),
     DEMO_USER_EMAIL: z.email().optional(),
     DEMO_USER_PASSWORD: z.string().min(10, 'debe tener al menos 10 caracteres').optional(),
+    /** `mock` answers example texts, without a key or network. */
+    AI_PROVIDER: z.enum(['mock', 'openai-compatible']).default('mock'),
+    AI_BASE_URL: z.string().optional(),
+    AI_API_KEY: z.string().optional(),
+    AI_MODEL: z.string().optional(),
+    AI_EMBEDDING_MODEL: z.string().optional(),
+    /** AI generations, per user. */
+    AI_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(10),
+    AI_DAILY_LIMIT: z.coerce.number().int().positive().default(50),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === 'production' && !env.JWT_SECRET) {
@@ -32,6 +41,17 @@ const envSchema = z
         path: ['JWT_SECRET'],
         message: 'es obligatoria en producción',
       });
+    }
+    if (env.AI_PROVIDER === 'openai-compatible') {
+      for (const name of ['AI_BASE_URL', 'AI_API_KEY', 'AI_MODEL', 'AI_EMBEDDING_MODEL'] as const) {
+        if (!env[name]) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [name],
+            message: 'es obligatoria con AI_PROVIDER=openai-compatible',
+          });
+        }
+      }
     }
   })
   .transform((env) => {
