@@ -13,6 +13,7 @@ export interface OpenAiCompatibleOptions {
   baseURL: string;
   model: string;
   embeddingModel: string;
+  reasoningEffort?: 'minimal' | 'low' | 'medium' | 'high';
   /** Replaced in tests. */
   fetch?: typeof fetch;
 }
@@ -26,6 +27,7 @@ interface Usage {
 export class OpenAiCompatibleProvider extends AiProvider {
   readonly model: string;
   private readonly embeddingModel: string;
+  private readonly reasoningEffort: OpenAiCompatibleOptions['reasoningEffort'];
   private readonly client: OpenAI;
   private readonly logger = new Logger(OpenAiCompatibleProvider.name);
 
@@ -36,6 +38,7 @@ export class OpenAiCompatibleProvider extends AiProvider {
     super();
     this.model = options.model;
     this.embeddingModel = options.embeddingModel;
+    this.reasoningEffort = options.reasoningEffort;
     this.client = new OpenAI({
       apiKey: options.apiKey,
       baseURL: options.baseURL,
@@ -61,6 +64,7 @@ export class OpenAiCompatibleProvider extends AiProvider {
       const completion = await this.call(this.model, () =>
         this.client.chat.completions.create({
           model: this.model,
+          reasoning_effort: this.reasoningEffort,
           messages: [
             {
               role: 'user',

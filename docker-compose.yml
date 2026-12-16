@@ -36,6 +36,8 @@ services:
       AI_API_KEY: ${AI_API_KEY:-}
       AI_MODEL: ${AI_MODEL:-}
       AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-}
+      # Without the colon, so an empty value stays empty.
+      AI_REASONING_EFFORT: ${AI_REASONING_EFFORT-low}
       # Local use only. Production values live in the Render panel.
       JWT_SECRET: solo-para-docker-local-no-usar-en-produccion
       DEMO_LOGIN_ENABLED: 'true'
