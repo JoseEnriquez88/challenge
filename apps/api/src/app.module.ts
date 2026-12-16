@@ -8,6 +8,8 @@ import { DatabaseModule } from './database/database.module.js';
 import { AUTH_THROTTLER, skipUnlessAuthRateLimited } from './modules/auth/auth-rate-limit.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { HealthModule } from './modules/health/health.module.js';
+import { NASA_THROTTLER, skipUnlessNasaRateLimited } from './modules/images/images-rate-limit.js';
+import { ImagesModule } from './modules/images/images.module.js';
 
 @Module({})
 export class AppModule {
@@ -26,10 +28,17 @@ export class AppModule {
               limit: env.AUTH_RATE_LIMIT_PER_MINUTE,
               skipIf: skipUnlessAuthRateLimited,
             },
+            {
+              name: NASA_THROTTLER,
+              ttl: 60_000,
+              limit: env.NASA_RATE_LIMIT_PER_MINUTE,
+              skipIf: skipUnlessNasaRateLimited,
+            },
           ],
         }),
         AuthModule,
         HealthModule,
+        ImagesModule,
       ],
       providers: [
         { provide: APP_FILTER, useClass: AppExceptionFilter },

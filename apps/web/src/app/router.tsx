@@ -18,6 +18,14 @@ export const router = createBrowserRouter([
             lazy: async () => ({ Component: (await import('../pages/HomePage')).default }),
           },
           {
+            path: 'explorar',
+            lazy: async () => ({ Component: (await import('../pages/ExplorePage')).default }),
+          },
+          {
+            path: 'imagenes/:id',
+            lazy: async () => ({ Component: (await import('../pages/ImagePage')).default }),
+          },
+          {
             // Login and registration are not for someone who is already signed in.
             Component: GuestOnly,
             children: [

@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { ApiStatusCard } from '../features/system';
 
 export default function HomePage() {
@@ -8,6 +9,9 @@ export default function HomePage() {
         <p className="text-muted mt-2 max-w-prose">
           Explorá, coleccioná y entendé las imágenes de la NASA.
         </p>
+        <Link to="/explorar" className="text-accent mt-3 inline-block underline">
+          Explorar las imágenes
+        </Link>
       </header>
       <ApiStatusCard />
     </div>
