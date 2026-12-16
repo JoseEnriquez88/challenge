@@ -32,6 +32,10 @@ services:
       # Nginx is the only proxy in front of the API.
       TRUST_PROXY: '1'
       AI_PROVIDER: ${AI_PROVIDER:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-}
       # Local use only. Production values live in the Render panel.
       JWT_SECRET: solo-para-docker-local-no-usar-en-produccion
       DEMO_LOGIN_ENABLED: 'true'

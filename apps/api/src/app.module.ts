@@ -8,6 +8,7 @@ import { DatabaseModule } from './database/database.module.js';
 import { AUTH_THROTTLER, skipUnlessAuthRateLimited } from './modules/auth/auth-rate-limit.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { CollectionsModule } from './modules/collections/collections.module.js';
+import { EnrichmentModule } from './modules/enrichment/enrichment.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { NASA_THROTTLER, skipUnlessNasaRateLimited } from './modules/images/images-rate-limit.js';
 import { ImagesModule } from './modules/images/images.module.js';
@@ -41,6 +42,7 @@ export class AppModule {
         HealthModule,
         ImagesModule,
         CollectionsModule,
+        EnrichmentModule,
       ],
       providers: [
         { provide: APP_FILTER, useClass: AppExceptionFilter },
