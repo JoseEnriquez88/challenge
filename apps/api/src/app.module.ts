@@ -7,6 +7,7 @@ import type { Env } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
 import { AUTH_THROTTLER, skipUnlessAuthRateLimited } from './modules/auth/auth-rate-limit.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { CollectionsModule } from './modules/collections/collections.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { NASA_THROTTLER, skipUnlessNasaRateLimited } from './modules/images/images-rate-limit.js';
 import { ImagesModule } from './modules/images/images.module.js';
@@ -39,6 +40,7 @@ export class AppModule {
         AuthModule,
         HealthModule,
         ImagesModule,
+        CollectionsModule,
       ],
       providers: [
         { provide: APP_FILTER, useClass: AppExceptionFilter },

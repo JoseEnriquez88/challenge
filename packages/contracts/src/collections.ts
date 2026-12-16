@@ -1,0 +1,93 @@
+import { z } from 'zod';
+import { imageSchema } from './images.js';
+
+export const MAX_COLLECTIONS_PER_USER = 50;
+export const MAX_IMAGES_PER_COLLECTION = 200;
+export const COLLECTION_NAME_MAX_LENGTH = 80;
+export const COLLECTION_DESCRIPTION_MAX_LENGTH = 500;
+export const NOTE_MAX_LENGTH = 500;
+
+const nameSchema = z
+  .string()
+  .trim()
+  .min(1, 'Ingresá un nombre')
+  .max(
+    COLLECTION_NAME_MAX_LENGTH,
+    `El nombre admite hasta ${COLLECTION_NAME_MAX_LENGTH} caracteres`,
+  );
+
+const descriptionSchema = z
+  .string()
+  .trim()
+  .max(
+    COLLECTION_DESCRIPTION_MAX_LENGTH,
+    `La descripción admite hasta ${COLLECTION_DESCRIPTION_MAX_LENGTH} caracteres`,
+  );
+
+export const createCollectionRequestSchema = z.strictObject({
+  name: nameSchema,
+  description: descriptionSchema,
+});
+
+export const updateCollectionRequestSchema = createCollectionRequestSchema
+  .partial()
+  .refine((body) => Object.keys(body).length > 0, 'No hay nada para cambiar');
+
+export const addCollectionItemRequestSchema = z.strictObject({
+  imageId: z.string().min(1).max(100),
+});
+
+export const updateCollectionItemRequestSchema = z
+  .strictObject({
+    note: z
+      .string()
+      .trim()
+      .max(NOTE_MAX_LENGTH, `La nota admite hasta ${NOTE_MAX_LENGTH} caracteres`)
+      .optional(),
+    /** Zero-based place inside the collection. */
+    position: z.number().int().min(0).optional(),
+  })
+  .refine((body) => Object.keys(body).length > 0, 'No hay nada para cambiar');
+
+const collectionFields = {
+  id: z.string(),
+  name: z.string(),
+  description: z.string(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+};
+
+export const collectionSummarySchema = z.object({
+  ...collectionFields,
+  imageCount: z.number().int(),
+  /** Up to four, in the order of the collection. */
+  thumbnails: z.array(z.string()),
+});
+
+export const collectionListResponseSchema = z.object({
+  items: z.array(collectionSummarySchema),
+  page: z.number().int(),
+  pageSize: z.number().int(),
+  total: z.number().int(),
+});
+
+export const collectionItemSchema = z.object({
+  image: imageSchema,
+  note: z.string(),
+  position: z.number().int(),
+  addedAt: z.iso.datetime(),
+});
+
+export const collectionDetailSchema = z.object({
+  ...collectionFields,
+  items: z.array(collectionItemSchema),
+});
+
+export type CreateCollectionRequest = z.infer<typeof createCollectionRequestSchema>;
+export type UpdateCollectionRequest = z.infer<typeof updateCollectionRequestSchema>;
+export type AddCollectionItemRequest = z.infer<typeof addCollectionItemRequestSchema>;
+export type UpdateCollectionItemRequest = z.infer<typeof updateCollectionItemRequestSchema>;
+export type CollectionSummary = z.infer<typeof collectionSummarySchema>;
+export type CollectionListResponse = z.infer<typeof collectionListResponseSchema>;
+export type CollectionItem = z.infer<typeof collectionItemSchema>;
+export type CollectionDetail = z.infer<typeof collectionDetailSchema>;

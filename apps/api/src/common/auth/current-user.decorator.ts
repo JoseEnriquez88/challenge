@@ -14,3 +14,9 @@ export const CurrentUser = createParamDecorator(
     return user;
   },
 );
+
+/** For public routes that answer more to someone with a session. */
+export const OptionalUser = createParamDecorator(
+  (_data: unknown, context: ExecutionContext): AuthUser | undefined =>
+    context.switchToHttp().getRequest<AuthenticatedRequest>().user,
+);
