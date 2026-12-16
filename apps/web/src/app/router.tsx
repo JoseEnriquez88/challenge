@@ -26,6 +26,10 @@ export const router = createBrowserRouter([
             lazy: async () => ({ Component: (await import('../pages/ImagePage')).default }),
           },
           {
+            path: 'comparar',
+            lazy: async () => ({ Component: (await import('../pages/ComparePage')).default }),
+          },
+          {
             // Login and registration are not for someone who is already signed in.
             Component: GuestOnly,
             children: [

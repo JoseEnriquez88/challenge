@@ -81,6 +81,19 @@ model ImageEnrichment {
   @@unique([imageId, locale, promptVersion, model])
 }
 
+/// Comparative analysis of a set of images. Like enrichments, users share it.
+model Comparison {
+  id            String   @id @default(uuid())
+  /// Sorted image ids joined by commas: the order of the request does not matter.
+  imageSetKey   String
+  content       Json
+  model         String
+  promptVersion String
+  createdAt     DateTime @default(now())
+
+  @@unique([imageSetKey, promptVersion, model])
+}
+
 model SearchCache {
   key       String   @id
   imageIds  String[] @default([])

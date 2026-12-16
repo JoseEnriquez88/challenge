@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
-import { Button } from '../../../shared/ui/Button';
+import { Button, LinkButton } from '../../../shared/ui/Button';
 import { Dialog } from '../../../shared/ui/Dialog';
 import { CollectionPicker } from './CollectionPicker';
 
@@ -22,12 +21,9 @@ export function SaveToCollectionButton({
 
   if (loginHref) {
     return (
-      <Link
-        to={loginHref}
-        className="rounded-card border-line bg-surface text-ink hover:border-accent inline-flex min-h-11 items-center justify-center border px-4 font-medium"
-      >
+      <LinkButton to={loginHref} variant="secondary">
         Guardar
-      </Link>
+      </LinkButton>
     );
   }
 

@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router';
 import { AuthNav, useRestoreSession } from '../features/auth';
+import { CompareTray } from '../features/comparison';
 import { ServerStatusNotice } from '../features/system';
 
 const LINKS = [
@@ -47,6 +48,7 @@ export function Layout() {
         <ServerStatusNotice />
         <Outlet />
       </main>
+      <CompareTray />
     </div>
   );
 }
