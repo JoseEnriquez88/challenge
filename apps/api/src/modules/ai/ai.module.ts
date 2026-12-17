@@ -24,7 +24,12 @@ export function createAiProvider(env: Env): AiProvider {
 }
 
 @Module({
-  providers: [{ provide: AiProvider, inject: [ENV], useFactory: createAiProvider }, AiUsageLimiter],
-  exports: [AiProvider, AiUsageLimiter],
+  providers: [
+    { provide: AiProvider, inject: [ENV], useFactory: createAiProvider },
+    { provide: ImageDownloader, useFactory: () => new ImageDownloader() },
+    AiUsageLimiter,
+  ],
+  // The downloader is also used to draw the exported PDF.
+  exports: [AiProvider, AiUsageLimiter, ImageDownloader],
 })
 export class AiModule {}

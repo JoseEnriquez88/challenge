@@ -25,10 +25,17 @@ export class EnrichmentService {
   async find(imageId: string): Promise<ImageEnrichment> {
     await this.images.getById(imageId);
 
-    const saved = await this.repository.find(this.keyFor(imageId));
+    const saved = await this.findSaved(imageId);
     if (!saved) throw new AppError('NOT_FOUND', 'Todavía no hay contexto para esta imagen');
 
-    return toPublicEnrichment(saved);
+    return saved;
+  }
+
+  /** What is already generated, without ever calling the provider. */
+  async findSaved(imageId: string): Promise<ImageEnrichment | null> {
+    const saved = await this.repository.find(this.keyFor(imageId));
+
+    return saved && toPublicEnrichment(saved);
   }
 
   /** Returns the saved result, or asks the provider once for all simultaneous requests. */
