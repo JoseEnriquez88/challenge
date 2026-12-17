@@ -1,11 +1,16 @@
+import type { NasaImage } from '@orbita/contracts';
 import { Link, useParams } from 'react-router';
 import { CollectionView } from '../features/collections';
 import { CompareToggle } from '../features/comparison';
 import { TagFilter, useTagFilter } from '../features/tags';
+import { TimelineView, useViewMode, ViewToggle } from '../features/timeline';
+
+const compare = (image: NasaImage) => <CompareToggle image={image} />;
 
 export default function CollectionPage() {
   const { id = '' } = useParams();
   const { selected, toggle, clear } = useTagFilter();
+  const { view, setView } = useViewMode();
 
   return (
     <div className="flex flex-col gap-4">
@@ -16,7 +21,13 @@ export default function CollectionPage() {
       <CollectionView
         id={id}
         tagIds={selected}
-        renderActions={(image) => <CompareToggle image={image} />}
+        renderActions={compare}
+        toolbar={<ViewToggle view={view} onChange={setView} />}
+        content={
+          view === 'timeline' ? (
+            <TimelineView collectionId={id} tagIds={selected} renderActions={compare} />
+          ) : undefined
+        }
       />
     </div>
   );

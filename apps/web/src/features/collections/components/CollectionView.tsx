@@ -19,9 +19,19 @@ interface CollectionViewProps {
   tagIds?: string[];
   /** Actions the page offers over each image, apart from the collection ones. */
   renderActions?: (image: NasaImage) => ReactNode;
+  /** Slot between the header and the images. */
+  toolbar?: ReactNode;
+  /** Shown in place of the grid, when the page offers another way to see the images. */
+  content?: ReactNode;
 }
 
-export function CollectionView({ id, tagIds = [], renderActions }: CollectionViewProps) {
+export function CollectionView({
+  id,
+  tagIds = [],
+  renderActions,
+  toolbar,
+  content,
+}: CollectionViewProps) {
   const { currentData, isError, error, refetch } = useGetCollectionQuery({ id, tagIds });
 
   return (
@@ -34,11 +44,14 @@ export function CollectionView({ id, tagIds = [], renderActions }: CollectionVie
       {(collection) => (
         <>
           <Header collection={collection} />
-          <Items
-            collection={collection}
-            filtered={tagIds.length > 0}
-            renderActions={renderActions}
-          />
+          {toolbar}
+          {content ?? (
+            <Items
+              collection={collection}
+              filtered={tagIds.length > 0}
+              renderActions={renderActions}
+            />
+          )}
         </>
       )}
     </AsyncContent>
