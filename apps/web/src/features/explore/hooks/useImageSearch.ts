@@ -1,4 +1,3 @@
-import type { SearchMode } from '@orbita/contracts';
 import type { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 import { useEffect, useRef } from 'react';
 import { useDispatch } from 'react-redux';
@@ -24,7 +23,6 @@ export function useImageSearch() {
     retry: () => void request.refetch(),
     setFilters: (changes: FilterChanges, options?: { replace?: boolean }) =>
       setParams((current) => applyFilters(current, changes), options),
-    setMode: (mode: SearchMode) => setParams(mode === 'mars' ? { mode } : {}),
     clearFilters: () => setParams(state.mode === 'mars' ? { mode: state.mode } : {}),
     setPage: (page: number) =>
       setParams((current) => {
