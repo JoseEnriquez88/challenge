@@ -1,6 +1,9 @@
-import { tagSlug } from '@orbita/contracts';
+import { MIN_EXHIBITION_IMAGES, publishExhibitionRequestSchema, tagSlug } from '@orbita/contracts';
 import { argon2id, hash } from 'argon2';
 import { type Env, loadEnv } from '../config/env.js';
+import { buildContent } from '../modules/exhibitions/exhibition-content.js';
+import { ExhibitionsRepository } from '../modules/exhibitions/exhibitions.repository.js';
+import { toPublicImage } from '../modules/images/images.mapper.js';
 import { ImagesRepository } from '../modules/images/images.repository.js';
 import { CATALOG_PATH, readCatalog } from '../modules/semantic-search/catalog/catalog-file.js';
 import { loadCatalog } from '../modules/semantic-search/catalog/load-catalog.js';
@@ -8,6 +11,7 @@ import { SemanticSearchRepository } from '../modules/semantic-search/semantic-se
 import type { PrismaClient } from './generated/client.js';
 import { PrismaService } from './prisma.service.js';
 import { DEMO_COLLECTIONS } from './seed-collections.js';
+import { DEMO_EXHIBITION } from './seed-exhibition.js';
 
 // The seed must be idempotent: use upsert, never a blind insert.
 const env = loadEnv(process.env);
@@ -20,7 +24,7 @@ try {
   await prisma.$disconnect();
 }
 
-async function seedDemoUser(prisma: PrismaClient, env: Env): Promise<void> {
+async function seedDemoUser(prisma: PrismaService, env: Env): Promise<void> {
   const { DEMO_USER_EMAIL: email, DEMO_USER_PASSWORD: password } = env;
 
   if (!email || !password) {
@@ -39,6 +43,7 @@ async function seedDemoUser(prisma: PrismaClient, env: Env): Promise<void> {
 
   await seedCollections(prisma, user.id);
   await seedTags(prisma, user.id);
+  await seedExhibition(prisma, user.id);
 
   console.log(`Seed: usuario demo listo (${email}).`);
 }
@@ -71,6 +76,37 @@ async function seedTags(prisma: PrismaClient, userId: string): Promise<void> {
       }
     }
   }
+}
+
+/** Publishes it once. An exhibition that already exists is left alone. */
+async function seedExhibition(prisma: PrismaService, userId: string): Promise<void> {
+  const { collectionName, slug, title, introduction, texts } = DEMO_EXHIBITION;
+  const collection = await prisma.collection.findUnique({
+    where: { userId_name: { userId, name: collectionName } },
+    include: { items: { orderBy: { position: 'asc' }, include: { image: true } } },
+  });
+  if (!collection) return;
+
+  const exhibitions = new ExhibitionsRepository(prisma);
+  if (await exhibitions.findOwn(userId, collection.id)) return;
+
+  // Whoever uses the demo may have changed the images: only the ones with a text go in.
+  const images = collection.items.filter((item) => texts[item.image.sourceId] !== undefined);
+  if (images.length < MIN_EXHIBITION_IMAGES) return;
+
+  // The hand-written texts follow the same rules as the ones of a person.
+  const request = publishExhibitionRequestSchema.parse({
+    title,
+    introduction,
+    aiAssisted: false,
+    items: images.map((item) => ({ imageId: item.imageId, text: texts[item.image.sourceId] })),
+  });
+  const content = buildContent(
+    request,
+    // The database keeps the rover as free text; the contract narrows it.
+    images.map((item) => toPublicImage(item.image as Parameters<typeof toPublicImage>[0])),
+  );
+  if (content) await exhibitions.publish(userId, collection.id, slug, content);
 }
 
 /** The images the semantic search can find, with their vectors already calculated. */
