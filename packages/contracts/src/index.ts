@@ -7,3 +7,4 @@ export * from './health.js';
 export * from './images.js';
 export * from './semantic.js';
 export * from './tags.js';
+export * from './timeline.js';
