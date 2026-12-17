@@ -2,6 +2,7 @@ import type { NasaImage } from '@orbita/contracts';
 import { Link, useParams } from 'react-router';
 import { CollectionView } from '../features/collections';
 import { CompareToggle } from '../features/comparison';
+import { ExportButton } from '../features/export';
 import { TagFilter, useTagFilter } from '../features/tags';
 import { TimelineView, useViewMode, ViewToggle } from '../features/timeline';
 
@@ -22,6 +23,9 @@ export default function CollectionPage() {
         id={id}
         tagIds={selected}
         renderActions={compare}
+        renderHeaderActions={(collection) => (
+          <ExportButton collectionId={collection.id} imageCount={collection.imageCount} />
+        )}
         toolbar={<ViewToggle view={view} onChange={setView} />}
         content={
           view === 'timeline' ? (
