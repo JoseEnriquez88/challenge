@@ -6,6 +6,7 @@ import type {
 } from '../../src/modules/collections/collections.repository.js';
 import type { Membership } from '../../src/modules/collections/membership/membership.repository.js';
 import type { InMemoryImagesRepository } from './in-memory-images.repository.js';
+import type { InMemoryTagsRepository } from './in-memory-tags.repository.js';
 
 interface Item {
   imageId: string;
@@ -27,7 +28,10 @@ export class InMemoryCollectionsRepository {
   readonly rows: Row[] = [];
   private nextId = 0;
 
-  constructor(private readonly images: InMemoryImagesRepository) {}
+  constructor(
+    private readonly images: InMemoryImagesRepository,
+    private readonly tags?: InMemoryTagsRepository,
+  ) {}
 
   list(userId: string): Promise<CollectionSummaryRecord[]> {
     const own = this.rows.filter((row) => row.userId === userId).reverse();
@@ -39,18 +43,20 @@ export class InMemoryCollectionsRepository {
     return Promise.resolve(row ? this.summary(row) : null);
   }
 
-  findDetail(userId: string, id: string): Promise<CollectionDetailRecord | null> {
+  findDetail(userId: string, id: string, tagIds: string[]): Promise<CollectionDetailRecord | null> {
     const row = this.own(userId, id);
     if (!row) return Promise.resolve(null);
 
-    const items = row.items.map(({ imageId, note, addedAt }, position) => ({
-      image: this.images.images.get(imageId)!,
-      note,
-      position,
-      addedAt,
-    }));
+    const items = row.items
+      .map(({ imageId, note, addedAt }, position) => ({
+        image: this.images.images.get(imageId)!,
+        note,
+        position,
+        addedAt,
+      }))
+      .filter((item) => tagIds.every((tagId) => this.tags?.has(userId, item.image.id, tagId)));
 
-    return Promise.resolve({ ...row, items });
+    return Promise.resolve({ ...row, items, imageCount: row.items.length });
   }
 
   create(

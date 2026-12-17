@@ -14,6 +14,7 @@ import { HealthModule } from './modules/health/health.module.js';
 import { NASA_THROTTLER, skipUnlessNasaRateLimited } from './modules/images/images-rate-limit.js';
 import { ImagesModule } from './modules/images/images.module.js';
 import { SemanticSearchModule } from './modules/semantic-search/semantic-search.module.js';
+import { TagsModule } from './modules/tags/tags.module.js';
 
 @Module({})
 export class AppModule {
@@ -48,6 +49,7 @@ export class AppModule {
         CollectionsModule,
         EnrichmentModule,
         ComparisonsModule,
+        TagsModule,
       ],
       providers: [
         { provide: APP_FILTER, useClass: AppExceptionFilter },

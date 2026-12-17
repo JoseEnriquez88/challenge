@@ -17,6 +17,7 @@ export type CollectionSummaryRecord = CollectionRecord & {
 };
 
 export type CollectionDetailRecord = CollectionRecord & {
+  imageCount: number;
   items: { image: ImageRecord; note: string; position: number; addedAt: Date }[];
 };
 
@@ -69,13 +70,30 @@ export class CollectionsRepository {
     return row && toSummary(row);
   }
 
-  async findDetail(userId: string, id: string): Promise<CollectionDetailRecord | null> {
+  async findDetail(
+    userId: string,
+    id: string,
+    tagIds: string[],
+  ): Promise<CollectionDetailRecord | null> {
     const row = await this.prisma.collection.findFirst({
       where: { id, userId },
-      include: { items: { orderBy: { position: 'asc' }, include: { image: true } } },
+      include: {
+        _count: { select: { items: true } },
+        items: {
+          // One condition per tag, so an image needs all of them. Only the owner's tags count.
+          where: {
+            AND: tagIds.map((tagId) => ({ image: { tags: { some: { tagId, tag: { userId } } } } })),
+          },
+          orderBy: { position: 'asc' },
+          include: { image: true },
+        },
+      },
     });
+    if (!row) return null;
 
-    return row as CollectionDetailRecord | null;
+    const { _count, ...collection } = row;
+    // The database keeps the rover as free text; the contract narrows it.
+    return { ...collection, imageCount: _count.items } as CollectionDetailRecord;
   }
 
   async create(

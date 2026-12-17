@@ -35,8 +35,9 @@ export class CollectionsService {
     };
   }
 
-  async getById(userId: string, id: string): Promise<CollectionDetail> {
-    const collection = await this.repository.findDetail(userId, id);
+  /** With tags, only the images that have all of them. */
+  async getById(userId: string, id: string, tagIds: string[]): Promise<CollectionDetail> {
+    const collection = await this.repository.findDetail(userId, id, tagIds);
     if (!collection) throw notFound();
 
     return toPublicDetail(collection, (image) => this.images.present(image));
