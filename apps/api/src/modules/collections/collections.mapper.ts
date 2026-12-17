@@ -22,6 +22,7 @@ export function toPublicDetail(
 ): CollectionDetail {
   return {
     ...toPublicCollection(record),
+    imageCount: record.imageCount,
     items: record.items.map((item) => ({
       image: presentImage(item.image),
       note: item.note,

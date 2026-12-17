@@ -14,6 +14,15 @@ import { type CachePatch, patchImageMembership } from '../../shared/api/imageMem
 const LIST = { type: 'Collection' as const, id: 'LIST' };
 const one = (id: string) => ({ type: 'Collection' as const, id });
 
+interface CollectionRef {
+  id: string;
+  /** The images must have all of them. Empty shows the whole collection. */
+  tagIds: string[];
+}
+
+/** Changing the items patches the unfiltered answer: a filtered one is just read again. */
+const whole = (id: string): CollectionRef => ({ id, tagIds: [] });
+
 interface ItemRef {
   collectionId: string;
   imageId: string;
@@ -30,10 +39,14 @@ const queries = baseApi.injectEndpoints({
       transformResponse: (response) => collectionListResponseSchema.parse(response),
       providesTags: [LIST],
     }),
-    getCollection: build.query<CollectionDetail, string>({
-      query: (id) => `collections/${encodeURIComponent(id)}`,
+    getCollection: build.query<CollectionDetail, CollectionRef>({
+      query: ({ id, tagIds }) => ({
+        url: `collections/${encodeURIComponent(id)}`,
+        params: new URLSearchParams(tagIds.map((tagId) => ['tag', tagId])),
+      }),
       transformResponse: (response) => collectionDetailSchema.parse(response),
-      providesTags: (_result, _error, id) => [one(id)],
+      providesTags: (_result, _error, { id, tagIds }) =>
+        tagIds.length > 0 ? [one(id), 'Tag'] : [one(id)],
     }),
   }),
 });
@@ -106,8 +119,9 @@ const mutations = queries.injectEndpoints({
           ...patchImageMembership(api.dispatch, api.getState(), imageId, collectionId, false),
           api.dispatch(patchCount(collectionId, -1)),
           api.dispatch(
-            queries.util.updateQueryData('getCollection', collectionId, (draft) => {
+            queries.util.updateQueryData('getCollection', whole(collectionId), (draft) => {
               draft.items = draft.items.filter((item) => item.image.id !== imageId);
+              draft.imageCount = draft.items.length;
             }),
           ),
         ]);
@@ -122,7 +136,7 @@ const mutations = queries.injectEndpoints({
       }),
       async onQueryStarted({ collectionId, imageId, note, position }, api) {
         const patch = api.dispatch(
-          queries.util.updateQueryData('getCollection', collectionId, (draft) => {
+          queries.util.updateQueryData('getCollection', whole(collectionId), (draft) => {
             const index = draft.items.findIndex((item) => item.image.id === imageId);
             const item = draft.items[index];
             if (!item) return;

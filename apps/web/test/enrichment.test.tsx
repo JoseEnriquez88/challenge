@@ -65,6 +65,8 @@ const generateButton = () => screen.findByRole('button', { name: 'Generar contex
 beforeEach(() => {
   server.use(
     http.get('*/api/images/:id', () => HttpResponse.json(image)),
+    http.get('*/api/images/:id/tags', () => HttpResponse.json({ items: [] })),
+    http.get('*/api/tags', () => HttpResponse.json({ items: [], page: 1, pageSize: 0, total: 0 })),
     http.get('*/api/collections', () =>
       HttpResponse.json({ items: [], page: 1, pageSize: 50, total: 0 }),
     ),

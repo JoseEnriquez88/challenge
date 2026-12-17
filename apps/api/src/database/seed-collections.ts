@@ -37,6 +37,8 @@ export const DEMO_COLLECTIONS = [
     name: 'Nebulosas del Hubble',
     description: 'Nubes de gas y polvo vistas por el telescopio Hubble.',
     note: 'La nebulosa de la Laguna.',
+    // One list per image, in the same order.
+    tags: [['Nebulosa', 'Favoritas'], ['Nebulosa'], ['Nebulosa', 'Anillo']],
     images: [
       toImage({
         ...hubble,
@@ -60,6 +62,7 @@ export const DEMO_COLLECTIONS = [
     name: 'Marte con Curiosity',
     description: 'La llegada del rover y sus primeras vistas del suelo marciano.',
     note: 'Grava junto al lugar de aterrizaje.',
+    tags: [['Suelo marciano', 'Favoritas'], ['Aterrizaje'], ['Aterrizaje', 'Favoritas']],
     images: [
       toImage({
         ...curiosity,

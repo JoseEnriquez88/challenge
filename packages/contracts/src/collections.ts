@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { imageSchema } from './images.js';
+import { MAX_TAGS_PER_IMAGE } from './tags.js';
 
 export const MAX_COLLECTIONS_PER_USER = 50;
 export const MAX_IMAGES_PER_COLLECTION = 200;
@@ -78,8 +79,19 @@ export const collectionItemSchema = z.object({
   addedAt: z.iso.datetime(),
 });
 
+/** Query of `GET /collections/:id`: with several `tag`, an image needs all of them. */
+export const collectionDetailQuerySchema = z.strictObject({
+  tag: z
+    .union([z.string(), z.array(z.string())])
+    .default([])
+    .transform((value) => [value].flat())
+    .pipe(z.array(z.string().min(1).max(100)).max(MAX_TAGS_PER_IMAGE)),
+});
+
 export const collectionDetailSchema = z.object({
   ...collectionFields,
+  /** All the images of the collection, even when `items` is filtered by tags. */
+  imageCount: z.number().int(),
   items: z.array(collectionItemSchema),
 });
 
@@ -87,6 +99,7 @@ export type CreateCollectionRequest = z.infer<typeof createCollectionRequestSche
 export type UpdateCollectionRequest = z.infer<typeof updateCollectionRequestSchema>;
 export type AddCollectionItemRequest = z.infer<typeof addCollectionItemRequestSchema>;
 export type UpdateCollectionItemRequest = z.infer<typeof updateCollectionItemRequestSchema>;
+export type CollectionDetailQuery = z.infer<typeof collectionDetailQuerySchema>;
 export type CollectionSummary = z.infer<typeof collectionSummarySchema>;
 export type CollectionListResponse = z.infer<typeof collectionListResponseSchema>;
 export type CollectionItem = z.infer<typeof collectionItemSchema>;
