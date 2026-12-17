@@ -5,7 +5,10 @@ import { baseQueryWithReauth } from './baseQuery';
 export const baseApi = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithReauth,
-  /** `Image` is shared: explore reads images and collections changes which ones hold them. */
-  tagTypes: ['Image', 'Collection'],
+  /**
+   * `Image` is shared: explore reads images and collections changes which ones hold them.
+   * `Tag` is shared too: a filtered collection changes when the tags do.
+   */
+  tagTypes: ['Image', 'Collection', 'Tag'],
   endpoints: () => ({}),
 });

@@ -63,6 +63,9 @@ async function openPicker() {
   server.use(
     // The detail page also asks for the AI context, which nobody has generated here.
     http.get('*/api/images/:id/enrichment', () => new HttpResponse(null, { status: 404 })),
+    // And for the tags of the image, which has none.
+    http.get('*/api/images/:id/tags', () => HttpResponse.json({ items: [] })),
+    http.get('*/api/tags', () => list([])),
     http.get('*/api/images/:id', () => HttpResponse.json(image)),
     http.get('*/api/collections', () =>
       list([collection('c1', 'Marte'), collection('c2', 'Favoritas')]),

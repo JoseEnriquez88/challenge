@@ -58,6 +58,10 @@ export const router = createBrowserRouter([
                 }),
               },
               {
+                path: 'etiquetas',
+                lazy: async () => ({ Component: (await import('../pages/TagsPage')).default }),
+              },
+              {
                 path: 'colecciones/:id',
                 lazy: async () => ({
                   Component: (await import('../pages/CollectionPage')).default,
