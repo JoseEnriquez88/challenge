@@ -30,7 +30,7 @@ export default defineConfig([
   },
   // Later blocks override earlier ones for the files they match.
   {
-    files: ['apps/api/src/**/*.ts'],
+    files: ['apps/api/src/**/*.{ts,tsx}'],
     rules: restrictImports(aiSdk, prismaClient),
   },
   {

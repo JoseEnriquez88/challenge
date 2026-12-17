@@ -19,6 +19,8 @@ const envSchema = z
     AUTH_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(5),
     /** Image searches, per IP. */
     NASA_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(30),
+    /** PDF exports, per user. */
+    EXPORT_RATE_LIMIT_PER_HOUR: z.coerce.number().int().positive().default(5),
     LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error', 'silent']).default('info'),
     JWT_SECRET: z.string().min(32, 'debe tener al menos 32 caracteres').optional(),
     DEMO_LOGIN_ENABLED: z.stringbool().optional(),

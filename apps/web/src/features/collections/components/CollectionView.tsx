@@ -19,6 +19,8 @@ interface CollectionViewProps {
   tagIds?: string[];
   /** Actions the page offers over each image, apart from the collection ones. */
   renderActions?: (image: NasaImage) => ReactNode;
+  /** Actions the page offers over the whole collection, next to edit and delete. */
+  renderHeaderActions?: (collection: CollectionDetail) => ReactNode;
   /** Slot between the header and the images. */
   toolbar?: ReactNode;
   /** Shown in place of the grid, when the page offers another way to see the images. */
@@ -29,6 +31,7 @@ export function CollectionView({
   id,
   tagIds = [],
   renderActions,
+  renderHeaderActions,
   toolbar,
   content,
 }: CollectionViewProps) {
@@ -43,7 +46,7 @@ export function CollectionView({
     >
       {(collection) => (
         <>
-          <Header collection={collection} />
+          <Header collection={collection} actions={renderHeaderActions?.(collection)} />
           {toolbar}
           {content ?? (
             <Items
@@ -58,7 +61,7 @@ export function CollectionView({
   );
 }
 
-function Header({ collection }: { collection: CollectionDetail }) {
+function Header({ collection, actions }: { collection: CollectionDetail; actions?: ReactNode }) {
   const [dialog, setDialog] = useState<'edit' | 'delete' | null>(null);
   const [updateCollection] = useUpdateCollectionMutation();
   const navigate = useNavigate();
@@ -77,6 +80,7 @@ function Header({ collection }: { collection: CollectionDetail }) {
         <Button variant="secondary" onClick={() => setDialog('delete')}>
           Eliminar
         </Button>
+        {actions}
       </div>
 
       <EditCollectionDialog

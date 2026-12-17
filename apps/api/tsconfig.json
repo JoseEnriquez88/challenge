@@ -4,6 +4,7 @@
     "rootDir": ".",
     "outDir": "dist",
     "types": ["node"],
+    "jsx": "react-jsx",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "sourceMap": true

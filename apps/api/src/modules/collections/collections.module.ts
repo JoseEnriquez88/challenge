@@ -9,5 +9,6 @@ import { CollectionEventsModule } from './events/collection-events.module.js';
   imports: [ImagesModule, CollectionEventsModule],
   controllers: [CollectionsController],
   providers: [CollectionsService, CollectionsRepository],
+  exports: [CollectionsService],
 })
 export class CollectionsModule {}

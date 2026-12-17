@@ -3,6 +3,7 @@ import {
   type FetchArgs,
   fetchBaseQuery,
   type FetchBaseQueryError,
+  type FetchBaseQueryMeta,
 } from '@reduxjs/toolkit/query/react';
 import { isExpired } from '../session/isExpired';
 import { refreshSession } from '../session/refreshSession';
@@ -31,7 +32,9 @@ function isAuthRoute(args: string | FetchArgs): boolean {
 export const baseQueryWithReauth: BaseQueryFn<
   string | FetchArgs,
   unknown,
-  FetchBaseQueryError
+  FetchBaseQueryError,
+  object,
+  FetchBaseQueryMeta
 > = async (args, api, extraOptions) => {
   // Public routes never answer 401: they would treat an expired token as an anonymous visit.
   const current = selectAccessToken(api.getState() as SessionRootState);
