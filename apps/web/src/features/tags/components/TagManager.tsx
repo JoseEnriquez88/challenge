@@ -2,6 +2,7 @@ import { type Tag, updateTagRequestSchema } from '@orbita/contracts';
 import { type FormEvent, useState } from 'react';
 import { readApiProblem } from '../../../shared/api/apiProblem';
 import { useSchemaForm } from '../../../shared/hooks/useSchemaForm';
+import { imagesLabel } from '../../../shared/image/imagesLabel';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Button } from '../../../shared/ui/Button';
 import { Dialog } from '../../../shared/ui/Dialog';
@@ -39,7 +40,7 @@ export function TagManager() {
               >
                 <span className="min-w-0 flex-1 break-all">{tag.name}</span>
                 <span className="text-muted text-sm">
-                  {tag.count === 1 ? '1 imagen' : `${tag.count} imágenes`}
+                  {imagesLabel(tag.count)}
                 </span>
                 <Button
                   variant="secondary"

@@ -1,9 +1,9 @@
 import { readApiProblem } from '../../../shared/api/apiProblem';
+import { imagesLabel } from '../../../shared/image/imagesLabel';
 import { Button } from '../../../shared/ui/Button';
 import { Dialog } from '../../../shared/ui/Dialog';
 import { useToast } from '../../../shared/ui/Toast';
 import { useDeleteCollectionMutation } from '../api';
-import { imagesLabel } from '../lib/imagesLabel';
 
 interface DeleteCollectionDialogProps {
   open: boolean;
