@@ -5,7 +5,7 @@ import { ImageTags } from '../features/tags';
 
 /** Joins the session with what the detail page shows under the NASA data. */
 export function ImageContext({ imageId }: { imageId: string }) {
-  const { status } = useSession();
+  const { status, retryRestore } = useSession();
   const location = useLocation();
 
   return (
@@ -18,6 +18,7 @@ export function ImageContext({ imageId }: { imageId: string }) {
           status === 'anonymous' ? loginPath(location.pathname + location.search) : undefined
         }
         ready={status === 'authenticated'}
+        onRetrySession={status === 'unavailable' ? retryRestore : undefined}
       />
     </>
   );

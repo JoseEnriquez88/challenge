@@ -7,7 +7,7 @@ import { EmptyState } from '../shared/ui/EmptyState';
 export default function ComparePage() {
   const [params] = useSearchParams();
   const location = useLocation();
-  const { status } = useSession();
+  const { status, retryRestore } = useSession();
   const ids = parseComparedIds(params.get('ids'));
 
   return (
@@ -20,6 +20,7 @@ export default function ComparePage() {
             status === 'anonymous' ? loginPath(location.pathname + location.search) : undefined
           }
           ready={status === 'authenticated'}
+          onRetrySession={status === 'unavailable' ? retryRestore : undefined}
         />
       ) : (
         <EmptyState

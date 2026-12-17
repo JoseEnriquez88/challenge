@@ -1,6 +1,7 @@
 import { AI_DISCLAIMER } from '@orbita/contracts';
 import { type ReactNode, useId } from 'react';
 import { Link } from 'react-router';
+import { ErrorState } from './ErrorState';
 import { Spinner } from './Spinner';
 
 export interface AiPanelSession {
@@ -8,6 +9,8 @@ export interface AiPanelSession {
   loginHref?: string;
   /** False while the session is being recovered. */
   ready: boolean;
+  /** Set when the session could not be checked: offers to try again. */
+  onRetrySession?: () => void;
 }
 
 interface AiPanelProps extends AiPanelSession {
@@ -17,7 +20,14 @@ interface AiPanelProps extends AiPanelSession {
 }
 
 /** Frame of everything an AI writes: the same warning and the same session rules. */
-export function AiPanel({ title, loginLabel, loginHref, ready, children }: AiPanelProps) {
+export function AiPanel({
+  title,
+  loginLabel,
+  loginHref,
+  ready,
+  onRetrySession,
+  children,
+}: AiPanelProps) {
   const titleId = useId();
 
   return (
@@ -35,6 +45,8 @@ export function AiPanel({ title, loginLabel, loginHref, ready, children }: AiPan
         <Link to={loginHref} className="text-accent underline">
           {loginLabel}
         </Link>
+      ) : onRetrySession ? (
+        <ErrorState message="No pudimos comprobar tu sesión." onRetry={onRetrySession} />
       ) : ready ? (
         children
       ) : (
