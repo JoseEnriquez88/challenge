@@ -39,9 +39,7 @@ export function TagManager() {
                 className="rounded-card border-line bg-surface flex flex-wrap items-center gap-3 border p-3"
               >
                 <span className="min-w-0 flex-1 break-all">{tag.name}</span>
-                <span className="text-muted text-sm">
-                  {imagesLabel(tag.count)}
-                </span>
+                <span className="text-muted text-sm">{imagesLabel(tag.count)}</span>
                 <Button
                   variant="secondary"
                   aria-label={`Renombrar ${tag.name}`}
