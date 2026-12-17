@@ -68,7 +68,10 @@ function Region({ toasts }: { toasts: Toast[] }) {
   return (
     <div role="status" className="fixed inset-x-4 bottom-4 flex flex-col items-center gap-2">
       {toasts.map((toast) => (
-        <p key={toast.id} className="rounded-card border-accent bg-surface text-ink border px-4 py-3">
+        <p
+          key={toast.id}
+          className="rounded-card border-accent bg-surface text-ink border px-4 py-3"
+        >
           {toast.message}
         </p>
       ))}

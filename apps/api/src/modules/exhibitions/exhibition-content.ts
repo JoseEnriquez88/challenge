@@ -10,9 +10,7 @@ export const exhibitionContentSchema = z.object({
   title: z.string(),
   introduction: z.string(),
   aiAssisted: z.boolean(),
-  items: z.array(
-    z.object({ imageId: z.string(), text: z.string(), image: exhibitionImageSchema }),
-  ),
+  items: z.array(z.object({ imageId: z.string(), text: z.string(), image: exhibitionImageSchema })),
 });
 
 export type ExhibitionContent = z.infer<typeof exhibitionContentSchema>;

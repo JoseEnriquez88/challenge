@@ -9,8 +9,7 @@ import {
 } from '@orbita/contracts';
 import { baseApi } from '../../shared/api/baseApi';
 
-const url = (collectionId: string) =>
-  `collections/${encodeURIComponent(collectionId)}/exhibition`;
+const url = (collectionId: string) => `collections/${encodeURIComponent(collectionId)}/exhibition`;
 
 const exhibitionApi = baseApi.injectEndpoints({
   endpoints: (build) => ({

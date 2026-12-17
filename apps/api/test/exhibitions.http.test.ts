@@ -53,8 +53,7 @@ function api(token?: string) {
 
   return {
     get: (url: string) => auth(request(server).get(`/api/${url}`)),
-    post: (url: string, body: object = {}) =>
-      auth(request(server).post(`/api/${url}`)).send(body),
+    post: (url: string, body: object = {}) => auth(request(server).post(`/api/${url}`)).send(body),
     patch: (url: string, body: object) => auth(request(server).patch(`/api/${url}`)).send(body),
     delete: (url: string) => auth(request(server).delete(`/api/${url}`)),
   };

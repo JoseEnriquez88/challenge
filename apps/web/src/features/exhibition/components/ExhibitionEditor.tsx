@@ -70,8 +70,8 @@ function Workspace({
         <>
           <div className="flex flex-col gap-2">
             <p className="text-muted text-sm">
-              Podés escribir todo a mano o pedir una propuesta, que reemplaza lo escrito. A la IA
-              se le envían el nombre de la colección y los datos de NASA. Tus notas no se envían.
+              Podés escribir todo a mano o pedir una propuesta, que reemplaza lo escrito. A la IA se
+              le envían el nombre de la colección y los datos de NASA. Tus notas no se envían.
             </p>
             <GenerateWithAi
               label="Proponer con IA"

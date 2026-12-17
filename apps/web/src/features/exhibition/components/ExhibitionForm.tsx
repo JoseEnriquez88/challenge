@@ -11,7 +11,14 @@ import type { ExhibitionEditorState } from '../hooks/useExhibitionEditor';
 
 type ExhibitionFormProps = Pick<
   ExhibitionEditorState,
-  'title' | 'introduction' | 'items' | 'errors' | 'setTitle' | 'setIntroduction' | 'setText' | 'move'
+  | 'title'
+  | 'introduction'
+  | 'items'
+  | 'errors'
+  | 'setTitle'
+  | 'setIntroduction'
+  | 'setText'
+  | 'move'
 >;
 
 export function ExhibitionForm({

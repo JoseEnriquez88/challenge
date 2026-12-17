@@ -42,8 +42,8 @@ export default function HomePage() {
           Explorá, coleccioná y entendé las imágenes de la NASA
         </h1>
         <p className="text-muted max-w-prose">
-          Órbita reúne las fotografías públicas de NASA para que armes tus propias colecciones y
-          las conviertas en exhibiciones. Para buscar no hace falta una cuenta.
+          Órbita reúne las fotografías públicas de NASA para que armes tus propias colecciones y las
+          conviertas en exhibiciones. Para buscar no hace falta una cuenta.
         </p>
         <form
           role="search"
