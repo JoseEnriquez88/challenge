@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import type { AuthConfig, LoginRequest, PublicUser, RegisterRequest } from '@orbita/contracts';
+import { unauthenticated } from '../../common/auth/unauthenticated.js';
 import { AppError } from '../../common/errors/app-error.js';
 import { ENV, type Env } from '../../config/env.js';
 import { REFRESH_GRACE_MS } from './auth.constants.js';
@@ -156,8 +157,4 @@ export class AuthService {
       },
     };
   }
-}
-
-function unauthenticated(): AppError {
-  return new AppError('UNAUTHENTICATED', 'Se necesita iniciar sesión');
 }

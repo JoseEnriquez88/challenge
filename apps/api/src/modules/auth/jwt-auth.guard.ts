@@ -3,7 +3,7 @@ import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import type { AuthenticatedRequest } from '../../common/auth/authenticated-request.js';
 import { IS_PUBLIC } from '../../common/auth/public.decorator.js';
-import { AppError } from '../../common/errors/app-error.js';
+import { unauthenticated } from '../../common/auth/unauthenticated.js';
 
 const BEARER = /^Bearer (.+)$/;
 
@@ -48,8 +48,4 @@ export class JwtAuthGuard implements CanActivate {
       return null;
     }
   }
-}
-
-function unauthenticated(): AppError {
-  return new AppError('UNAUTHENTICATED', 'Se necesita iniciar sesión');
 }
