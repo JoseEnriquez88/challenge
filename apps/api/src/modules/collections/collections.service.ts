@@ -6,14 +6,17 @@ import {
   type CreateCollectionRequest,
   MAX_COLLECTIONS_PER_USER,
   MAX_IMAGES_PER_COLLECTION,
+  type TimelineQuery,
+  type TimelineResponse,
   type UpdateCollectionItemRequest,
   type UpdateCollectionRequest,
 } from '@orbita/contracts';
 import { AppError } from '../../common/errors/app-error.js';
 import { ImagesService } from '../images/images.service.js';
-import { toPublicDetail, toPublicSummary } from './collections.mapper.js';
+import { toPublicDetail, toPublicSummary, toPublicTimeline } from './collections.mapper.js';
 import { CollectionsRepository } from './collections.repository.js';
 import { CollectionEvents } from './events/collection-events.js';
+import { buildTimeline } from './timeline.js';
 
 @Injectable()
 export class CollectionsService {
@@ -41,6 +44,23 @@ export class CollectionsService {
     if (!collection) throw notFound();
 
     return toPublicDetail(collection, (image) => this.images.present(image));
+  }
+
+  /** The same images as `getById`, grouped by date. */
+  async getTimeline(
+    userId: string,
+    id: string,
+    { tag, groupBy }: TimelineQuery,
+  ): Promise<TimelineResponse> {
+    const collection = await this.repository.findDetail(userId, id, tag);
+    if (!collection) throw notFound();
+
+    const timeline = buildTimeline(
+      collection.items.map((item) => item.image),
+      groupBy,
+    );
+
+    return toPublicTimeline(collection, timeline, (image) => this.images.present(image));
   }
 
   async create(userId: string, data: CreateCollectionRequest): Promise<CollectionSummary> {
