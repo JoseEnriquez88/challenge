@@ -27,6 +27,7 @@ COPY --from=build /app/packages/contracts/dist packages/contracts/dist
 COPY --from=build /app/apps/api/dist apps/api/dist
 COPY apps/api/prisma apps/api/prisma
 COPY apps/api/prisma.config.ts apps/api/
+COPY apps/api/catalog apps/api/catalog
 WORKDIR /app/apps/api
 USER node
 EXPOSE 3000

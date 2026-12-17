@@ -17,7 +17,10 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "db:migrate": "pnpm --filter @orbita/api db:migrate",
     "db:seed": "pnpm --filter @orbita/api db:seed",
-    "db:studio": "pnpm --filter @orbita/api db:studio"
+    "db:studio": "pnpm --filter @orbita/api db:studio",
+    "catalog:build": "pnpm build:contracts && pnpm --filter @orbita/api catalog:build",
+    "catalog:index-saved": "pnpm build:contracts && pnpm --filter @orbita/api catalog:index-saved",
+    "search:eval": "pnpm build:contracts && pnpm --filter @orbita/api search:eval"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

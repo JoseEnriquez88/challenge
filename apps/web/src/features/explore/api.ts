@@ -3,6 +3,8 @@ import {
   imageFiltersResponseSchema,
   type ImageSearchResponse,
   imageSearchResponseSchema,
+  type SemanticSearchResponse,
+  semanticSearchResponseSchema,
 } from '@orbita/contracts';
 import { baseApi } from '../../shared/api/baseApi';
 
@@ -18,6 +20,15 @@ export const exploreApi = baseApi.injectEndpoints({
       providesTags: (result) =>
         result?.items.map((image) => ({ type: 'Image' as const, id: image.id })) ?? [],
     }),
+    searchByDescription: build.query<SemanticSearchResponse, string>({
+      query: (search) => ({
+        url: `images/semantic-search?${search}`,
+        timeout: SEARCH_TIMEOUT_MS,
+      }),
+      transformResponse: (response) => semanticSearchResponseSchema.parse(response),
+      providesTags: (result) =>
+        result?.items.map((image) => ({ type: 'Image' as const, id: image.id })) ?? [],
+    }),
     getImageFilters: build.query<ImageFiltersResponse, void>({
       query: () => 'images/filters',
       transformResponse: (response) => imageFiltersResponseSchema.parse(response),
@@ -25,4 +36,5 @@ export const exploreApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useSearchImagesQuery, useGetImageFiltersQuery } = exploreApi;
+export const { useSearchImagesQuery, useSearchByDescriptionQuery, useGetImageFiltersQuery } =
+  exploreApi;

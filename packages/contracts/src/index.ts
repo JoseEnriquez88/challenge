@@ -5,3 +5,4 @@ export * from './enrichment.js';
 export * from './error.js';
 export * from './health.js';
 export * from './images.js';
+export * from './semantic.js';

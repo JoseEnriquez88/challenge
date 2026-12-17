@@ -1,14 +1,15 @@
-import type { SearchMode } from '@orbita/contracts';
 import { Button } from '../../../shared/ui/Button';
+import type { ExploreMode } from '../lib/exploreMode';
 
-const MODES: { id: SearchMode; label: string }[] = [
+const MODES: { id: ExploreMode; label: string }[] = [
   { id: 'library', label: 'Archivo NASA' },
   { id: 'mars', label: 'Rovers en Marte' },
+  { id: 'describe', label: 'Describir' },
 ];
 
 interface ModeTabsProps {
-  mode: SearchMode;
-  onChange: (mode: SearchMode) => void;
+  mode: ExploreMode;
+  onChange: (mode: ExploreMode) => void;
 }
 
 export function ModeTabs({ mode, onChange }: ModeTabsProps) {
