@@ -1,0 +1,47 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Locator, Page } from '@playwright/test';
+import { expect, signInAsDemo, test } from './support';
+
+/** Each page with what tells that its data is on screen. */
+const PUBLIC_PAGES: [path: string, ready: (page: Page) => Locator][] = [
+  ['/', (page) => page.getByRole('link', { name: /Curiosity llega a Marte/ })],
+  ['/explorar?q=apollo', (page) => page.getByRole('article')],
+  ['/login', (page) => page.getByRole('button', { name: 'Entrar con la cuenta demo' })],
+  [
+    '/exhibiciones/demo-marte-con-curiosity',
+    (page) => page.getByRole('heading', { name: 'Curiosity llega a Marte' }),
+  ],
+];
+
+/** No serious accessibility problem and nothing wider than a small phone. */
+async function check(page: Page): Promise<void> {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  const serious = violations
+    .filter(({ impact }) => impact === 'serious' || impact === 'critical')
+    .map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(' ')).join(', ')}`);
+  expect(serious).toEqual([]);
+
+  await page.setViewportSize({ width: 360, height: 740 });
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(360);
+}
+
+for (const [path, ready] of PUBLIC_PAGES) {
+  test(`quality of ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(ready(page).first()).toBeVisible();
+    await check(page);
+  });
+}
+
+test('quality of the collections', async ({ page }) => {
+  await signInAsDemo(page);
+  await page.getByRole('link', { name: 'Colecciones', exact: true }).click();
+  await expect(page.getByRole('link', { name: /Marte con Curiosity/ })).toBeVisible();
+  await check(page);
+
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.getByRole('link', { name: /Marte con Curiosity/ }).click();
+  await expect(page.getByRole('link', { name: 'Exhibición' })).toBeVisible();
+  await check(page);
+});
