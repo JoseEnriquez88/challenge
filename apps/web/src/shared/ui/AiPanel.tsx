@@ -1,3 +1,4 @@
+import { AI_DISCLAIMER } from '@orbita/contracts';
 import { type ReactNode, useId } from 'react';
 import { Link } from 'react-router';
 import { Spinner } from './Spinner';
@@ -28,9 +29,7 @@ export function AiPanel({ title, loginLabel, loginHref, ready, children }: AiPan
         <h2 id={titleId} className="text-lg font-bold">
           {title}
         </h2>
-        <p className="text-muted text-sm">
-          Lo escribe un modelo de IA y puede equivocarse. No son datos de NASA.
-        </p>
+        <p className="text-muted text-sm">{AI_DISCLAIMER}</p>
       </header>
       {loginHref ? (
         <Link to={loginHref} className="text-accent underline">

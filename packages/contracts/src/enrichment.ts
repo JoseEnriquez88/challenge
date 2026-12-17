@@ -1,5 +1,10 @@
 import { z } from 'zod';
 
+/** The label of the generated text, the same on screen and in the exported PDF. */
+export const AI_CONTEXT_TITLE = 'Contexto con IA';
+export const AI_DISCLAIMER =
+  'Lo escribe un modelo de IA y puede equivocarse. No son datos de NASA.';
+
 const text = z.string().trim().min(1);
 
 /** What the model writes about one image. The API also validates its answer with this. */
