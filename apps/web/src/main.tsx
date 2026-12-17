@@ -1,3 +1,5 @@
+// First, so it applies to every schema.
+import './app/configureZod';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
