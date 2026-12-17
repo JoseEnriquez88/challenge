@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { imageSchema } from './images.js';
 
 export const MIN_DESCRIPTION_LENGTH = 3;
-export const MAX_DESCRIPTION_LENGTH = 200;
+export const SEARCH_DESCRIPTION_MAX_LENGTH = 200;
 export const MAX_SEMANTIC_PAGE = 100;
 
 const descriptionSchema = z
@@ -12,7 +12,10 @@ const descriptionSchema = z
     MIN_DESCRIPTION_LENGTH,
     `Describí lo que buscás con al menos ${MIN_DESCRIPTION_LENGTH} letras`,
   )
-  .max(MAX_DESCRIPTION_LENGTH, `La descripción admite hasta ${MAX_DESCRIPTION_LENGTH} caracteres`);
+  .max(
+    SEARCH_DESCRIPTION_MAX_LENGTH,
+    `La descripción admite hasta ${SEARCH_DESCRIPTION_MAX_LENGTH} caracteres`,
+  );
 
 /** The search box of the web. */
 export const semanticSearchFormSchema = z.object({ q: descriptionSchema });
