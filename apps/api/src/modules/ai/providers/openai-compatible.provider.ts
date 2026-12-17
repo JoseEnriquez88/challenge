@@ -26,7 +26,8 @@ interface Usage {
 /** Gemini or OpenAI, depending on the base URL. The only place that uses the SDK. */
 export class OpenAiCompatibleProvider extends AiProvider {
   readonly model: string;
-  private readonly embeddingModel: string;
+  readonly embeddingModel: string;
+  readonly comparesMeaning = true;
   private readonly reasoningEffort: OpenAiCompatibleOptions['reasoningEffort'];
   private readonly client: OpenAI;
   private readonly logger = new Logger(OpenAiCompatibleProvider.name);

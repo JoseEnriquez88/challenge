@@ -13,6 +13,7 @@ import { EnrichmentModule } from './modules/enrichment/enrichment.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { NASA_THROTTLER, skipUnlessNasaRateLimited } from './modules/images/images-rate-limit.js';
 import { ImagesModule } from './modules/images/images.module.js';
+import { SemanticSearchModule } from './modules/semantic-search/semantic-search.module.js';
 
 @Module({})
 export class AppModule {
@@ -41,6 +42,8 @@ export class AppModule {
         }),
         AuthModule,
         HealthModule,
+        // Before ImagesModule: its route `images/:id` would capture `images/semantic-search`.
+        SemanticSearchModule,
         ImagesModule,
         CollectionsModule,
         EnrichmentModule,
