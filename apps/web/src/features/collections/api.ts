@@ -28,8 +28,10 @@ interface ItemRef {
   imageId: string;
 }
 
+const collectionUrl = (id: string) => `collections/${encodeURIComponent(id)}`;
+
 const itemUrl = ({ collectionId, imageId }: ItemRef) =>
-  `collections/${collectionId}/items/${encodeURIComponent(imageId)}`;
+  `${collectionUrl(collectionId)}/items/${encodeURIComponent(imageId)}`;
 
 /** Queries go apart, so the mutations below can patch their cache. */
 const queries = baseApi.injectEndpoints({
@@ -41,7 +43,7 @@ const queries = baseApi.injectEndpoints({
     }),
     getCollection: build.query<CollectionDetail, CollectionRef>({
       query: ({ id, tagIds }) => ({
-        url: `collections/${encodeURIComponent(id)}`,
+        url: collectionUrl(id),
         params: new URLSearchParams(tagIds.map((tagId) => ['tag', tagId])),
       }),
       transformResponse: (response) => collectionDetailSchema.parse(response),
@@ -90,17 +92,17 @@ const mutations = queries.injectEndpoints({
       CollectionSummary,
       { id: string; body: CreateCollectionRequest }
     >({
-      query: ({ id, body }) => ({ url: `collections/${id}`, method: 'PATCH', body }),
+      query: ({ id, body }) => ({ url: collectionUrl(id), method: 'PATCH', body }),
       transformResponse: (response) => collectionSummarySchema.parse(response),
       invalidatesTags: (_result, _error, { id }) => [LIST, one(id)],
     }),
     deleteCollection: build.mutation<void, string>({
-      query: (id) => ({ url: `collections/${id}`, method: 'DELETE' }),
+      query: (id) => ({ url: collectionUrl(id), method: 'DELETE' }),
       invalidatesTags: [LIST, 'Image'],
     }),
     addCollectionItem: build.mutation<void, ItemRef>({
       query: ({ collectionId, imageId }) => ({
-        url: `collections/${collectionId}/items`,
+        url: `${collectionUrl(collectionId)}/items`,
         method: 'POST',
         body: { imageId },
       }),
