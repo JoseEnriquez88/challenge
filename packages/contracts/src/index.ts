@@ -3,6 +3,7 @@ export * from './collections.js';
 export * from './comparisons.js';
 export * from './enrichment.js';
 export * from './error.js';
+export * from './exhibitions.js';
 export * from './export.js';
 export * from './health.js';
 export * from './images.js';
