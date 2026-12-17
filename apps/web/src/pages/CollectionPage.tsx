@@ -5,6 +5,7 @@ import { CompareToggle } from '../features/comparison';
 import { ExportButton } from '../features/export';
 import { TagFilter, useTagFilter } from '../features/tags';
 import { TimelineView, useViewMode, ViewToggle } from '../features/timeline';
+import { LinkButton } from '../shared/ui/Button';
 
 const compare = (image: NasaImage) => <CompareToggle image={image} />;
 
@@ -24,7 +25,12 @@ export default function CollectionPage() {
         tagIds={selected}
         renderActions={compare}
         renderHeaderActions={(collection) => (
-          <ExportButton collectionId={collection.id} imageCount={collection.imageCount} />
+          <>
+            <ExportButton collectionId={collection.id} imageCount={collection.imageCount} />
+            <LinkButton variant="secondary" to={`/colecciones/${collection.id}/exhibicion`}>
+              Exhibición
+            </LinkButton>
+          </>
         )}
         toolbar={<ViewToggle view={view} onChange={setView} />}
         content={

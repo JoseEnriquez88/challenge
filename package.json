@@ -15,6 +15,7 @@
     "typecheck": "pnpm build:contracts && pnpm -r --if-present typecheck",
     "test": "pnpm build:contracts && pnpm -r --if-present test",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "e2e": "playwright test --config e2e/playwright.config.ts",
     "db:migrate": "pnpm --filter @orbita/api db:migrate",
     "db:seed": "pnpm --filter @orbita/api db:seed",
     "db:studio": "pnpm --filter @orbita/api db:studio",
@@ -23,7 +24,9 @@
     "search:eval": "pnpm build:contracts && pnpm --filter @orbita/api search:eval"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-react-hooks": "7.1.1",

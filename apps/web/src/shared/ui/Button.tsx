@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 const VARIANTS = {
   primary: 'bg-accent text-canvas hover:bg-accent-strong',
-  secondary: 'border border-line bg-surface text-ink hover:border-accent',
+  secondary: 'border border-field bg-surface text-ink hover:border-accent',
 };
 
 type Variant = keyof typeof VARIANTS;

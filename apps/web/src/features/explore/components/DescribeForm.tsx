@@ -1,4 +1,4 @@
-import { MAX_DESCRIPTION_LENGTH, semanticSearchFormSchema } from '@orbita/contracts';
+import { SEARCH_DESCRIPTION_MAX_LENGTH, semanticSearchFormSchema } from '@orbita/contracts';
 import { useState } from 'react';
 import { useSchemaForm } from '../../../shared/hooks/useSchemaForm';
 import { Button } from '../../../shared/ui/Button';
@@ -45,7 +45,7 @@ export function DescribeForm({ query, onSearch }: DescribeFormProps) {
           <Input
             label="Describí lo que querés ver"
             type="search"
-            maxLength={MAX_DESCRIPTION_LENGTH}
+            maxLength={SEARCH_DESCRIPTION_MAX_LENGTH}
             className="w-full"
             value={form.values.q}
             onChange={(event) => form.setField('q', event.target.value)}

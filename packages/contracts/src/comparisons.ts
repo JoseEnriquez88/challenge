@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { imageIdSchema } from './images.js';
 
 export const MIN_COMPARED_IMAGES = 2;
 export const MAX_COMPARED_IMAGES = 4;
@@ -8,7 +9,7 @@ const text = z.string().trim().min(1);
 /** Body of `POST /comparisons`. */
 export const createComparisonRequestSchema = z.strictObject({
   imageIds: z
-    .array(z.string().min(1).max(100))
+    .array(imageIdSchema)
     .min(MIN_COMPARED_IMAGES, `Elegí al menos ${MIN_COMPARED_IMAGES} imágenes`)
     .max(MAX_COMPARED_IMAGES, `Se comparan hasta ${MAX_COMPARED_IMAGES} imágenes`)
     .refine((ids) => new Set(ids).size === ids.length, 'Hay imágenes repetidas'),

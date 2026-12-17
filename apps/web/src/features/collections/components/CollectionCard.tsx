@@ -1,8 +1,8 @@
 import type { CollectionSummary } from '@orbita/contracts';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { imagesLabel } from '../../../shared/image/imagesLabel';
 import { SafeImage } from '../../../shared/image/SafeImage';
-import { imagesLabel } from '../lib/imagesLabel';
 
 interface CollectionCardProps {
   collection: CollectionSummary;

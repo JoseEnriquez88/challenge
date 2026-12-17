@@ -23,7 +23,6 @@ export function useImageSearch() {
     retry: () => void request.refetch(),
     setFilters: (changes: FilterChanges, options?: { replace?: boolean }) =>
       setParams((current) => applyFilters(current, changes), options),
-    clearFilters: () => setParams(state.mode === 'mars' ? { mode: state.mode } : {}),
     setPage: (page: number) =>
       setParams((current) => {
         const next = new URLSearchParams(current);

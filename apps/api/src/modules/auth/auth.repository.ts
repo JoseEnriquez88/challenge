@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service.js';
+import { isUniqueViolation } from '../../database/unique-violation.js';
 import type { NewRefreshToken } from './refresh-token.js';
 
 export interface UserRecord {
@@ -19,8 +20,6 @@ export interface RefreshTokenRecord {
   rotatedAt: Date | null;
   revokedAt: Date | null;
 }
-
-const UNIQUE_VIOLATION = 'P2002';
 
 @Injectable()
 export class AuthRepository {
@@ -85,13 +84,4 @@ export class AuthRepository {
   async deleteExpiredTokens(now: Date): Promise<void> {
     await this.prisma.refreshToken.deleteMany({ where: { expiresAt: { lt: now } } });
   }
-}
-
-function isUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    'code' in error &&
-    error.code === UNIQUE_VIOLATION
-  );
 }

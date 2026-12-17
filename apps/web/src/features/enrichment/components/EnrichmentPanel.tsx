@@ -1,3 +1,4 @@
+import { AI_CONTEXT_TITLE } from '@orbita/contracts';
 import { AiPanel, type AiPanelSession } from '../../../shared/ui/AiPanel';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { GenerateWithAi } from '../../../shared/ui/GenerateWithAi';
@@ -7,7 +8,7 @@ import { EnrichmentContent } from './EnrichmentContent';
 export function EnrichmentPanel({ imageId, ...session }: AiPanelSession & { imageId: string }) {
   return (
     <AiPanel
-      title="Contexto con IA"
+      title={AI_CONTEXT_TITLE}
       loginLabel="Iniciá sesión para ver el contexto con IA"
       {...session}
     >

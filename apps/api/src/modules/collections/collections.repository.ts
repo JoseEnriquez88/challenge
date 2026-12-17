@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '../../database/generated/client.js';
 import { PrismaService } from '../../database/prisma.service.js';
+import { isUniqueViolation } from '../../database/unique-violation.js';
 import type { ImageRecord } from '../images/images.service.js';
 
 export interface CollectionRecord {
@@ -110,7 +111,7 @@ export class CollectionsRepository {
         return tx.collection.create({ data: { ...data, userId }, select: { id: true } });
       });
     } catch (error) {
-      if (isDuplicate(error)) return 'duplicate';
+      if (isUniqueViolation(error)) return 'duplicate';
       throw error;
     }
   }
@@ -124,7 +125,7 @@ export class CollectionsRepository {
       const { count } = await this.prisma.collection.updateMany({ where: { id, userId }, data });
       return count === 0 ? 'missing' : 'ok';
     } catch (error) {
-      if (isDuplicate(error)) return 'duplicate';
+      if (isUniqueViolation(error)) return 'duplicate';
       throw error;
     }
   }
@@ -231,8 +232,4 @@ function toSummary({
     imageCount: _count.items,
     thumbnails: items.map((item) => item.image.thumbUrl),
   };
-}
-
-function isDuplicate(error: unknown): boolean {
-  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
 }
