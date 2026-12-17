@@ -13,12 +13,14 @@ import { AppError } from '../../common/errors/app-error.js';
 import { ImagesService } from '../images/images.service.js';
 import { toPublicDetail, toPublicSummary } from './collections.mapper.js';
 import { CollectionsRepository } from './collections.repository.js';
+import { CollectionEvents } from './events/collection-events.js';
 
 @Injectable()
 export class CollectionsService {
   constructor(
     private readonly repository: CollectionsRepository,
     private readonly images: ImagesService,
+    private readonly events: CollectionEvents,
   ) {}
 
   /** A user has at most 50 collections, so the list always comes in a single page. */
@@ -82,6 +84,8 @@ export class CollectionsService {
         `Una colección admite hasta ${MAX_IMAGES_PER_COLLECTION} imágenes`,
       );
     }
+
+    this.events.imageSaved(imageId);
   }
 
   async removeItem(userId: string, id: string, imageId: string): Promise<void> {
