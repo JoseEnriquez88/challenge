@@ -1,4 +1,4 @@
-import { type Tag, updateTagRequestSchema } from '@orbita/contracts';
+import { type Tag, TAG_MAX_LENGTH, updateTagRequestSchema } from '@orbita/contracts';
 import { type FormEvent, useState } from 'react';
 import { readApiProblem } from '../../../shared/api/apiProblem';
 import { useSchemaForm } from '../../../shared/hooks/useSchemaForm';
@@ -96,6 +96,7 @@ function RenameForm({ tag, onDone }: { tag: Tag; onDone: () => void }) {
     <form onSubmit={submit} noValidate className="text-ink flex flex-col gap-3">
       <Input
         label="Nombre"
+        maxLength={TAG_MAX_LENGTH}
         value={form.values.name}
         error={form.errors.name}
         onChange={(event) => form.setField('name', event.target.value)}
