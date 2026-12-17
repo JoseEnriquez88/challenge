@@ -9,6 +9,6 @@ export const baseApi = createApi({
    * `Image` is shared: explore reads images and collections changes which ones hold them.
    * `Tag` is shared too: a filtered collection changes when the tags do.
    */
-  tagTypes: ['Image', 'Collection', 'Tag'],
+  tagTypes: ['Image', 'Collection', 'Tag', 'Exhibition'],
   endpoints: () => ({}),
 });

@@ -6,6 +6,15 @@ import { RouteError } from './RouteError';
 
 export const router = createBrowserRouter([
   {
+    // Outside the layout: a published exhibition takes the whole screen.
+    path: 'exhibiciones/:slug',
+    lazy: async () => ({
+      Component: (await import('../pages/PublicExhibitionPage')).default,
+    }),
+    ErrorBoundary: RouteError,
+    HydrateFallback: Spinner,
+  },
+  {
     Component: Layout,
     HydrateFallback: Spinner,
     children: [
@@ -19,14 +28,17 @@ export const router = createBrowserRouter([
           },
           {
             path: 'explorar',
+            handle: { title: 'Explorar' },
             lazy: async () => ({ Component: (await import('../pages/ExplorePage')).default }),
           },
           {
             path: 'imagenes/:id',
+            handle: { title: 'Imagen' },
             lazy: async () => ({ Component: (await import('../pages/ImagePage')).default }),
           },
           {
             path: 'comparar',
+            handle: { title: 'Comparar' },
             lazy: async () => ({ Component: (await import('../pages/ComparePage')).default }),
           },
           {
@@ -35,10 +47,12 @@ export const router = createBrowserRouter([
             children: [
               {
                 path: 'login',
+                handle: { title: 'Ingresar' },
                 lazy: async () => ({ Component: (await import('../pages/LoginPage')).default }),
               },
               {
                 path: 'registro',
+                handle: { title: 'Crear cuenta' },
                 lazy: async () => ({ Component: (await import('../pages/RegisterPage')).default }),
               },
             ],
@@ -49,28 +63,40 @@ export const router = createBrowserRouter([
             children: [
               {
                 path: 'cuenta',
+                handle: { title: 'Tu cuenta' },
                 lazy: async () => ({ Component: (await import('../pages/AccountPage')).default }),
               },
               {
                 path: 'colecciones',
+                handle: { title: 'Colecciones' },
                 lazy: async () => ({
                   Component: (await import('../pages/CollectionsPage')).default,
                 }),
               },
               {
                 path: 'etiquetas',
+                handle: { title: 'Tags' },
                 lazy: async () => ({ Component: (await import('../pages/TagsPage')).default }),
               },
               {
                 path: 'colecciones/:id',
+                handle: { title: 'Colección' },
                 lazy: async () => ({
                   Component: (await import('../pages/CollectionPage')).default,
+                }),
+              },
+              {
+                path: 'colecciones/:id/exhibicion',
+                handle: { title: 'Exhibición' },
+                lazy: async () => ({
+                  Component: (await import('../pages/ExhibitionEditorPage')).default,
                 }),
               },
             ],
           },
           {
             path: '*',
+            handle: { title: 'Página no encontrada' },
             lazy: async () => ({ Component: (await import('../pages/NotFoundPage')).default }),
           },
         ],
