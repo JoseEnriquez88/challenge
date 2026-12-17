@@ -1,4 +1,4 @@
-import { type ImageFiltersResponse, LIBRARY_QUERY_MAX_LENGTH, type SearchMode } from '@orbita/contracts';
+import { type ImageFiltersResponse, LIBRARY_QUERY_MAX_LENGTH, ROVER_NAMES, type SearchMode } from '@orbita/contracts';
 import { Select } from '../../../shared/ui/Select';
 import type { FilterChanges, FilterValues } from '../lib/searchParams';
 import { DebouncedInput } from './DebouncedInput';
@@ -85,8 +85,11 @@ function MarsFilters({ values, errors, options, onChange }: SearchFiltersProps) 
         onChange={(event) => onChange({ rover: event.target.value, camera: undefined })}
         error={errors.rover}
       >
-        <option value="curiosity">Curiosity</option>
-        <option value="perseverance">Perseverance</option>
+        {Object.entries(ROVER_NAMES).map(([id, name]) => (
+          <option key={id} value={id}>
+            {name}
+          </option>
+        ))}
       </Select>
       <Select
         label="Cámara"

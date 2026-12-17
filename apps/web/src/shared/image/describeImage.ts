@@ -1,8 +1,7 @@
-import { type NasaImage, ROVER_CAMERAS } from '@orbita/contracts';
+import { type NasaImage, ROVER_CAMERAS, ROVER_NAMES } from '@orbita/contracts';
 
 export function roverName({ rover }: Pick<NasaImage, 'rover'>): string | null {
-  if (!rover) return null;
-  return rover === 'curiosity' ? 'Curiosity' : 'Perseverance';
+  return rover && ROVER_NAMES[rover];
 }
 
 /** The readable name of the camera, or its code when it is not one of the known ones. */

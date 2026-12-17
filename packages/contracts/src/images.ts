@@ -4,6 +4,11 @@ export const imageSourceSchema = z.enum(['LIBRARY', 'MARS_RAW']);
 export const searchModeSchema = z.enum(['library', 'mars']);
 export const roverSchema = z.enum(['curiosity', 'perseverance']);
 
+export const ROVER_NAMES = {
+  curiosity: 'Curiosity',
+  perseverance: 'Perseverance',
+} as const satisfies Record<z.infer<typeof roverSchema>, string>;
+
 /** Camera codes are the ones each JPL feed expects, checked on 2026-12-16. */
 export const ROVER_CAMERAS = {
   curiosity: [
