@@ -29,6 +29,7 @@ export function DeleteCollectionDialog({
     try {
       await deleteCollection(id).unwrap();
       onClose();
+      toast('Colección eliminada');
       onDeleted?.();
     } catch (error) {
       onClose();

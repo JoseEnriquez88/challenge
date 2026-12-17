@@ -1,4 +1,5 @@
 import { createContext, type ReactNode, use, useEffect, useId, useRef } from 'react';
+import { DialogToasts } from './Toast';
 
 const TitleIdContext = createContext('');
 
@@ -28,7 +29,14 @@ function Root({ open, onClose, children }: DialogProps) {
       aria-labelledby={titleId}
       className="rounded-card border-line bg-surface text-ink m-auto w-[min(90vw,32rem)] border p-6 backdrop:bg-black/70"
     >
-      <TitleIdContext value={titleId}>{open && children}</TitleIdContext>
+      <TitleIdContext value={titleId}>
+        {open && (
+          <>
+            {children}
+            <DialogToasts />
+          </>
+        )}
+      </TitleIdContext>
     </dialog>
   );
 }

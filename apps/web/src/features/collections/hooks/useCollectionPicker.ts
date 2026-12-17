@@ -12,11 +12,14 @@ export function useCollectionPicker(imageId: string) {
   const toast = useToast();
   const failure = added.error ?? removed.error;
 
-  async function setSaved(collectionId: string, saved: boolean) {
+  /** `name` is given for a collection that is not in the list yet. */
+  async function setSaved(collectionId: string, saved: boolean, name?: string) {
     added.reset();
     removed.reset();
+    const collection = name ?? list.data?.items.find((item) => item.id === collectionId)?.name;
     try {
       await (saved ? addItem : removeItem)({ collectionId, imageId }).unwrap();
+      toast(`${saved ? 'Guardada en' : 'Quitada de'} «${collection ?? 'la colección'}»`);
     } catch (error) {
       toast(readApiProblem(error).message);
     }
@@ -30,7 +33,7 @@ export function useCollectionPicker(imageId: string) {
     setSaved: (collectionId: string, saved: boolean) => void setSaved(collectionId, saved),
     async createAndSave(values: CreateCollectionRequest) {
       const collection = await list.create(values);
-      void setSaved(collection.id, true);
+      void setSaved(collection.id, true, collection.name);
     },
   };
 }

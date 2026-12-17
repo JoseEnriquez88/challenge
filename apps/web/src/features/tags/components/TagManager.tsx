@@ -75,6 +75,7 @@ export function TagManager() {
 function RenameForm({ tag, onDone }: { tag: Tag; onDone: () => void }) {
   const form = useSchemaForm(updateTagRequestSchema, { name: tag.name });
   const [rename, { isLoading, error }] = useRenameTagMutation();
+  const toast = useToast();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -84,6 +85,7 @@ function RenameForm({ tag, onDone }: { tag: Tag; onDone: () => void }) {
     try {
       await rename({ id: tag.id, name: values.name }).unwrap();
       onDone();
+      toast('Tag renombrado');
     } catch (failure) {
       form.setFieldErrors(readApiProblem(failure).fields);
     }
@@ -124,6 +126,7 @@ function DeleteTagDialog({ tag, onClose }: { tag: Tag | null; onClose: () => voi
   async function confirm(id: string) {
     try {
       await deleteTag(id).unwrap();
+      toast('Tag eliminado');
     } catch (error) {
       toast(readApiProblem(error).message);
     }

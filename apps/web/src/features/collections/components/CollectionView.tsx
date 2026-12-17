@@ -6,6 +6,7 @@ import { ImageCard } from '../../../shared/image/ImageCard';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Button } from '../../../shared/ui/Button';
 import { EmptyState } from '../../../shared/ui/EmptyState';
+import { useToast } from '../../../shared/ui/Toast';
 import { useGetCollectionQuery, useUpdateCollectionMutation } from '../api';
 import { useCollectionItems } from '../hooks/useCollectionItems';
 import { imagesLabel } from '../lib/imagesLabel';
@@ -65,6 +66,7 @@ function Header({ collection, actions }: { collection: CollectionDetail; actions
   const [dialog, setDialog] = useState<'edit' | 'delete' | null>(null);
   const [updateCollection] = useUpdateCollectionMutation();
   const navigate = useNavigate();
+  const toast = useToast();
   const { id, name, description, imageCount } = collection;
   const close = () => setDialog(null);
 
@@ -92,6 +94,7 @@ function Header({ collection, actions }: { collection: CollectionDetail; actions
         onSubmit={async (body) => {
           await updateCollection({ id, body }).unwrap();
           close();
+          toast('Cambios guardados');
         }}
       />
       <DeleteCollectionDialog
