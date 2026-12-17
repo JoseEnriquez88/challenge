@@ -8,6 +8,7 @@ import {
   type PublishExhibitionRequest,
 } from '@orbita/contracts';
 import { baseApi } from '../../shared/api/baseApi';
+import { nullWhenMissing } from '../../shared/api/nullWhenMissing';
 
 const url = (collectionId: string) => `collections/${encodeURIComponent(collectionId)}/exhibition`;
 
@@ -16,11 +17,7 @@ const exhibitionApi = baseApi.injectEndpoints({
     /** `null` means nothing is published, which is not an error. */
     getExhibition: build.query<Exhibition | null, string>({
       async queryFn(collectionId, _api, _extra, baseQuery) {
-        const result = await baseQuery(url(collectionId));
-        if (result.error) {
-          return result.error.status === 404 ? { data: null } : { error: result.error };
-        }
-        return { data: exhibitionSchema.parse(result.data) };
+        return nullWhenMissing(await baseQuery(url(collectionId)), exhibitionSchema);
       },
       providesTags: ['Exhibition'],
     }),
@@ -28,10 +25,7 @@ const exhibitionApi = baseApi.injectEndpoints({
     getPublicExhibition: build.query<PublicExhibition | null, string>({
       async queryFn(slug, _api, _extra, baseQuery) {
         const result = await baseQuery(`exhibitions/${encodeURIComponent(slug)}`);
-        if (result.error) {
-          return result.error.status === 404 ? { data: null } : { error: result.error };
-        }
-        return { data: publicExhibitionSchema.parse(result.data) };
+        return nullWhenMissing(result, publicExhibitionSchema);
       },
       providesTags: ['Exhibition'],
     }),
