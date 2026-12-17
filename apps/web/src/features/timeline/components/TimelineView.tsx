@@ -1,9 +1,8 @@
 import type { NasaImage } from '@orbita/contracts';
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
 import { readApiProblem } from '../../../shared/api/apiProblem';
+import { EmptyCollection } from '../../../shared/image/EmptyCollection';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
-import { EmptyState } from '../../../shared/ui/EmptyState';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
 import { useTimeline } from '../hooks/useTimeline';
 import { TimelineAxis } from './TimelineAxis';
@@ -42,22 +41,7 @@ export function TimelineView({ collectionId, tagIds = [], renderActions }: Timel
         onRetry={() => void refetch()}
         isEmpty={(data) => data.groups.length === 0}
         empty={
-          tagIds.length > 0 && currentData && currentData.imageCount > 0 ? (
-            <EmptyState
-              title="Ninguna imagen tiene todos esos tags"
-              description="Quitá algún tag del filtro."
-            />
-          ) : (
-            <EmptyState
-              title="Esta colección está vacía"
-              description="Guardá imágenes desde la búsqueda."
-              action={
-                <Link to="/explorar" className="text-accent underline">
-                  Explorar las imágenes
-                </Link>
-              }
-            />
-          )
+          <EmptyCollection filteredOut={tagIds.length > 0 && (currentData?.imageCount ?? 0) > 0} />
         }
       >
         {(data) => (
