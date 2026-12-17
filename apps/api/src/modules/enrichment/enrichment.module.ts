@@ -9,5 +9,6 @@ import { EnrichmentService } from './enrichment.service.js';
   imports: [AiModule, ImagesModule],
   controllers: [EnrichmentController],
   providers: [EnrichmentService, EnrichmentRepository],
+  exports: [EnrichmentService],
 })
 export class EnrichmentModule {}

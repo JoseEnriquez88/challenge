@@ -10,9 +10,9 @@ const TIMEOUT_MS = 10_000;
 export class ImageDownloader {
   constructor(private readonly fetchImage: typeof fetch = fetch) {}
 
-  async download(url: string): Promise<string> {
+  async download(url: string, cancelled?: AbortSignal): Promise<string> {
     try {
-      const response = await this.follow(url);
+      const response = await this.follow(url, cancelled);
       const type = response.headers.get('content-type')?.split(';')[0]?.trim() ?? '';
       const declared = Number(response.headers.get('content-length') ?? 0);
       if (!response.ok || !type.startsWith('image/') || declared > MAX_IMAGE_BYTES) {
@@ -27,8 +27,9 @@ export class ImageDownloader {
     }
   }
 
-  private async follow(url: string): Promise<Response> {
-    const signal = AbortSignal.timeout(TIMEOUT_MS);
+  private async follow(url: string, cancelled?: AbortSignal): Promise<Response> {
+    const timeout = AbortSignal.timeout(TIMEOUT_MS);
+    const signal = cancelled ? AbortSignal.any([cancelled, timeout]) : timeout;
     let target = new URL(url);
 
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
