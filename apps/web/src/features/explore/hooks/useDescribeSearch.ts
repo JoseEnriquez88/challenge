@@ -2,12 +2,13 @@ import { semanticSearchQuerySchema } from '@orbita/contracts';
 import { useSearchParams } from 'react-router';
 import { readApiProblem } from '../../../shared/api/apiProblem';
 import { useSearchByDescriptionQuery } from '../api';
+import { readPage } from '../lib/readPage';
 
 /** The description lives in the URL, like the filters of the other modes. */
 export function useDescribeSearch() {
   const [params, setParams] = useSearchParams();
   const q = params.get('q')?.trim() ?? '';
-  const page = Math.max(1, Math.trunc(Number(params.get('page'))) || 1);
+  const page = readPage(params);
   const input = { q, page: String(page) };
   const isValid = semanticSearchQuerySchema.safeParse(input).success;
 

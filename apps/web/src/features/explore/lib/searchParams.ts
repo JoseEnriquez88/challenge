@@ -1,4 +1,5 @@
 import { type ImageSearchQuery, imageSearchQuerySchema, type SearchMode } from '@orbita/contracts';
+import { readPage } from './readPage';
 
 /** The filters live in the URL: these are the parameters the search understands. */
 export const FILTER_NAMES = [
@@ -39,7 +40,7 @@ export function readSearchState(params: URLSearchParams): SearchState {
   // The rover mode always needs one, so it starts with Curiosity.
   if (mode === 'mars') values.rover ??= 'curiosity';
 
-  const page = Math.max(1, Math.trunc(Number(params.get('page'))) || 1);
+  const page = readPage(params);
   const input = { mode, ...values, page: String(page) };
   const result = imageSearchQuerySchema.safeParse(input);
 
