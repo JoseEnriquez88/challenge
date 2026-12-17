@@ -62,12 +62,8 @@ export function ExhibitionTour({ exhibition, fullScreen, className = '' }: Exhib
         <p aria-live="polite" className="text-muted text-sm">
           {current + 1} de {total}
         </p>
-        <Button
-          variant="secondary"
-          disabled={current === total - 1}
-          onClick={() => goTo(current + 1)}
-        >
-          Siguiente
+        <Button variant="secondary" onClick={() => goTo(current === total - 1 ? 0 : current + 1)}>
+          {current === total - 1 ? 'Volver al principio' : 'Siguiente'}
         </Button>
       </nav>
     </div>

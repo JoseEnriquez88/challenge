@@ -173,6 +173,19 @@ describe('public exhibition', () => {
     await userEvent.keyboard('{End}');
   });
 
+  it('offers the way home and back to the cover', async () => {
+    server.use(http.get(route, () => HttpResponse.json(page)));
+
+    open();
+
+    expect(await screen.findByRole('link', { name: 'Ir al inicio' })).toHaveAttribute('href', '/');
+    for (let step = 0; step < 3; step++) {
+      await userEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
+    }
+    await userEvent.click(screen.getByRole('button', { name: 'Volver al principio' }));
+    expect(screen.getByText('1 de 4')).toBeInTheDocument();
+  });
+
   it('says when the address was withdrawn', async () => {
     server.use(http.get(route, notFound));
 

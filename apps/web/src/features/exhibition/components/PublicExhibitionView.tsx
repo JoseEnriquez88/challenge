@@ -1,7 +1,8 @@
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { readApiProblem } from '../../../shared/api/apiProblem';
 import { usePageTitle } from '../../../shared/hooks/usePageTitle';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { Button, LinkButton } from '../../../shared/ui/Button';
 import { EmptyState } from '../../../shared/ui/EmptyState';
 import { useGetPublicExhibitionQuery } from '../api';
 import { ExhibitionTour } from './ExhibitionTour';
@@ -31,12 +32,35 @@ export function PublicExhibitionView({ slug }: { slug: string }) {
     >
       {(exhibition) => (
         <>
-          <Link to="/" className="self-start px-4 py-2 font-bold">
-            Órbita
-          </Link>
+          <TourHeader title={exhibition!.title} />
           <ExhibitionTour exhibition={exhibition!} fullScreen className="flex-1" />
         </>
       )}
     </AsyncContent>
+  );
+}
+
+/** Stays in view during the whole tour: where one is and how to leave. */
+function TourHeader({ title }: { title: string }) {
+  const navigate = useNavigate();
+  // The first entry of a visit has nothing behind it inside the app, as with a shared link.
+  const cameFromApp = useLocation().key !== 'default';
+
+  return (
+    <header className="border-line flex items-center gap-3 border-b px-4 py-2">
+      {cameFromApp ? (
+        <Button variant="secondary" onClick={() => void navigate(-1)}>
+          Volver
+        </Button>
+      ) : (
+        <LinkButton variant="secondary" to="/">
+          Ir al inicio
+        </LinkButton>
+      )}
+      <p className="min-w-0 flex-1 truncate font-medium">{title}</p>
+      <Link to="/" className="font-bold">
+        Órbita
+      </Link>
+    </header>
   );
 }
