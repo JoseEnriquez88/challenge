@@ -1,3 +1,4 @@
+import { LIBRARY_QUERY_MAX_LENGTH } from '@orbita/contracts';
 import { type FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { DemoExhibitionLink } from '../features/exhibition';
@@ -54,7 +55,7 @@ export default function HomePage() {
             <Input
               label="Buscar en el archivo (en inglés)"
               type="search"
-              maxLength={100}
+              maxLength={LIBRARY_QUERY_MAX_LENGTH}
               placeholder="nebula, apollo 11…"
               className="w-full"
               value={text}

@@ -1,4 +1,4 @@
-import type { ImageFiltersResponse, SearchMode } from '@orbita/contracts';
+import { type ImageFiltersResponse, LIBRARY_QUERY_MAX_LENGTH, type SearchMode } from '@orbita/contracts';
 import { Select } from '../../../shared/ui/Select';
 import type { FilterChanges, FilterValues } from '../lib/searchParams';
 import { DebouncedInput } from './DebouncedInput';
@@ -31,7 +31,7 @@ function LibraryFilters({ values, errors, options, onChange }: SearchFiltersProp
       <DebouncedInput
         label="Texto"
         type="search"
-        maxLength={100}
+        maxLength={LIBRARY_QUERY_MAX_LENGTH}
         placeholder="nebula, apollo 11…"
         value={values.q ?? ''}
         onCommit={(q) => type({ q })}

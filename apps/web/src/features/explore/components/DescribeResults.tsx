@@ -1,12 +1,14 @@
-import { MAX_SEMANTIC_PAGE, type NasaImage, type SemanticSearchResponse } from '@orbita/contracts';
+import {
+  LIBRARY_QUERY_MAX_LENGTH,
+  MAX_SEMANTIC_PAGE,
+  type NasaImage,
+  type SemanticSearchResponse,
+} from '@orbita/contracts';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ImageGrid } from '../../../shared/image/ImageGrid';
 import { EmptyState } from '../../../shared/ui/EmptyState';
 import { Pagination } from './Pagination';
-
-/** The Archive admits up to 100 characters. */
-const LIBRARY_QUERY_LENGTH = 100;
 
 interface DescribeResultsProps {
   data: SemanticSearchResponse;
@@ -35,7 +37,7 @@ export function DescribeResults({ data, onPage, renderActions }: DescribeResults
 }
 
 export function NoMatches({ data, query }: { data: SemanticSearchResponse; query: string }) {
-  const search = new URLSearchParams({ q: query.slice(0, LIBRARY_QUERY_LENGTH) });
+  const search = new URLSearchParams({ q: query.slice(0, LIBRARY_QUERY_MAX_LENGTH) });
 
   return (
     <>
