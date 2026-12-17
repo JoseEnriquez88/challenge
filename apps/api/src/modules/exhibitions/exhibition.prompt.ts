@@ -1,4 +1,5 @@
 import type { ExhibitionDraft, NasaImage } from '@orbita/contracts';
+import { toPromptData } from '../ai/prompt-data.js';
 
 /**
  * Only the name of the collection and the data of NASA: notes, tags and descriptions written by
@@ -17,8 +18,7 @@ export function buildPrompt(collectionName: string, images: NasaImage[]): string
       camara: image.camera,
     })),
   };
-  // Escaped so that a text from outside cannot close the delimiter.
-  const data = JSON.stringify(metadata, null, 2).replaceAll('<', '\\u003c');
+  const data = toPromptData(metadata);
 
   return `Sos curador de una exhibición sobre el espacio. Escribí en español.
 
