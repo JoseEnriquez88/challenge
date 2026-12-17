@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { imageSchema } from './images.js';
+import { imageIdSchema, imageSchema } from './images.js';
 import { MAX_TAGS_PER_IMAGE } from './tags.js';
 
 export const MAX_COLLECTIONS_PER_USER = 50;
@@ -35,7 +35,7 @@ export const updateCollectionRequestSchema = createCollectionRequestSchema
   .refine((body) => Object.keys(body).length > 0, 'No hay nada para cambiar');
 
 export const addCollectionItemRequestSchema = z.strictObject({
-  imageId: z.string().min(1).max(100),
+  imageId: imageIdSchema,
 });
 
 export const updateCollectionItemRequestSchema = z

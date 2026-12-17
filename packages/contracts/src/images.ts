@@ -132,6 +132,9 @@ export const imageSearchQuerySchema = z
     }
   });
 
+/** An image id as it arrives in a request. */
+export const imageIdSchema = z.string().min(1).max(100);
+
 export const imageSchema = z.object({
   id: z.string(),
   source: imageSourceSchema,

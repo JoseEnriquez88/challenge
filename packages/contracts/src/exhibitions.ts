@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { imageIdSchema } from './images.js';
 
 export const MIN_EXHIBITION_IMAGES = 3;
 export const MAX_EXHIBITION_IMAGES = 12;
@@ -20,7 +21,7 @@ export const publishExhibitionRequestSchema = z.strictObject({
   items: z
     .array(
       z.strictObject({
-        imageId: z.string().min(1).max(100),
+        imageId: imageIdSchema,
         text: requiredText('Ingresá un texto para esta imagen', EXHIBITION_TEXT_MAX_LENGTH),
       }),
     )
