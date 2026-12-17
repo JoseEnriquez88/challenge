@@ -1,3 +1,4 @@
+import { tagSlug } from '@orbita/contracts';
 import { argon2id, hash } from 'argon2';
 import { type Env, loadEnv } from '../config/env.js';
 import { ImagesRepository } from '../modules/images/images.repository.js';
@@ -37,8 +38,39 @@ async function seedDemoUser(prisma: PrismaClient, env: Env): Promise<void> {
   });
 
   await seedCollections(prisma, user.id);
+  await seedTags(prisma, user.id);
 
   console.log(`Seed: usuario demo listo (${email}).`);
+}
+
+/** Only for a demo account without tags: whoever uses it may have changed them. */
+async function seedTags(prisma: PrismaClient, userId: string): Promise<void> {
+  if ((await prisma.tag.count({ where: { userId } })) > 0) return;
+
+  for (const { images, tags } of DEMO_COLLECTIONS) {
+    for (const [index, image] of images.entries()) {
+      const { source, sourceId } = image;
+      const row = await prisma.image.findUnique({
+        where: { source_sourceId: { source, sourceId } },
+        select: { id: true },
+      });
+      if (!row) continue;
+
+      for (const name of tags[index] ?? []) {
+        const slug = tagSlug(name);
+        const tag = await prisma.tag.upsert({
+          where: { userId_slug: { userId, slug } },
+          create: { userId, name, slug },
+          update: {},
+        });
+        await prisma.imageTag.upsert({
+          where: { tagId_imageId: { tagId: tag.id, imageId: row.id } },
+          create: { tagId: tag.id, imageId: row.id, origin: 'MANUAL' },
+          update: {},
+        });
+      }
+    }
+  }
 }
 
 /** The images the semantic search can find, with their vectors already calculated. */

@@ -6,6 +6,8 @@ import { Textarea } from '../../../shared/ui/Textarea';
 interface CollectionItemControlsProps {
   item: CollectionItem;
   total: number;
+  /** False while only part of the collection is on screen. */
+  canMove?: boolean;
   onMove: (position: number) => void;
   onSaveNote: (note: string) => void;
   onRemove: () => void;
@@ -14,6 +16,7 @@ interface CollectionItemControlsProps {
 export function CollectionItemControls({
   item,
   total,
+  canMove = true,
   onMove,
   onSaveNote,
   onRemove,
@@ -40,32 +43,36 @@ export function CollectionItemControls({
 
   return (
     <div className="flex w-full flex-col gap-2">
-      <p className="sr-only" role="status">
-        Posición {item.position + 1} de {total}
-      </p>
-      <div className="grid grid-cols-2 gap-2">
-        {/* `aria-disabled` keeps the button focusable at both ends of the list. */}
-        <Button
-          ref={up}
-          variant="secondary"
-          className="aria-disabled:opacity-50"
-          aria-disabled={item.position === 0}
-          aria-label={`Subir ${title}`}
-          onClick={() => move('up')}
-        >
-          Subir
-        </Button>
-        <Button
-          ref={down}
-          variant="secondary"
-          className="aria-disabled:opacity-50"
-          aria-disabled={item.position === total - 1}
-          aria-label={`Bajar ${title}`}
-          onClick={() => move('down')}
-        >
-          Bajar
-        </Button>
-      </div>
+      {canMove && (
+        <>
+          <p className="sr-only" role="status">
+            Posición {item.position + 1} de {total}
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {/* `aria-disabled` keeps the button focusable at both ends of the list. */}
+            <Button
+              ref={up}
+              variant="secondary"
+              className="aria-disabled:opacity-50"
+              aria-disabled={item.position === 0}
+              aria-label={`Subir ${title}`}
+              onClick={() => move('up')}
+            >
+              Subir
+            </Button>
+            <Button
+              ref={down}
+              variant="secondary"
+              className="aria-disabled:opacity-50"
+              aria-disabled={item.position === total - 1}
+              aria-label={`Bajar ${title}`}
+              onClick={() => move('down')}
+            >
+              Bajar
+            </Button>
+          </div>
+        </>
+      )}
       <Textarea
         label="Nota"
         maxLength={NOTE_MAX_LENGTH}

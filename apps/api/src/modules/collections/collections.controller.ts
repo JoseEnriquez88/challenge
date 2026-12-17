@@ -1,8 +1,10 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query } from '@nestjs/common';
 import {
   type AddCollectionItemRequest,
   addCollectionItemRequestSchema,
   type CollectionDetail,
+  type CollectionDetailQuery,
+  collectionDetailQuerySchema,
   type CollectionListResponse,
   type CollectionSummary,
   type CreateCollectionRequest,
@@ -35,8 +37,12 @@ export class CollectionsController {
   }
 
   @Get(':id')
-  getById(@CurrentUser() user: AuthUser, @Param('id') id: string): Promise<CollectionDetail> {
-    return this.collections.getById(user.id, id);
+  getById(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @Query(new ZodValidationPipe(collectionDetailQuerySchema)) query: CollectionDetailQuery,
+  ): Promise<CollectionDetail> {
+    return this.collections.getById(user.id, id, query.tag);
   }
 
   @Patch(':id')

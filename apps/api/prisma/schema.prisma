@@ -19,6 +19,7 @@ model User {
   createdAt     DateTime       @default(now())
   refreshTokens RefreshToken[]
   collections   Collection[]
+  tags          Tag[]
 }
 
 model RefreshToken {
@@ -64,6 +65,7 @@ model Image {
   collectionItems CollectionItem[]
   enrichments     ImageEnrichment[]
   embedding       ImageEmbedding?
+  tags            ImageTag[]
 
   @@unique([source, sourceId])
 }
@@ -140,5 +142,34 @@ model CollectionItem {
   image        Image      @relation(fields: [imageId], references: [id], onDelete: Restrict)
 
   @@id([collectionId, imageId])
+  @@index([imageId])
+}
+
+/// Labels of one user. `slug` is the name without capitals or accents, see `tagSlug`.
+model Tag {
+  id     String     @id @default(uuid())
+  userId String
+  name   String
+  slug   String
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  images ImageTag[]
+
+  @@unique([userId, slug])
+}
+
+enum TagOrigin {
+  MANUAL
+  AI
+}
+
+/// The owner is the one of the tag: every query filters through it.
+model ImageTag {
+  tagId   String
+  imageId String
+  origin  TagOrigin
+  tag     Tag       @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  image   Image     @relation(fields: [imageId], references: [id], onDelete: Cascade)
+
+  @@id([tagId, imageId])
   @@index([imageId])
 }

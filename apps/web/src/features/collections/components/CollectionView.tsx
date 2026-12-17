@@ -15,12 +15,14 @@ import { EditCollectionDialog } from './EditCollectionDialog';
 
 interface CollectionViewProps {
   id: string;
+  /** Show only the images that have all these tags. */
+  tagIds?: string[];
   /** Actions the page offers over each image, apart from the collection ones. */
   renderActions?: (image: NasaImage) => ReactNode;
 }
 
-export function CollectionView({ id, renderActions }: CollectionViewProps) {
-  const { currentData, isError, error, refetch } = useGetCollectionQuery(id);
+export function CollectionView({ id, tagIds = [], renderActions }: CollectionViewProps) {
+  const { currentData, isError, error, refetch } = useGetCollectionQuery({ id, tagIds });
 
   return (
     <AsyncContent
@@ -32,7 +34,11 @@ export function CollectionView({ id, renderActions }: CollectionViewProps) {
       {(collection) => (
         <>
           <Header collection={collection} />
-          <Items collection={collection} renderActions={renderActions} />
+          <Items
+            collection={collection}
+            filtered={tagIds.length > 0}
+            renderActions={renderActions}
+          />
         </>
       )}
     </AsyncContent>
@@ -43,14 +49,14 @@ function Header({ collection }: { collection: CollectionDetail }) {
   const [dialog, setDialog] = useState<'edit' | 'delete' | null>(null);
   const [updateCollection] = useUpdateCollectionMutation();
   const navigate = useNavigate();
-  const { id, name, description, items } = collection;
+  const { id, name, description, imageCount } = collection;
   const close = () => setDialog(null);
 
   return (
     <header className="flex flex-col gap-2">
       <h1 className="text-2xl font-bold break-words sm:text-3xl">{name}</h1>
       {description && <p className="whitespace-pre-line">{description}</p>}
-      <p className="text-muted text-sm">{imagesLabel(items.length)}</p>
+      <p className="text-muted text-sm">{imagesLabel(imageCount)}</p>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" onClick={() => setDialog('edit')}>
           Editar
@@ -75,7 +81,7 @@ function Header({ collection }: { collection: CollectionDetail }) {
         open={dialog === 'delete'}
         id={id}
         name={name}
-        imageCount={items.length}
+        imageCount={imageCount}
         onClose={close}
         onDeleted={() => void navigate('/colecciones', { replace: true })}
       />
@@ -85,12 +91,23 @@ function Header({ collection }: { collection: CollectionDetail }) {
 
 function Items({
   collection,
+  filtered,
   renderActions,
 }: {
   collection: CollectionDetail;
+  filtered: boolean;
   renderActions?: (image: NasaImage) => ReactNode;
 }) {
   const { move, saveNote, remove } = useCollectionItems(collection.id);
+
+  if (filtered && collection.items.length === 0 && collection.imageCount > 0) {
+    return (
+      <EmptyState
+        title="Ninguna imagen tiene todos esos tags"
+        description="Quitá algún tag del filtro."
+      />
+    );
+  }
 
   if (collection.items.length === 0) {
     return (
@@ -113,7 +130,8 @@ function Items({
                 {renderActions?.(item.image)}
                 <CollectionItemControls
                   item={item}
-                  total={collection.items.length}
+                  total={collection.imageCount}
+                  canMove={!filtered}
                   onMove={(position) => move(item.image.id, position)}
                   onSaveNote={(note) => saveNote(item.image.id, note)}
                   onRemove={() => remove(item.image.id)}
