@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { imageIdSchema } from './images.js';
+import { imageIdSchema, roverSchema } from './images.js';
 
 export const MIN_EXHIBITION_IMAGES = 3;
 export const MAX_EXHIBITION_IMAGES = 12;
@@ -56,7 +56,7 @@ export const exhibitionImageSchema = z.object({
   title: z.string(),
   takenAt: z.iso.datetime().nullable(),
   mission: z.string().nullable(),
-  rover: z.enum(['curiosity', 'perseverance']).nullable(),
+  rover: roverSchema.nullable(),
   camera: z.string().nullable(),
   credit: z.string().nullable(),
   mediumUrl: z.string(),
