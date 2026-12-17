@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import type { TagOrigin } from '@orbita/contracts';
 import { Prisma } from '../../database/generated/client.js';
 import { PrismaService } from '../../database/prisma.service.js';
+import { isUniqueViolation } from '../../database/unique-violation.js';
 
 export interface TagRecord {
   id: string;
@@ -86,9 +87,7 @@ export class TagsRepository {
       const { count } = await this.prisma.tag.updateMany({ where: { id, userId }, data });
       return count === 0 ? 'missing' : 'ok';
     } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-        return 'duplicate';
-      }
+      if (isUniqueViolation(error)) return 'duplicate';
       throw error;
     }
   }
