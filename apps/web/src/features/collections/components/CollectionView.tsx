@@ -1,14 +1,15 @@
 import type { CollectionDetail, NasaImage } from '@orbita/contracts';
 import { type ReactNode, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { readApiProblem } from '../../../shared/api/apiProblem';
+import { EmptyCollection } from '../../../shared/image/EmptyCollection';
 import { ImageCard } from '../../../shared/image/ImageCard';
+import { imagesLabel } from '../../../shared/image/imagesLabel';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Button } from '../../../shared/ui/Button';
-import { EmptyState } from '../../../shared/ui/EmptyState';
+import { useToast } from '../../../shared/ui/Toast';
 import { useGetCollectionQuery, useUpdateCollectionMutation } from '../api';
 import { useCollectionItems } from '../hooks/useCollectionItems';
-import { imagesLabel } from '../lib/imagesLabel';
 import { CollectionItemControls } from './CollectionItemControls';
 import { DeleteCollectionDialog } from './DeleteCollectionDialog';
 import { EditCollectionDialog } from './EditCollectionDialog';
@@ -65,6 +66,7 @@ function Header({ collection, actions }: { collection: CollectionDetail; actions
   const [dialog, setDialog] = useState<'edit' | 'delete' | null>(null);
   const [updateCollection] = useUpdateCollectionMutation();
   const navigate = useNavigate();
+  const toast = useToast();
   const { id, name, description, imageCount } = collection;
   const close = () => setDialog(null);
 
@@ -92,6 +94,7 @@ function Header({ collection, actions }: { collection: CollectionDetail; actions
         onSubmit={async (body) => {
           await updateCollection({ id, body }).unwrap();
           close();
+          toast('Cambios guardados');
         }}
       />
       <DeleteCollectionDialog
@@ -117,23 +120,8 @@ function Items({
 }) {
   const { move, saveNote, remove } = useCollectionItems(collection.id);
 
-  if (filtered && collection.items.length === 0 && collection.imageCount > 0) {
-    return (
-      <EmptyState
-        title="Ninguna imagen tiene todos esos tags"
-        description="Quitá algún tag del filtro."
-      />
-    );
-  }
-
   if (collection.items.length === 0) {
-    return (
-      <EmptyState
-        title="Esta colección está vacía"
-        description="Guardá imágenes desde la búsqueda."
-        action={<ExploreLink />}
-      />
-    );
+    return <EmptyCollection filteredOut={filtered && collection.imageCount > 0} />;
   }
 
   return (
@@ -159,13 +147,5 @@ function Items({
         </li>
       ))}
     </ol>
-  );
-}
-
-function ExploreLink(): ReactNode {
-  return (
-    <Link to="/explorar" className="text-accent underline">
-      Explorar las imágenes
-    </Link>
   );
 }

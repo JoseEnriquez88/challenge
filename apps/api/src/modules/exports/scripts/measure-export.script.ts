@@ -3,6 +3,7 @@ import { ImageDownloader } from '../../ai/image-downloader.js';
 import { CATALOG_PATH, readCatalog } from '../../semantic-search/catalog/catalog-file.js';
 import { renderPdf } from '../document/render-pdf.js';
 import { downloadPictures } from '../download-pictures.js';
+import { MAX_DESCRIPTION_LENGTH } from '../export-document.js';
 
 /** Time and peak memory of the largest export, with real images of the catalog. */
 const entries = (await readCatalog(CATALOG_PATH)).slice(0, MAX_EXPORT_IMAGES);
@@ -25,7 +26,7 @@ const content = await renderPdf({
     imageId: image.sourceId,
     title: image.title,
     facts: [{ label: 'Crédito', value: image.credit ?? 'NASA' }],
-    description: image.description?.slice(0, 1200) ?? null,
+    description: image.description?.slice(0, MAX_DESCRIPTION_LENGTH) ?? null,
     note: null,
     ai: null,
     originalUrl: image.originalUrl,

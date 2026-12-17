@@ -1,5 +1,6 @@
 import { type ImageEnrichment, imageEnrichmentSchema } from '@orbita/contracts';
 import { baseApi } from '../../shared/api/baseApi';
+import { nullWhenMissing } from '../../shared/api/nullWhenMissing';
 
 const url = (imageId: string) => `images/${encodeURIComponent(imageId)}/enrichment`;
 
@@ -8,11 +9,7 @@ const queries = baseApi.injectEndpoints({
     /** `null` means nobody has generated it yet, which is not an error. */
     getEnrichment: build.query<ImageEnrichment | null, string>({
       async queryFn(imageId, _api, _extra, baseQuery) {
-        const result = await baseQuery(url(imageId));
-        if (result.error) {
-          return result.error.status === 404 ? { data: null } : { error: result.error };
-        }
-        return { data: imageEnrichmentSchema.parse(result.data) };
+        return nullWhenMissing(await baseQuery(url(imageId)), imageEnrichmentSchema);
       },
     }),
   }),

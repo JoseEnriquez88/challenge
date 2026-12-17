@@ -1,4 +1,4 @@
-import { type ImageFiltersResponse, ROVER_CAMERAS } from '@orbita/contracts';
+import { type ImageFiltersResponse, ROVER_CAMERAS, ROVER_NAMES } from '@orbita/contracts';
 
 interface Mission {
   id: string;
@@ -19,8 +19,6 @@ export const MISSIONS: readonly Mission[] = [
   { id: 'voyager', name: 'Voyager', term: 'voyager' },
   { id: 'webb', name: 'James Webb', term: 'james webb' },
 ];
-
-const ROVER_NAMES = { curiosity: 'Curiosity', perseverance: 'Perseverance' } as const;
 
 export function buildFilters(): ImageFiltersResponse {
   return {

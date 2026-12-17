@@ -1,4 +1,5 @@
 import type { EnrichmentContent, NasaImage } from '@orbita/contracts';
+import { toPromptData } from '../ai/prompt-data.js';
 
 /** Change it every time the prompt changes: results of another version are not reused. */
 export const PROMPT_VERSION = '1';
@@ -15,8 +16,7 @@ export function buildPrompt(image: NasaImage): string {
     credito: image.credit,
     palabrasClave: image.keywords,
   };
-  // Escaped so that a text from NASA cannot close the delimiter.
-  const data = JSON.stringify(metadata, null, 2).replaceAll('<', '\\u003c');
+  const data = toPromptData(metadata);
 
   return `Sos un divulgador de astronomía. Escribí en español sobre la imagen adjunta.
 

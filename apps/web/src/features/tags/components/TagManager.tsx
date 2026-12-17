@@ -1,7 +1,8 @@
-import { type Tag, updateTagRequestSchema } from '@orbita/contracts';
+import { type Tag, TAG_MAX_LENGTH, updateTagRequestSchema } from '@orbita/contracts';
 import { type FormEvent, useState } from 'react';
 import { readApiProblem } from '../../../shared/api/apiProblem';
 import { useSchemaForm } from '../../../shared/hooks/useSchemaForm';
+import { imagesLabel } from '../../../shared/image/imagesLabel';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Button } from '../../../shared/ui/Button';
 import { Dialog } from '../../../shared/ui/Dialog';
@@ -38,9 +39,7 @@ export function TagManager() {
                 className="rounded-card border-line bg-surface flex flex-wrap items-center gap-3 border p-3"
               >
                 <span className="min-w-0 flex-1 break-all">{tag.name}</span>
-                <span className="text-muted text-sm">
-                  {tag.count === 1 ? '1 imagen' : `${tag.count} imágenes`}
-                </span>
+                <span className="text-muted text-sm">{imagesLabel(tag.count)}</span>
                 <Button
                   variant="secondary"
                   aria-label={`Renombrar ${tag.name}`}
@@ -75,6 +74,7 @@ export function TagManager() {
 function RenameForm({ tag, onDone }: { tag: Tag; onDone: () => void }) {
   const form = useSchemaForm(updateTagRequestSchema, { name: tag.name });
   const [rename, { isLoading, error }] = useRenameTagMutation();
+  const toast = useToast();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -84,6 +84,7 @@ function RenameForm({ tag, onDone }: { tag: Tag; onDone: () => void }) {
     try {
       await rename({ id: tag.id, name: values.name }).unwrap();
       onDone();
+      toast('Tag renombrado');
     } catch (failure) {
       form.setFieldErrors(readApiProblem(failure).fields);
     }
@@ -95,6 +96,7 @@ function RenameForm({ tag, onDone }: { tag: Tag; onDone: () => void }) {
     <form onSubmit={submit} noValidate className="text-ink flex flex-col gap-3">
       <Input
         label="Nombre"
+        maxLength={TAG_MAX_LENGTH}
         value={form.values.name}
         error={form.errors.name}
         onChange={(event) => form.setField('name', event.target.value)}
@@ -124,6 +126,7 @@ function DeleteTagDialog({ tag, onClose }: { tag: Tag | null; onClose: () => voi
   async function confirm(id: string) {
     try {
       await deleteTag(id).unwrap();
+      toast('Tag eliminado');
     } catch (error) {
       toast(readApiProblem(error).message);
     }

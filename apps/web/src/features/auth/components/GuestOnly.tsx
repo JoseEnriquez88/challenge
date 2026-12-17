@@ -1,7 +1,6 @@
 import { Navigate, Outlet, useSearchParams } from 'react-router';
-import { ErrorState } from '../../../shared/ui/ErrorState';
-import { Spinner } from '../../../shared/ui/Spinner';
 import { useSession } from '../hooks/useSession';
+import { SessionPending } from './SessionPending';
 import { safeNextPath } from '../lib/redirect';
 
 /**
@@ -9,14 +8,10 @@ import { safeNextPath } from '../lib/redirect';
  * a spinner, so a person who is already signed in never sees the form flash by.
  */
 export function GuestOnly() {
-  const { status, retryRestore } = useSession();
+  const { status } = useSession();
   const [params] = useSearchParams();
 
-  if (status === 'unknown') return <Spinner label="Comprobando tu sesión" />;
-
-  if (status === 'unavailable') {
-    return <ErrorState message="No pudimos comprobar tu sesión." onRetry={retryRestore} />;
-  }
+  if (status === 'unknown' || status === 'unavailable') return <SessionPending status={status} />;
 
   if (status === 'authenticated') {
     return <Navigate to={safeNextPath(params.get('next'))} replace />;

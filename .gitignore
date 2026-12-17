@@ -6,6 +6,7 @@ node_modules/
 # Salida de compilación y de tests
 dist/
 coverage/
+test-results/
 *.tsbuildinfo
 
 # Cliente de Prisma generado

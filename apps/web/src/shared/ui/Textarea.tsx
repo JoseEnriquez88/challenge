@@ -14,7 +14,7 @@ export function Textarea({ label, error, className = '', ...props }: TextareaPro
       <textarea
         id={id}
         rows={3}
-        className={`rounded-card border-line bg-surface text-ink border px-3 py-2 ${className}`}
+        className={`rounded-card border-field bg-surface text-ink border px-3 py-2 ${className}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         {...props}

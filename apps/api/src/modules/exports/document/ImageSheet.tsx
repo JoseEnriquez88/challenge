@@ -11,6 +11,7 @@ export function ImageSheet({ sheet, name }: { sheet: ExportSheet; name: string }
   return (
     <Page size="A4" style={styles.page}>
       <Text style={styles.title}>{title}</Text>
+      <View style={styles.titleRule} />
       {picture ? (
         <Image src={picture} style={styles.picture} />
       ) : (
@@ -18,11 +19,14 @@ export function ImageSheet({ sheet, name }: { sheet: ExportSheet; name: string }
           <Text style={styles.muted}>No pudimos descargar esta imagen.</Text>
         </View>
       )}
-      {facts.map(({ label, value }) => (
-        <Text key={label} style={styles.muted}>
-          {label}: {value}
-        </Text>
-      ))}
+      <View style={styles.facts}>
+        {facts.map(({ label, value }) => (
+          <Text key={label} style={styles.fact}>
+            <Text style={styles.factLabel}>{label}: </Text>
+            {value}
+          </Text>
+        ))}
+      </View>
       {description ? (
         <>
           <Text style={styles.heading}>Descripción</Text>
@@ -48,7 +52,7 @@ function AiContext({ content }: { content: EnrichmentContent }) {
   const { summary, curiosities, historicalContext, caveat } = content;
 
   return (
-    <>
+    <View style={styles.ai}>
       <Text style={styles.heading}>{AI_CONTEXT_TITLE}</Text>
       <Text style={[styles.paragraph, styles.muted]}>{AI_DISCLAIMER}</Text>
       <Text style={styles.paragraph}>{summary}</Text>
@@ -61,6 +65,6 @@ function AiContext({ content }: { content: EnrichmentContent }) {
       <Text style={styles.heading}>Contexto histórico</Text>
       <Text style={styles.paragraph}>{historicalContext}</Text>
       {caveat ? <Text style={styles.muted}>Para tener en cuenta: {caveat}</Text> : null}
-    </>
+    </View>
   );
 }

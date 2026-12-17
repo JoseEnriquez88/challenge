@@ -7,6 +7,7 @@ import {
   tagSlug,
 } from '@orbita/contracts';
 import { z } from 'zod';
+import { toPromptData } from '../ai/prompt-data.js';
 
 /** The user's most used tags are enough to guide the model. */
 const KNOWN_TAGS_IN_PROMPT = 100;
@@ -25,8 +26,7 @@ export function buildPrompt(image: NasaImage, knownTags: string[]): string {
     palabrasClave: image.keywords,
     tagsDelUsuario: knownTags.slice(0, KNOWN_TAGS_IN_PROMPT),
   };
-  // Escaped so that a text from NASA or from the user cannot close the delimiter.
-  const json = JSON.stringify(data, null, 2).replaceAll('<', '\\u003c');
+  const json = toPromptData(data);
 
   return `Proponé entre ${MIN_TAG_SUGGESTIONS} y ${MAX_TAG_SUGGESTIONS} tags en español para la imagen adjunta.
 

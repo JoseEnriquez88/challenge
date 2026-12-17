@@ -74,7 +74,7 @@ export function TagInput({
             disabled={full}
             autoComplete="off"
             onChange={(event) => setText(event.target.value)}
-            className="rounded-card border-line bg-surface min-h-11 min-w-0 flex-1 border px-3 disabled:opacity-50"
+            className="rounded-card border-field bg-surface min-h-11 min-w-0 flex-1 border px-3 disabled:opacity-50"
           />
           <Button type="submit" variant="secondary" disabled={full}>
             Agregar

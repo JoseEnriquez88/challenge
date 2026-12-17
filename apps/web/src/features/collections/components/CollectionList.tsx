@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Button } from '../../../shared/ui/Button';
 import { EmptyState } from '../../../shared/ui/EmptyState';
+import { useToast } from '../../../shared/ui/Toast';
 import { useCollectionList } from '../hooks/useCollectionList';
 import { CollectionCard } from './CollectionCard';
 import { DeleteCollectionDialog } from './DeleteCollectionDialog';
@@ -11,7 +12,11 @@ import { EditCollectionDialog } from './EditCollectionDialog';
 export function CollectionList() {
   const { data, isError, errorMessage, retry, create } = useCollectionList();
   const [creating, setCreating] = useState(false);
-  const [deleting, setDeleting] = useState<CollectionSummary | null>(null);
+  // The dialog stays mounted after closing, so the focus goes back to the button that opened it.
+  const [deleting, setDeleting] = useState<{ target: CollectionSummary; open: boolean } | null>(
+    null,
+  );
+  const toast = useToast();
 
   const newButton = <Button onClick={() => setCreating(true)}>Nueva colección</Button>;
 
@@ -42,7 +47,7 @@ export function CollectionList() {
                     actions={
                       <Button
                         variant="secondary"
-                        onClick={() => setDeleting(collection)}
+                        onClick={() => setDeleting({ target: collection, open: true })}
                         aria-label={`Eliminar ${collection.name}`}
                       >
                         Eliminar
@@ -64,15 +69,16 @@ export function CollectionList() {
         onSubmit={async (values) => {
           await create(values);
           setCreating(false);
+          toast('Colección creada');
         }}
       />
       {deleting && (
         <DeleteCollectionDialog
-          open
-          id={deleting.id}
-          name={deleting.name}
-          imageCount={deleting.imageCount}
-          onClose={() => setDeleting(null)}
+          open={deleting.open}
+          id={deleting.target.id}
+          name={deleting.target.name}
+          imageCount={deleting.target.imageCount}
+          onClose={() => setDeleting({ ...deleting, open: false })}
         />
       )}
     </>

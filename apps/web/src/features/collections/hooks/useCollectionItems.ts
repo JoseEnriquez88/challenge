@@ -9,9 +9,10 @@ export function useCollectionItems(collectionId: string) {
   const toast = useToast();
 
   /** The cache is already updated; on failure it goes back and the person is told. */
-  async function report(request: { unwrap: () => Promise<unknown> }) {
+  async function report(request: { unwrap: () => Promise<unknown> }, success?: string) {
     try {
       await request.unwrap();
+      if (success) toast(success);
     } catch (error) {
       toast(readApiProblem(error).message);
     }
@@ -21,7 +22,8 @@ export function useCollectionItems(collectionId: string) {
     move: (imageId: string, position: number) =>
       void report(updateItem({ collectionId, imageId, position })),
     saveNote: (imageId: string, note: string) =>
-      void report(updateItem({ collectionId, imageId, note })),
-    remove: (imageId: string) => void report(removeItem({ collectionId, imageId })),
+      void report(updateItem({ collectionId, imageId, note }), 'Nota guardada'),
+    remove: (imageId: string) =>
+      void report(removeItem({ collectionId, imageId }), 'Imagen quitada de la colección'),
   };
 }

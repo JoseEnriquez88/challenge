@@ -1,5 +1,6 @@
 import { type Comparison, comparisonSchema, imageSchema, type NasaImage } from '@orbita/contracts';
 import { baseApi } from '../../shared/api/baseApi';
+import { imageTags } from '../../shared/api/imageTags';
 
 const comparisonApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -14,8 +15,7 @@ const comparisonApi = baseApi.injectEndpoints({
 
         return { data: { items: results.map((result) => imageSchema.parse(result.data)) } };
       },
-      providesTags: (result) =>
-        result?.items.map((image) => ({ type: 'Image' as const, id: image.id })) ?? [],
+      providesTags: imageTags,
     }),
     createComparison: build.mutation<Comparison, string[]>({
       query: (imageIds) => ({ url: 'comparisons', method: 'POST', body: { imageIds } }),

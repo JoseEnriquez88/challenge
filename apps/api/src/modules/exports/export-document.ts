@@ -4,6 +4,7 @@ import {
   MAX_EXPORT_IMAGES,
   type NasaImage,
   ROVER_CAMERAS,
+  ROVER_NAMES,
 } from '@orbita/contracts';
 
 /** NASA descriptions can run for pages: the sheet keeps the start and links to the original. */
@@ -76,7 +77,7 @@ function factsOf(image: NasaImage): ExportSheet['facts'] {
   const facts = {
     Fecha: takenAt && dateFormat.format(new Date(takenAt)),
     Misión: mission,
-    Rover: rover && (rover === 'curiosity' ? 'Curiosity' : 'Perseverance'),
+    Rover: rover && ROVER_NAMES[rover],
     Cámara: rover
       ? (ROVER_CAMERAS[rover].find((item) => item.id === camera)?.name ?? camera)
       : camera,

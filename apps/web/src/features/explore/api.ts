@@ -7,6 +7,7 @@ import {
   semanticSearchResponseSchema,
 } from '@orbita/contracts';
 import { baseApi } from '../../shared/api/baseApi';
+import { imageTags } from '../../shared/api/imageTags';
 
 /** NASA can take a while, and the API retries once. */
 const SEARCH_TIMEOUT_MS = 30_000;
@@ -17,8 +18,7 @@ export const exploreApi = baseApi.injectEndpoints({
       // The argument is the query string, already validated.
       query: (search) => ({ url: `images/search?${search}`, timeout: SEARCH_TIMEOUT_MS }),
       transformResponse: (response) => imageSearchResponseSchema.parse(response),
-      providesTags: (result) =>
-        result?.items.map((image) => ({ type: 'Image' as const, id: image.id })) ?? [],
+      providesTags: imageTags,
     }),
     searchByDescription: build.query<SemanticSearchResponse, string>({
       query: (search) => ({
@@ -26,8 +26,7 @@ export const exploreApi = baseApi.injectEndpoints({
         timeout: SEARCH_TIMEOUT_MS,
       }),
       transformResponse: (response) => semanticSearchResponseSchema.parse(response),
-      providesTags: (result) =>
-        result?.items.map((image) => ({ type: 'Image' as const, id: image.id })) ?? [],
+      providesTags: imageTags,
     }),
     getImageFilters: build.query<ImageFiltersResponse, void>({
       query: () => 'images/filters',

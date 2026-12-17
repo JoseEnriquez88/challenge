@@ -4,6 +4,11 @@ export const imageSourceSchema = z.enum(['LIBRARY', 'MARS_RAW']);
 export const searchModeSchema = z.enum(['library', 'mars']);
 export const roverSchema = z.enum(['curiosity', 'perseverance']);
 
+export const ROVER_NAMES = {
+  curiosity: 'Curiosity',
+  perseverance: 'Perseverance',
+} as const satisfies Record<z.infer<typeof roverSchema>, string>;
+
 /** Camera codes are the ones each JPL feed expects, checked on 2026-12-16. */
 export const ROVER_CAMERAS = {
   curiosity: [
@@ -38,6 +43,8 @@ export const DEFAULT_PAGE_SIZE = 24;
 export const MAX_PAGE_SIZE = 48;
 /** The Image Library rejects anything past its first 10,000 results. */
 export const LIBRARY_MAX_RESULTS = 10_000;
+/** Longest text of a search in the Image Library. */
+export const LIBRARY_QUERY_MAX_LENGTH = 100;
 
 const LIBRARY_ONLY = ['q', 'mission', 'yearFrom', 'yearTo'] as const;
 const MARS_ONLY = ['rover', 'camera', 'dateFrom', 'dateTo', 'sol'] as const;
@@ -55,7 +62,15 @@ export const imageSearchQuerySchema = z
   .strictObject(
     {
       mode: searchModeSchema.default('library'),
-      q: z.string().trim().min(1).max(100, 'La búsqueda admite hasta 100 caracteres').optional(),
+      q: z
+        .string()
+        .trim()
+        .min(1)
+        .max(
+          LIBRARY_QUERY_MAX_LENGTH,
+          `La búsqueda admite hasta ${LIBRARY_QUERY_MAX_LENGTH} caracteres`,
+        )
+        .optional(),
       mission: z.string().min(1).max(50).optional(),
       yearFrom: yearSchema.optional(),
       yearTo: yearSchema.optional(),
@@ -116,6 +131,9 @@ export const imageSearchQuerySchema = z
       reject('dateTo', 'La fecha final no puede ser anterior a la inicial');
     }
   });
+
+/** An image id as it arrives in a request. */
+export const imageIdSchema = z.string().min(1).max(100);
 
 export const imageSchema = z.object({
   id: z.string(),
