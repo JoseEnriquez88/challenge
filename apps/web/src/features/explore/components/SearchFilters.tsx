@@ -1,4 +1,9 @@
-import { type ImageFiltersResponse, LIBRARY_QUERY_MAX_LENGTH, ROVER_NAMES, type SearchMode } from '@orbita/contracts';
+import {
+  type ImageFiltersResponse,
+  LIBRARY_QUERY_MAX_LENGTH,
+  ROVER_NAMES,
+  type SearchMode,
+} from '@orbita/contracts';
 import { Select } from '../../../shared/ui/Select';
 import type { FilterChanges, FilterValues } from '../lib/searchParams';
 import { DebouncedInput } from './DebouncedInput';
