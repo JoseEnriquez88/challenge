@@ -73,6 +73,12 @@ export class ImagesService {
     return annotated ?? image;
   }
 
+  /** In the order of the ids. With a user, annotated with their collections. */
+  async findByIds(ids: string[], userId?: string): Promise<NasaImage[]> {
+    const images = (await this.repository.findByIds(ids)).map(toPublicImage);
+    return userId ? this.membership.annotate(userId, images) : images;
+  }
+
   /** The public shape of an image another module has read. */
   present(record: ImageRecord): NasaImage {
     return toPublicImage(record);

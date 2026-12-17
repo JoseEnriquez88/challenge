@@ -4,6 +4,8 @@ import { AiProvider, EMBEDDING_DIMENSIONS, type GenerateObjectRequest } from '..
 /** Deterministic and offline. Each feature writes its own example, marked as such. */
 export class MockAiProvider extends AiProvider {
   readonly model = 'mock';
+  readonly embeddingModel: string = 'mock';
+  readonly comparesMeaning: boolean = false;
 
   generateObject<T>({ schema, example }: GenerateObjectRequest<T>): Promise<T> {
     return Promise.resolve(schema.parse(example));

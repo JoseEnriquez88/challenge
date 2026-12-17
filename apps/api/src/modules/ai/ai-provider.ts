@@ -20,6 +20,12 @@ export abstract class AiProvider {
   /** Model that writes the objects. Saved with every result. */
   abstract readonly model: string;
 
+  /** Model behind `embed`. Vectors of different models cannot be compared. */
+  abstract readonly embeddingModel: string;
+
+  /** False when `embed` gives vectors without meaning, so search has to compare words. */
+  abstract readonly comparesMeaning: boolean;
+
   abstract generateObject<T>(request: GenerateObjectRequest<T>): Promise<T>;
 
   abstract embed(texts: string[]): Promise<number[][]>;
