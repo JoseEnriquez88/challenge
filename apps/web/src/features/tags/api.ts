@@ -11,6 +11,8 @@ import {
 } from '@orbita/contracts';
 import { baseApi } from '../../shared/api/baseApi';
 
+const tagUrl = (id: string) => `tags/${encodeURIComponent(id)}`;
+
 const imageTagsUrl = (imageId: string) => `images/${encodeURIComponent(imageId)}/tags`;
 
 const queries = baseApi.injectEndpoints({
@@ -60,12 +62,12 @@ const mutations = queries.injectEndpoints({
       transformResponse: (response) => tagSuggestionsResponseSchema.parse(response),
     }),
     renameTag: build.mutation<Tag, { id: string; name: string }>({
-      query: ({ id, name }) => ({ url: `tags/${id}`, method: 'PATCH', body: { name } }),
+      query: ({ id, name }) => ({ url: tagUrl(id), method: 'PATCH', body: { name } }),
       transformResponse: (response) => tagSchema.parse(response),
       invalidatesTags: ['Tag'],
     }),
     deleteTag: build.mutation<void, string>({
-      query: (id) => ({ url: `tags/${id}`, method: 'DELETE' }),
+      query: (id) => ({ url: tagUrl(id), method: 'DELETE' }),
       invalidatesTags: ['Tag'],
     }),
   }),
