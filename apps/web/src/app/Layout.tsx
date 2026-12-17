@@ -1,7 +1,8 @@
-import { NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet, useMatches } from 'react-router';
 import { AuthNav, useRestoreSession } from '../features/auth';
 import { CompareTray } from '../features/comparison';
 import { ServerStatusNotice } from '../features/system';
+import { usePageTitle } from '../shared/hooks/usePageTitle';
 
 const LINKS = [
   { to: '/', label: 'Inicio' },
@@ -12,6 +13,9 @@ const LINKS = [
 export function Layout() {
   // Recovers the session once, whichever page the visit starts on.
   useRestoreSession();
+  // Each route names its own tab, in `router.tsx`.
+  const handle = useMatches().at(-1)?.handle as { title?: string } | undefined;
+  usePageTitle(handle?.title);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -29,7 +33,7 @@ export function Layout() {
           <NavLink to="/" className="text-lg font-bold">
             Órbita
           </NavLink>
-          <ul className="flex gap-4">
+          <ul className="flex flex-wrap gap-x-4 [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center">
             {LINKS.map((link) => (
               <li key={link.to}>
                 <NavLink

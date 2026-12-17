@@ -13,7 +13,7 @@ export function Select({ label, error, className = '', children, ...props }: Sel
       </label>
       <select
         id={id}
-        className={`rounded-card border-line bg-surface text-ink min-h-11 border px-3 ${className}`}
+        className={`rounded-card border-field bg-surface text-ink min-h-11 border px-3 ${className}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         {...props}

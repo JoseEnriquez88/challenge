@@ -13,7 +13,7 @@ export function Input({ label, error, className = '', ...props }: InputProps) {
       </label>
       <input
         id={id}
-        className={`rounded-card border-line bg-surface min-h-11 border px-3 ${className}`}
+        className={`rounded-card border-field bg-surface min-h-11 border px-3 ${className}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         {...props}
