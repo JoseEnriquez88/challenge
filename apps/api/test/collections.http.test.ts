@@ -10,6 +10,7 @@ import {
   imageSchema,
   MAX_COLLECTIONS_PER_USER,
   MAX_IMAGES_PER_COLLECTION,
+  timelineResponseSchema,
 } from '@orbita/contracts';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -226,6 +227,45 @@ describe('ownership', () => {
       name: 'Marte',
       items: [{ image: { id: 'img-1' }, note: '' }],
     });
+  });
+});
+
+describe('timeline', () => {
+  const read = async (id: string, query = '') => {
+    const response = await api(ana).get(`collections/${id}/timeline${query}`).expect(200);
+    return timelineResponseSchema.parse(response.body);
+  };
+
+  it('answers an empty collection with no groups', async () => {
+    const id = await createCollection(ana);
+
+    expect(await read(id)).toEqual({ groupBy: 'day', imageCount: 0, groups: [] });
+  });
+
+  it('groups the images by date, with the scale it is asked for', async () => {
+    const id = await createCollection(ana);
+    const [old, recent] = await images.upsertImages([
+      { ...newImage(10), takenAt: new Date('1969-07-20T00:00:00Z') },
+      { ...newImage(11), takenAt: new Date('2023-01-01T00:00:00Z') },
+    ]);
+    for (const imageId of [recent!, old!, 'img-1']) await add(ana, id, imageId).expect(204);
+
+    const timeline = await read(id);
+    expect(timeline.groupBy).toBe('year');
+    expect(timeline.groups.map((group) => [group.period, group.count])).toEqual([
+      ['1969', 1],
+      ['2023', 1],
+      [null, 1],
+    ]);
+    expect((await read(id, '?groupBy=day')).groups[0]?.period).toBe('1969-07-20');
+    await api(ana).get(`collections/${id}/timeline?groupBy=week`).expect(400);
+  });
+
+  it('is only for the owner', async () => {
+    const id = await createCollection(ana);
+
+    await api().get(`collections/${id}/timeline`).expect(401);
+    await api(beto).get(`collections/${id}/timeline`).expect(404);
   });
 });
 

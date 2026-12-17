@@ -1,9 +1,15 @@
-import type { CollectionDetail, CollectionSummary, NasaImage } from '@orbita/contracts';
+import type {
+  CollectionDetail,
+  CollectionSummary,
+  NasaImage,
+  TimelineResponse,
+} from '@orbita/contracts';
 import type {
   CollectionDetailRecord,
   CollectionRecord,
   CollectionSummaryRecord,
 } from './collections.repository.js';
+import type { buildTimeline } from './timeline.js';
 
 export function toPublicCollection(record: CollectionRecord) {
   return {
@@ -28,6 +34,23 @@ export function toPublicDetail(
       note: item.note,
       position: item.position,
       addedAt: item.addedAt.toISOString(),
+    })),
+  };
+}
+
+export function toPublicTimeline(
+  record: CollectionDetailRecord,
+  timeline: ReturnType<typeof buildTimeline<CollectionDetailRecord['items'][number]['image']>>,
+  presentImage: (image: CollectionDetailRecord['items'][number]['image']) => NasaImage,
+): TimelineResponse {
+  return {
+    groupBy: timeline.groupBy,
+    imageCount: record.imageCount,
+    groups: timeline.groups.map((group) => ({
+      period: group.period,
+      count: group.items.length,
+      emptyBefore: group.emptyBefore,
+      items: group.items.map(presentImage),
     })),
   };
 }

@@ -9,6 +9,9 @@ import {
   type CollectionSummary,
   type CreateCollectionRequest,
   createCollectionRequestSchema,
+  type TimelineQuery,
+  timelineQuerySchema,
+  type TimelineResponse,
   type UpdateCollectionItemRequest,
   updateCollectionItemRequestSchema,
   type UpdateCollectionRequest,
@@ -43,6 +46,15 @@ export class CollectionsController {
     @Query(new ZodValidationPipe(collectionDetailQuerySchema)) query: CollectionDetailQuery,
   ): Promise<CollectionDetail> {
     return this.collections.getById(user.id, id, query.tag);
+  }
+
+  @Get(':id/timeline')
+  getTimeline(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @Query(new ZodValidationPipe(timelineQuerySchema)) query: TimelineQuery,
+  ): Promise<TimelineResponse> {
+    return this.collections.getTimeline(user.id, id, query);
   }
 
   @Patch(':id')
