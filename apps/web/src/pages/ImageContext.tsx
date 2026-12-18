@@ -8,8 +8,9 @@ export function ImageContext({ imageId }: { imageId: string }) {
 
   return (
     <>
+      {/* Tags belong to each person; the context with AI is shared and open to everyone. */}
       {session.ready && <ImageTags key={`tags-${imageId}`} imageId={imageId} />}
-      <EnrichmentPanel key={imageId} imageId={imageId} {...session} />
+      <EnrichmentPanel key={imageId} imageId={imageId} />
     </>
   );
 }

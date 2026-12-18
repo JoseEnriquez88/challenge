@@ -59,7 +59,7 @@ beforeAll(async () => {
   await app.listen(0);
 
   await images.upsertImages(
-    [1, 2, 3, 4].map((index) => ({
+    [1, 2, 3, 4, 5, 6].map((index) => ({
       source: 'LIBRARY',
       sourceId: `PIA${index}`,
       title: `Imagen ${index}`,
@@ -88,11 +88,6 @@ afterAll(async () => {
 
 // The tests share the saved results and the daily count: they run in order.
 describe('image enrichment', () => {
-  it('requires a session', async () => {
-    await request(app.getHttpServer()).get(url('img-1')).expect(401);
-    await request(app.getHttpServer()).post(url('img-1')).expect(401);
-  });
-
   it('answers 404 for an unknown image and before generating', async () => {
     await read(ana, 'nope').expect(404);
     await create(ana, 'nope').expect(404);
@@ -127,5 +122,16 @@ describe('image enrichment', () => {
     await create(ana, 'img-1').expect(200);
     await read(ana, 'img-1').expect(200);
     await create(beto, 'img-4').expect(200);
+  });
+
+  it('needs no session, and limits a visitor by address', async () => {
+    const visitor = (imageId: string) => request(app.getHttpServer()).post(url(imageId));
+
+    await visitor('img-1').expect(200);
+    await request(app.getHttpServer()).get(url('img-1')).expect(200);
+
+    await visitor('img-5').expect(200);
+    await visitor('img-6').expect(200);
+    expect(code(await visitor('img-3').expect(429))).toBe('RATE_LIMITED');
   });
 });

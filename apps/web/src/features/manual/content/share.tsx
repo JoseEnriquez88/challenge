@@ -14,7 +14,7 @@ export const context: ManualChapter = {
         <>
           <Steps
             items={[
-              'Con la sesión iniciada, abre el detalle de una imagen.',
+              'Abre el detalle de una imagen. No hace falta cuenta.',
               'Pulsa «Generar contexto» y espera unos segundos.',
             ]}
           />

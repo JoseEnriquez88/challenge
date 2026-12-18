@@ -1,17 +1,14 @@
 import { AI_CONTEXT_TITLE } from '@orbita/contracts';
-import { AiPanel, type AiPanelSession } from '../../../shared/ui/AiPanel';
+import { AiPanel } from '../../../shared/ui/AiPanel';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { GenerateWithAi } from '../../../shared/ui/GenerateWithAi';
 import { useEnrichment } from '../hooks/useEnrichment';
 import { EnrichmentContent } from './EnrichmentContent';
 
-export function EnrichmentPanel({ imageId, ...session }: AiPanelSession & { imageId: string }) {
+/** Open to everyone: reading and generating the context of an image needs no account. */
+export function EnrichmentPanel({ imageId }: { imageId: string }) {
   return (
-    <AiPanel
-      title={AI_CONTEXT_TITLE}
-      loginLabel="Inicia sesión para ver el contexto con IA"
-      {...session}
-    >
+    <AiPanel title={AI_CONTEXT_TITLE} ready>
       <Enrichment imageId={imageId} />
     </AiPanel>
   );

@@ -11,7 +11,7 @@ La aplicación publicada usa planes gratuitos. Tras 15 minutos sin tráfico la A
 
 El [manual](https://challenge-orbita-mindshore.vercel.app/manual) explica paso a paso cómo registrarse, buscar, guardar, comparar, etiquetar, exportar y publicar. En local está en http://localhost:8080/manual.
 
-Buscar no requiere cuenta. Para guardar y usar la IA hay que registrarse e iniciar sesión.
+Buscar, ver el detalle de una imagen y pedir su contexto con IA no requieren cuenta. Para guardar en colecciones, etiquetar, comparar con IA, exportar y publicar hay que registrarse e iniciar sesión.
 
 ## Qué incluye
 
@@ -168,7 +168,7 @@ Estado de la API publicada: https://challenge-orbita-mindshore.vercel.app/api/he
 
 ## Limitaciones conocidas
 
-- La primera visita puede tardar y la cuota de IA es limitada. Si se agota, lo ya generado sigue visible.
+- La primera visita puede tardar y la cuota de IA es limitada, por persona o, sin sesión, por dirección IP. Si se agota, lo ya generado sigue visible.
 - La búsqueda por descripción trabaja sobre un catálogo propio.
 - El PDF incluye la colección aunque haya un filtro por tags.
 - La selección del comparador se vacía al recargar la página.

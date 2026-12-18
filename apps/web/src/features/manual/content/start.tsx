@@ -17,10 +17,11 @@ export const introduction: ManualChapter = {
           rows={[
             ['Buscar en el Archivo NASA y en los rovers de Marte', 'No'],
             ['Ver el detalle de una imagen y comparar varias', 'No'],
+            ['Pedir el contexto con IA de una imagen', 'No'],
             ['Ver una exhibición publicada', 'No'],
             ['Buscar describiendo lo que quieres ver', 'Sí'],
             ['Guardar, anotar y ordenar imágenes en colecciones', 'Sí'],
-            ['Pedir textos a la IA y usar tags', 'Sí'],
+            ['Usar tags y el análisis con IA del comparador', 'Sí'],
             ['Exportar a PDF y publicar exhibiciones', 'Sí'],
           ]}
         />
