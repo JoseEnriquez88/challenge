@@ -17,7 +17,7 @@ export default function ComparePage() {
       ) : (
         <EmptyState
           title="No hay imágenes para comparar"
-          description={`Elegí de ${MIN_COMPARED_IMAGES} a ${MAX_COMPARED_IMAGES} imágenes.`}
+          description={`Elige de ${MIN_COMPARED_IMAGES} a ${MAX_COMPARED_IMAGES} imágenes.`}
           action={
             <Link to="/explorar" className="text-accent underline">
               Explorar las imágenes

@@ -9,7 +9,7 @@ export function AnalysisPanel({ images, ...session }: AiPanelSession & { images:
   return (
     <AiPanel
       title="Análisis comparativo"
-      loginLabel="Iniciá sesión para pedir el análisis con IA"
+      loginLabel="Inicia sesión para pedir el análisis con IA"
       {...session}
     >
       <Analysis images={images} />
