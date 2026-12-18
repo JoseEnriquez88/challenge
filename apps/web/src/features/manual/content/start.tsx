@@ -37,7 +37,7 @@ export const introduction: ManualChapter = {
             items={[
               '«Inicio»: un buscador rápido y accesos a lo principal.',
               '«Explorar»: las tres formas de buscar.',
-              '«Colecciones»: lo que has guardado.',
+              '«Colecciones», con la sesión iniciada: lo que has guardado.',
               '«Manual»: estas páginas.',
               '«Iniciar sesión» y «Crear cuenta», o tu nombre cuando ya has iniciado sesión.',
             ]}

@@ -1,6 +1,9 @@
 import { expect, signUp, test } from './support';
 
 test('a visitor searches and reads the AI context, and signs in only to save', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Colecciones', exact: true })).toHaveCount(0);
+
   await page.goto('/explorar?q=apollo');
   await page.getByRole('link', { name: /Apollo Lunar Module/ }).click();
   await page.getByRole('button', { name: 'Generar contexto' }).click();
