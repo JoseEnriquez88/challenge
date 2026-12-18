@@ -30,8 +30,8 @@ export function CollectionList() {
         isEmpty={(list) => list.items.length === 0}
         empty={
           <EmptyState
-            title="Todavía no tenés colecciones"
-            description="Creá una para guardar las imágenes que te interesen."
+            title="Todavía no tienes colecciones"
+            description="Crea una para guardar las imágenes que te interesen."
             action={newButton}
           />
         }

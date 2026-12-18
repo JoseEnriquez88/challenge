@@ -40,7 +40,7 @@ export class AuthService {
     });
 
     if (!user) {
-      throw new AppError('CONFLICT', 'Ya existe una cuenta con ese email');
+      throw new AppError('CONFLICT', 'Ya existe una cuenta con ese correo electrónico');
     }
 
     return this.openSession(user);
@@ -52,7 +52,7 @@ export class AuthService {
     const matches = await this.hasher.verify(user?.passwordHash ?? null, input.password);
 
     if (!user || !matches) {
-      throw new AppError('UNAUTHENTICATED', 'Email o contraseña incorrectos');
+      throw new AppError('UNAUTHENTICATED', 'Correo electrónico o contraseña incorrectos');
     }
 
     return this.openSession(user);

@@ -17,7 +17,7 @@ export function RegisterForm() {
         onBlur={() => form.validateField('displayName')}
       />
       <Input
-        label="Email"
+        label="Correo electrónico"
         type="email"
         autoComplete="email"
         value={form.values.email}

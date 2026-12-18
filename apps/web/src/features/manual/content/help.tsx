@@ -31,7 +31,7 @@ export const troubleshooting: ManualChapter = {
               'Inténtalo más tarde. Lo que ya se generó sigue visible.',
             ],
             [
-              'Llegaste al límite de generaciones con IA',
+              'Has llegado al límite de generaciones con IA',
               'Cada persona puede pedir 10 por minuto y 50 por día.',
             ],
             ['El botón «Comparar» está desactivado', 'Ya hay 4 imágenes elegidas. Quita una.'],

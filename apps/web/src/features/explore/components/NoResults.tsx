@@ -14,7 +14,7 @@ export function NoResults() {
   return (
     <EmptyState
       title="No encontramos imágenes"
-      description="El archivo de NASA está en inglés: probá con palabras en ese idioma o quitá algún filtro."
+      description="El archivo de NASA está en inglés: prueba con palabras en ese idioma o quita algún filtro."
       action={
         <ul className="flex flex-wrap justify-center gap-3">
           {SUGGESTIONS.map((suggestion) => (

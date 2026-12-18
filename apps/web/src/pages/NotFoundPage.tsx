@@ -5,7 +5,7 @@ export default function NotFoundPage() {
   return (
     <EmptyState
       title="Esta página no existe"
-      description="Revisá la dirección o volvé al inicio."
+      description="Revisa la dirección o vuelve al inicio."
       action={
         <Link to="/" className="text-accent underline">
           Ir al inicio

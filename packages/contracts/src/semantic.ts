@@ -10,7 +10,7 @@ const descriptionSchema = z
   .trim()
   .min(
     MIN_DESCRIPTION_LENGTH,
-    `Describí lo que buscás con al menos ${MIN_DESCRIPTION_LENGTH} letras`,
+    `Describe lo que buscas con al menos ${MIN_DESCRIPTION_LENGTH} letras`,
   )
   .max(
     SEARCH_DESCRIPTION_MAX_LENGTH,

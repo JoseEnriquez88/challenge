@@ -20,7 +20,7 @@ export default function AccountPage() {
           <dd>{user?.displayName}</dd>
         </div>
         <div>
-          <dt className="text-muted text-sm">Email</dt>
+          <dt className="text-muted text-sm">Correo electrónico</dt>
           <dd>{user?.email}</dd>
         </div>
       </dl>

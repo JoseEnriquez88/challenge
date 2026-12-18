@@ -152,17 +152,20 @@ function translate(error: unknown): AppError {
   if (error instanceof OpenAI.APIError && error.status === 429) {
     return new AppError(
       'AI_QUOTA_EXCEEDED',
-      'Se agotó la cuota de IA. Probá más tarde; lo ya generado sigue visible',
+      'Se agotó la cuota de IA. Inténtalo más tarde; lo ya generado sigue visible',
     );
   }
 
-  return new AppError('AI_UNAVAILABLE', 'El servicio de IA no responde. Probá de nuevo más tarde');
+  return new AppError(
+    'AI_UNAVAILABLE',
+    'El servicio de IA no responde. Inténtalo de nuevo más tarde',
+  );
 }
 
 function invalidAnswer(): AppError {
   return new AppError(
     'AI_INVALID_RESPONSE',
-    'La IA respondió algo que no pudimos usar. Probá de nuevo',
+    'La IA respondió algo que no pudimos usar. Inténtalo de nuevo',
   );
 }
 

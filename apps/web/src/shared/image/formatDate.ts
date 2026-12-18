@@ -1,4 +1,4 @@
-const formatter = new Intl.DateTimeFormat('es-AR', { dateStyle: 'medium', timeZone: 'UTC' });
+const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'UTC' });
 
 /** NASA dates are UTC: converting them to local time would move some to another day. */
 export function formatDate(iso: string): string {

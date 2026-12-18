@@ -106,7 +106,7 @@ describe('AI context panel', () => {
   it.each([
     [503, 'AI_QUOTA_EXCEEDED', 'Se agotó la cuota de IA'],
     [503, 'AI_UNAVAILABLE', 'El servicio de IA no responde'],
-    [429, 'RATE_LIMITED', 'Llegaste a tu límite diario'],
+    [429, 'RATE_LIMITED', 'Has llegado a tu límite diario'],
   ])('explains a %i %s and lets retry', async (status, code, message) => {
     server.use(
       http.get('*/api/images/:id/enrichment', notGenerated),

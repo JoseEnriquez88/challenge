@@ -26,8 +26,8 @@ export function TagManager() {
         isEmpty={(list) => list.items.length === 0}
         empty={
           <EmptyState
-            title="Todavía no tenés tags"
-            description="Agregalos desde el detalle de una imagen."
+            title="Todavía no tienes tags"
+            description="Agrégalos desde el detalle de una imagen."
           />
         }
       >

@@ -9,7 +9,7 @@ export function LoginForm() {
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <Input
-        label="Email"
+        label="Correo electrónico"
         type="email"
         autoComplete="email"
         value={form.values.email}
@@ -32,7 +32,7 @@ export function LoginForm() {
         </p>
       )}
       <Button type="submit" disabled={isLoading}>
-        {isLoading ? 'Ingresando…' : 'Ingresar'}
+        {isLoading ? 'Iniciando sesión…' : 'Iniciar sesión'}
       </Button>
       <DemoLoginButton disabled={isLoading} onError={setFormError} />
     </form>

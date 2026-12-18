@@ -23,7 +23,7 @@ export function AuthNav() {
       <>
         <li>
           <NavLink to="/login" className={linkClass}>
-            Ingresar
+            Iniciar sesión
           </NavLink>
         </li>
         <li>

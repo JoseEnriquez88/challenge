@@ -85,7 +85,7 @@ export function TagInput({
             <option key={option} value={option} />
           ))}
         </datalist>
-        {full && <p className="text-muted text-sm">Llegaste al máximo de {maxValues}.</p>}
+        {full && <p className="text-muted text-sm">Has llegado al máximo de {maxValues}.</p>}
       </form>
     </div>
   );

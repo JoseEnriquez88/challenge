@@ -38,7 +38,7 @@ export const introduction: ManualChapter = {
               '«Explorar»: las tres formas de buscar.',
               '«Colecciones»: lo que has guardado.',
               '«Manual»: estas páginas.',
-              '«Ingresar» y «Crear cuenta», o tu nombre cuando ya has iniciado sesión.',
+              '«Iniciar sesión» y «Crear cuenta», o tu nombre cuando ya has iniciado sesión.',
             ]}
           />
           <TryIt
@@ -67,7 +67,7 @@ export const account: ManualChapter = {
           <Steps
             items={[
               'Pulsa «Crear cuenta» en el menú.',
-              'Escribe el «Nombre visible», el correo («Email») y una contraseña de al menos 10 caracteres.',
+              'Escribe el «Nombre visible», el «Correo electrónico» y una contraseña de al menos 10 caracteres.',
               'Pulsa «Crear cuenta».',
             ]}
           />
@@ -82,18 +82,18 @@ export const account: ManualChapter = {
         <>
           <Steps
             items={[
-              'Pulsa «Ingresar» en el menú.',
-              'Escribe tu correo y tu contraseña.',
-              'Pulsa «Ingresar».',
+              'Pulsa «Iniciar sesión» en el menú.',
+              'Escribe tu correo electrónico y tu contraseña.',
+              'Pulsa «Iniciar sesión».',
             ]}
           />
           <Note title="Probar sin registrarte">
-            En la pantalla de ingreso, «Entrar con la cuenta demo» abre una cuenta que ya tiene
-            colecciones. Aparece cuando está habilitada. Es compartida: otras personas ven los
+            En la pantalla de inicio de sesión, «Entrar con la cuenta demo» abre una cuenta que ya
+            tiene colecciones. Aparece cuando está habilitada. Es compartida: otras personas ven los
             mismos datos.
           </Note>
           <P>No hay recuperación de contraseña: guárdala en un lugar seguro.</P>
-          <TryIt links={[['Ir al ingreso', '/login']]} />
+          <TryIt links={[['Ir al inicio de sesión', '/login']]} />
         </>
       ),
     },

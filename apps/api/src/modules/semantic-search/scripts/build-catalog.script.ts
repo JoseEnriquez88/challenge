@@ -26,6 +26,6 @@ const missing = await buildCatalog({
 console.log(
   missing === 0
     ? `Catálogo completo: ${images.length} imágenes en ${CATALOG_PATH}`
-    : `Quedan ${missing} sin calcular. Volvé a correr el comando para continuar.`,
+    : `Quedan ${missing} sin calcular. Vuelve a ejecutar el comando para continuar.`,
 );
 process.exitCode = missing === 0 ? 0 : 1;

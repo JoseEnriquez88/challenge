@@ -27,7 +27,7 @@ export function ExhibitionTour({ exhibition, fullScreen, className = '' }: Exhib
       <div
         ref={scroller}
         role="group"
-        aria-label="Recorrido. Usá las flechas para avanzar"
+        aria-label="Recorrido. Usa las flechas para avanzar"
         tabIndex={0}
         onScroll={onScroll}
         onKeyDown={onKeyDown}

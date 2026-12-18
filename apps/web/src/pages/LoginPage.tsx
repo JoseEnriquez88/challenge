@@ -6,12 +6,12 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-6">
-      <h1 className="text-3xl font-bold">Ingresar</h1>
+      <h1 className="text-3xl font-bold">Iniciar sesión</h1>
       <LoginForm />
       <p className="text-muted">
-        ¿No tenés cuenta?{' '}
+        ¿No tienes cuenta?{' '}
         <Link to={withNext('/registro', params.get('next'))} className="text-accent underline">
-          Creá una
+          Crea una
         </Link>
       </p>
     </div>

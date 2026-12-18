@@ -40,7 +40,7 @@ interface ExportSources {
   now: Date;
 }
 
-const dateFormat = new Intl.DateTimeFormat('es-AR', { dateStyle: 'long', timeZone: 'UTC' });
+const dateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UTC' });
 
 /** The first ones in the order of the collection. */
 export function exportedItems(collection: CollectionDetail): CollectionDetail['items'] {

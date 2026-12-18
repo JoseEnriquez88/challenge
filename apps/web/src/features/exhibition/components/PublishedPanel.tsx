@@ -17,7 +17,7 @@ export function PublishedPanel({ collectionId, slug }: { collectionId: string; s
       await navigator.clipboard.writeText(link);
       toast('Enlace copiado');
     } catch {
-      toast('No pudimos copiarlo. Seleccioná el enlace y copialo a mano');
+      toast('No pudimos copiarlo. Selecciona el enlace y cópialo a mano');
     }
   }
 
