@@ -6,8 +6,8 @@ export interface ApiProblem {
   fields: Record<string, string>;
 }
 
-const NO_CONNECTION = 'No pudimos conectar con el servidor. Probá de nuevo en un momento.';
-const UNEXPECTED = 'Algo salió mal. Probá de nuevo.';
+const NO_CONNECTION = 'No pudimos conectar con el servidor. Inténtalo de nuevo en un momento.';
+const UNEXPECTED = 'Algo salió mal. Inténtalo de nuevo.';
 
 /** Turns whatever an RTK Query call rejected with into something a form can show. */
 export function readApiProblem(error: unknown): ApiProblem {

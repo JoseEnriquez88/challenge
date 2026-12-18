@@ -10,7 +10,7 @@ const text = z.string().trim().min(1);
 export const createComparisonRequestSchema = z.strictObject({
   imageIds: z
     .array(imageIdSchema)
-    .min(MIN_COMPARED_IMAGES, `Elegí al menos ${MIN_COMPARED_IMAGES} imágenes`)
+    .min(MIN_COMPARED_IMAGES, `Elige al menos ${MIN_COMPARED_IMAGES} imágenes`)
     .max(MAX_COMPARED_IMAGES, `Se comparan hasta ${MAX_COMPARED_IMAGES} imágenes`)
     .refine((ids) => new Set(ids).size === ids.length, 'Hay imágenes repetidas'),
 });

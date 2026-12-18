@@ -43,7 +43,7 @@ export function ExhibitionEditor({ collectionId, images }: ExhibitionEditorProps
           {images.length < MIN_EXHIBITION_IMAGES || images.length > MAX_EXHIBITION_IMAGES ? (
             <EmptyState
               title={`Una exhibición lleva entre ${MIN_EXHIBITION_IMAGES} y ${MAX_EXHIBITION_IMAGES} imágenes`}
-              description={`Esta colección tiene ${images.length}. Agregá o quitá imágenes, o usá otra colección.`}
+              description={`Esta colección tiene ${images.length}. Agrega o quita imágenes, o usa otra colección.`}
             />
           ) : (
             <Workspace collectionId={collectionId} images={images} saved={saved} />
@@ -70,8 +70,8 @@ function Workspace({
         <>
           <div className="flex flex-col gap-2">
             <p className="text-muted text-sm">
-              Podés escribir todo a mano o pedir una propuesta, que reemplaza lo escrito. A la IA se
-              le envían el nombre de la colección y los datos de NASA. Tus notas no se envían.
+              Puedes escribir todo a mano o pedir una propuesta, que reemplaza lo escrito. A la IA
+              se le envían el nombre de la colección y los datos de NASA. Tus notas no se envían.
             </p>
             <GenerateWithAi
               label="Proponer con IA"

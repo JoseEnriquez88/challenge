@@ -60,8 +60,8 @@ function CatalogNote({ data }: { data: SemanticSearchResponse }) {
   return (
     <>
       <p role="status" className="text-muted text-sm">
-        {data.total.toLocaleString('es-AR')} {data.total === 1 ? 'resultado' : 'resultados'} en un
-        catálogo de {data.catalogSize.toLocaleString('es-AR')} imágenes
+        {data.total.toLocaleString('es-ES')} {data.total === 1 ? 'resultado' : 'resultados'} en un
+        catálogo de {data.catalogSize.toLocaleString('es-ES')} imágenes
       </p>
       {data.mode === 'text' && (
         <p className="rounded-card border-line bg-surface border p-3 text-sm">

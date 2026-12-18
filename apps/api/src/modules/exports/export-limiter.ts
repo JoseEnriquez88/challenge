@@ -18,14 +18,14 @@ export class ExportLimiter {
   /** Call the returned function when the export ends, whatever the result. */
   start(userId: string, now = Date.now()): () => void {
     if (this.running.has(userId)) {
-      throw new AppError('RATE_LIMITED', 'Ya se está generando un PDF. Esperá a que termine');
+      throw new AppError('RATE_LIMITED', 'Ya se está generando un PDF. Espera a que termine');
     }
 
     const recent = (this.started.get(userId) ?? []).filter((time) => now - time < HOUR_MS);
     if (recent.length >= this.env.EXPORT_RATE_LIMIT_PER_HOUR) {
       throw new AppError(
         'RATE_LIMITED',
-        `Podés exportar hasta ${this.env.EXPORT_RATE_LIMIT_PER_HOUR} PDF por hora. Probá más tarde`,
+        `Puedes exportar hasta ${this.env.EXPORT_RATE_LIMIT_PER_HOUR} PDF por hora. Inténtalo más tarde`,
       );
     }
 

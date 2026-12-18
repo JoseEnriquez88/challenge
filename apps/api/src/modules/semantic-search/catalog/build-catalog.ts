@@ -117,7 +117,7 @@ export async function buildCatalog({
 
       // Some endpoints answer a single vector for a list of texts.
       if (code === 'AI_INVALID_RESPONSE' && batchSize > 1) {
-        console.log('El proveedor no admite lotes: se sigue de a una imagen.');
+        console.log('El proveedor no admite lotes: se sigue con una imagen cada vez.');
         batchSize = 1;
         continue;
       }

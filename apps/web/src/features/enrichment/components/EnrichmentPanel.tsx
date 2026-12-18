@@ -9,7 +9,7 @@ export function EnrichmentPanel({ imageId, ...session }: AiPanelSession & { imag
   return (
     <AiPanel
       title={AI_CONTEXT_TITLE}
-      loginLabel="Iniciá sesión para ver el contexto con IA"
+      loginLabel="Inicia sesión para ver el contexto con IA"
       {...session}
     >
       <Enrichment imageId={imageId} />

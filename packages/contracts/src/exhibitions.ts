@@ -16,13 +16,13 @@ const imageCountMessage = `Una exhibición lleva entre ${MIN_EXHIBITION_IMAGES} 
 
 /** Body of `POST /collections/:id/exhibition`. The order of `items` is the order of the tour. */
 export const publishExhibitionRequestSchema = z.strictObject({
-  title: requiredText('Ingresá un título', EXHIBITION_TITLE_MAX_LENGTH),
-  introduction: requiredText('Ingresá una introducción', EXHIBITION_INTRODUCTION_MAX_LENGTH),
+  title: requiredText('Escribe un título', EXHIBITION_TITLE_MAX_LENGTH),
+  introduction: requiredText('Escribe una introducción', EXHIBITION_INTRODUCTION_MAX_LENGTH),
   items: z
     .array(
       z.strictObject({
         imageId: imageIdSchema,
-        text: requiredText('Ingresá un texto para esta imagen', EXHIBITION_TEXT_MAX_LENGTH),
+        text: requiredText('Escribe un texto para esta imagen', EXHIBITION_TEXT_MAX_LENGTH),
       }),
     )
     .min(MIN_EXHIBITION_IMAGES, imageCountMessage)

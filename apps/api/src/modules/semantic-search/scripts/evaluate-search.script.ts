@@ -46,7 +46,7 @@ async function evaluate(query: string, expected: string): Promise<void> {
 try {
   console.log(`Catálogo: ${await embeddings.count(ai.embeddingModel)} imágenes`);
   for (const { query, expected } of QUERIES) await evaluate(query, expected);
-  console.log('\n--- Consultas absurdas: el umbral debe dejarlas afuera ---');
+  console.log('\n--- Consultas absurdas: el umbral debe dejarlas fuera ---');
   for (const query of ABSURD_QUERIES) await evaluate(query, 'nada');
 } finally {
   await prisma.$disconnect();

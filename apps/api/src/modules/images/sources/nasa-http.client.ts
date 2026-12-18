@@ -27,6 +27,6 @@ export class NasaHttpClient {
       }
     }
 
-    throw new AppError('NASA_UNAVAILABLE', 'NASA no responde. Probá de nuevo en un momento');
+    throw new AppError('NASA_UNAVAILABLE', 'NASA no responde. Inténtalo de nuevo en un momento');
   }
 }

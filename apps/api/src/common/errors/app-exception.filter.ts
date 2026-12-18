@@ -28,7 +28,10 @@ const FRAMEWORK_ERRORS: Record<number, { code: ErrorCode; message: string }> = {
   401: { code: 'UNAUTHENTICATED', message: 'Se necesita iniciar sesión' },
   404: { code: 'NOT_FOUND', message: 'El recurso no existe' },
   409: { code: 'CONFLICT', message: 'El recurso ya existe' },
-  429: { code: 'RATE_LIMITED', message: 'Demasiadas solicitudes. Probá de nuevo en un momento' },
+  429: {
+    code: 'RATE_LIMITED',
+    message: 'Demasiadas solicitudes. Inténtalo de nuevo en un momento',
+  },
 };
 
 interface ErrorDescription {

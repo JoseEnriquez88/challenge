@@ -34,7 +34,7 @@ export function CompareTray() {
           {ids.length >= MIN_COMPARED_IMAGES ? (
             <LinkButton to={comparisonPath(ids)}>Ver comparación</LinkButton>
           ) : (
-            <Button disabled>Elegí otra</Button>
+            <Button disabled>Elige otra</Button>
           )}
         </div>
       </div>

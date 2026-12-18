@@ -9,7 +9,7 @@ export default function ExplorePage() {
       <h1 className="text-2xl font-bold sm:text-3xl">Explorar</h1>
       <Explorer
         guardDescribe={(content) => (
-          <SessionOnly title="Iniciá sesión para buscar describiendo">{content}</SessionOnly>
+          <SessionOnly title="Inicia sesión para buscar describiendo">{content}</SessionOnly>
         )}
         renderActions={(image) => (
           <>

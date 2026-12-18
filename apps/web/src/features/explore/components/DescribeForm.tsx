@@ -43,7 +43,7 @@ export function DescribeForm({ query, onSearch }: DescribeFormProps) {
       >
         <div className="flex-1">
           <Input
-            label="Describí lo que querés ver"
+            label="Describe lo que quieres ver"
             type="search"
             maxLength={SEARCH_DESCRIPTION_MAX_LENGTH}
             className="w-full"

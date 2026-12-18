@@ -55,7 +55,7 @@ const yearSchema = z.coerce
   .min(1900, 'El año debe ser 1900 o posterior')
   .max(2100, 'El año debe ser 2100 o anterior');
 
-const dateSchema = z.iso.date('Ingresá una fecha con formato AAAA-MM-DD');
+const dateSchema = z.iso.date('Escribe una fecha con formato AAAA-MM-DD');
 
 /** Query of `GET /images/search`. Values arrive as strings from the URL. */
 export const imageSearchQuerySchema = z
@@ -117,7 +117,7 @@ export const imageSearchQuerySchema = z
     }
 
     if (!query.rover) {
-      reject('rover', 'Elegí un rover');
+      reject('rover', 'Elige un rover');
     } else if (
       query.camera &&
       !ROVER_CAMERAS[query.rover].some((camera) => camera.id === query.camera)
@@ -125,7 +125,7 @@ export const imageSearchQuerySchema = z
       reject('camera', 'El rover elegido no tiene esa cámara');
     }
     if (query.sol !== undefined && (query.dateFrom || query.dateTo)) {
-      reject('sol', 'Filtrá por sol o por fechas, no por ambos');
+      reject('sol', 'Filtra por sol o por fechas, no por ambos');
     }
     if (query.dateFrom && query.dateTo && query.dateFrom > query.dateTo) {
       reject('dateTo', 'La fecha final no puede ser anterior a la inicial');

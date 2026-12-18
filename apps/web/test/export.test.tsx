@@ -74,7 +74,7 @@ describe('PDF export', () => {
           {
             error: {
               code: 'RATE_LIMITED',
-              message: 'Probá más tarde',
+              message: 'Inténtalo más tarde',
               details: [],
               requestId: 'r1',
             },
@@ -87,7 +87,7 @@ describe('PDF export', () => {
     await openDialog();
     await submit();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Probá más tarde');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Inténtalo más tarde');
     expect(screen.getByRole('button', { name: 'Descargar PDF' })).toBeEnabled();
   });
 

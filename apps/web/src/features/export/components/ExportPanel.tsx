@@ -38,7 +38,7 @@ export function ExportPanel({ collectionId, imageCount, onClose }: ExportPanelPr
           {isGenerating && (
             <div className="flex items-center gap-3">
               <Spinner />
-              <p>Armando el PDF. Puede tardar un minuto.</p>
+              <p>Generando el PDF. Puede tardar un minuto.</p>
             </div>
           )}
           {isDone && <p role="status">Listo: la descarga empezó.</p>}
