@@ -131,8 +131,8 @@ describe('exhibition editor', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Publicar' }));
 
-    expect(screen.getByText('Ingresá un título')).toBeInTheDocument();
-    expect(screen.getAllByText('Ingresá un texto para esta imagen')).toHaveLength(3);
+    expect(screen.getByText('Escribe un título')).toBeInTheDocument();
+    expect(screen.getAllByText('Escribe un texto para esta imagen')).toHaveLength(3);
   });
 
   it('explains how many images are needed', async () => {
