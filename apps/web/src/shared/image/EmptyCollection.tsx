@@ -7,7 +7,7 @@ export function EmptyCollection({ filteredOut }: { filteredOut: boolean }) {
     return (
       <EmptyState
         title="Ninguna imagen tiene todos esos tags"
-        description="Quitá algún tag del filtro."
+        description="Quita algún tag del filtro."
       />
     );
   }
@@ -15,7 +15,7 @@ export function EmptyCollection({ filteredOut }: { filteredOut: boolean }) {
   return (
     <EmptyState
       title="Esta colección está vacía"
-      description="Guardá imágenes desde la búsqueda."
+      description="Guarda imágenes desde la búsqueda."
       action={
         <Link to="/explorar" className="text-accent underline">
           Explorar las imágenes

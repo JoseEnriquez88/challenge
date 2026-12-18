@@ -7,20 +7,20 @@ import { Input } from '../shared/ui/Input';
 
 const STEPS = [
   {
-    title: 'Explorá',
-    text: 'Buscá en el archivo de NASA y en las fotos de los rovers en Marte, o describí lo que querés ver.',
+    title: 'Explora',
+    text: 'Busca en el archivo de NASA y en las fotos de los rovers en Marte, o describe lo que quieres ver.',
     to: '/explorar',
     action: 'Ir a explorar',
   },
   {
-    title: 'Coleccioná',
-    text: 'Guardá imágenes en colecciones con notas y tags, recorrelas en el tiempo y exportalas a PDF.',
+    title: 'Colecciona',
+    text: 'Guarda imágenes en colecciones con notas y tags, recórrelas en el tiempo y expórtalas a PDF.',
     to: '/colecciones',
     action: 'Ver tus colecciones',
   },
   {
-    title: 'Entendé',
-    text: 'Pedile a la IA contexto sobre una imagen o una comparación entre varias.',
+    title: 'Entiende',
+    text: 'Pide a la IA contexto sobre una imagen o una comparación entre varias.',
     to: '/explorar?q=nebula',
     action: 'Probar con una nebulosa',
   },
@@ -40,10 +40,10 @@ export default function HomePage() {
     <div className="flex flex-col gap-10">
       <header className="flex flex-col items-start gap-4 py-4 sm:py-10">
         <h1 className="max-w-3xl text-3xl font-bold sm:text-5xl">
-          Explorá, coleccioná y entendé las imágenes de la NASA
+          Explora, colecciona y entiende las imágenes de la NASA
         </h1>
         <p className="text-muted max-w-prose">
-          Órbita reúne las fotografías públicas de NASA para que armes tus propias colecciones y las
+          Órbita reúne las fotografías públicas de NASA para que crees tus propias colecciones y las
           conviertas en exhibiciones. Para buscar no hace falta una cuenta.
         </p>
         <form
