@@ -40,12 +40,7 @@ export const sessionResponseSchema = z.object({
   user: publicUserSchema,
 });
 
-export const authConfigSchema = z.object({
-  demoEnabled: z.boolean(),
-});
-
 export type RegisterRequest = z.infer<typeof registerRequestSchema>;
 export type LoginRequest = z.infer<typeof loginRequestSchema>;
 export type PublicUser = z.infer<typeof publicUserSchema>;
 export type SessionResponse = z.infer<typeof sessionResponseSchema>;
-export type AuthConfig = z.infer<typeof authConfigSchema>;

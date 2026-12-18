@@ -1,6 +1,5 @@
 import { Body, Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
 import {
-  type AuthConfig,
   type LoginRequest,
   loginRequestSchema,
   type PublicUser,
@@ -48,14 +47,6 @@ export class AuthController {
   }
 
   @Public()
-  @AuthRateLimited()
-  @HttpCode(200)
-  @Post('demo')
-  async demo(@Res({ passthrough: true }) res: Response): Promise<SessionResponse> {
-    return this.respond(res, await this.auth.loginDemo());
-  }
-
-  @Public()
   @HttpCode(200)
   @Post('refresh')
   async refresh(
@@ -79,12 +70,6 @@ export class AuthController {
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
     await this.auth.logout(readRefreshCookie(req));
     clearRefreshCookie(res, this.env);
-  }
-
-  @Public()
-  @Get('config')
-  getConfig(): AuthConfig {
-    return this.auth.getConfig();
   }
 
   @Get('me')

@@ -1,9 +1,8 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import type { AuthConfig, LoginRequest, PublicUser, RegisterRequest } from '@orbita/contracts';
+import type { LoginRequest, PublicUser, RegisterRequest } from '@orbita/contracts';
 import { unauthenticated } from '../../common/auth/unauthenticated.js';
 import { AppError } from '../../common/errors/app-error.js';
-import { ENV, type Env } from '../../config/env.js';
 import { REFRESH_GRACE_MS } from './auth.constants.js';
 import { toPublicUser } from './auth.mapper.js';
 import { AuthRepository, type RefreshTokenRecord, type UserRecord } from './auth.repository.js';
@@ -28,7 +27,6 @@ export class AuthService {
     private readonly repository: AuthRepository,
     private readonly hasher: PasswordHasher,
     private readonly jwt: JwtService,
-    @Inject(ENV) private readonly env: Env,
   ) {}
 
   async register(input: RegisterRequest): Promise<AuthSession> {
@@ -53,18 +51,6 @@ export class AuthService {
 
     if (!user || !matches) {
       throw new AppError('UNAUTHENTICATED', 'Correo electrónico o contraseña incorrectos');
-    }
-
-    return this.openSession(user);
-  }
-
-  async loginDemo(): Promise<AuthSession> {
-    const email = this.env.DEMO_USER_EMAIL;
-    const user =
-      this.env.DEMO_LOGIN_ENABLED && email ? await this.repository.findUserByEmail(email) : null;
-
-    if (!user) {
-      throw new AppError('NOT_FOUND', 'El recurso no existe');
     }
 
     return this.openSession(user);
@@ -110,10 +96,6 @@ export class AuthService {
     if (!user) throw unauthenticated();
 
     return toPublicUser(user);
-  }
-
-  getConfig(): AuthConfig {
-    return { demoEnabled: this.env.DEMO_LOGIN_ENABLED && Boolean(this.env.DEMO_USER_EMAIL) };
   }
 
   /** A token that was already rotated: harmless inside the grace window, an attack outside it. */

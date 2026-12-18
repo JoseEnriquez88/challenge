@@ -2,8 +2,6 @@ import { z } from 'zod';
 
 /** Only used outside production, so a local setup works without extra configuration. */
 const DEV_JWT_SECRET = 'solo-para-desarrollo-local-no-usar-en-produccion';
-const DEV_DEMO_EMAIL = 'demo@orbita.dev';
-const DEV_DEMO_PASSWORD = 'orbita-demo-2026';
 
 const envSchema = z
   .object({
@@ -23,9 +21,6 @@ const envSchema = z
     EXPORT_RATE_LIMIT_PER_HOUR: z.coerce.number().int().positive().default(5),
     LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error', 'silent']).default('info'),
     JWT_SECRET: z.string().min(32, 'debe tener al menos 32 caracteres').optional(),
-    DEMO_LOGIN_ENABLED: z.stringbool().optional(),
-    DEMO_USER_EMAIL: z.email().optional(),
-    DEMO_USER_PASSWORD: z.string().min(10, 'debe tener al menos 10 caracteres').optional(),
     /** `mock` answers example texts, without a key or network. */
     AI_PROVIDER: z.enum(['mock', 'openai-compatible']).default('mock'),
     AI_BASE_URL: z.string().optional(),
@@ -61,20 +56,7 @@ const envSchema = z
       }
     }
   })
-  .transform((env) => {
-    const isProduction = env.NODE_ENV === 'production';
-
-    return {
-      ...env,
-      JWT_SECRET: env.JWT_SECRET ?? DEV_JWT_SECRET,
-      // In production the demo account exists only if someone configures it on purpose.
-      DEMO_LOGIN_ENABLED: env.DEMO_LOGIN_ENABLED ?? !isProduction,
-      DEMO_USER_EMAIL: (
-        env.DEMO_USER_EMAIL ?? (isProduction ? undefined : DEV_DEMO_EMAIL)
-      )?.toLowerCase(),
-      DEMO_USER_PASSWORD: env.DEMO_USER_PASSWORD ?? (isProduction ? undefined : DEV_DEMO_PASSWORD),
-    };
-  });
+  .transform((env) => ({ ...env, JWT_SECRET: env.JWT_SECRET ?? DEV_JWT_SECRET }));
 
 export type Env = z.infer<typeof envSchema>;
 

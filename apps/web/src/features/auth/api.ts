@@ -1,6 +1,4 @@
 import {
-  type AuthConfig,
-  authConfigSchema,
   type LoginRequest,
   type RegisterRequest,
   type SessionResponse,
@@ -36,25 +34,10 @@ export const authApi = baseApi.injectEndpoints({
       transformResponse: (response) => sessionResponseSchema.parse(response),
       onQueryStarted: storeSession,
     }),
-    demoLogin: build.mutation<SessionResponse, void>({
-      query: () => ({ url: 'auth/demo', method: 'POST' }),
-      transformResponse: (response) => sessionResponseSchema.parse(response),
-      onQueryStarted: storeSession,
-    }),
     logout: build.mutation<void, void>({
       query: () => ({ url: 'auth/logout', method: 'POST' }),
-    }),
-    getAuthConfig: build.query<AuthConfig, void>({
-      query: () => 'auth/config',
-      transformResponse: (response) => authConfigSchema.parse(response),
     }),
   }),
 });
 
-export const {
-  useRegisterMutation,
-  useLoginMutation,
-  useDemoLoginMutation,
-  useLogoutMutation,
-  useGetAuthConfigQuery,
-} = authApi;
+export const { useRegisterMutation, useLoginMutation, useLogoutMutation } = authApi;

@@ -6,8 +6,9 @@ const MINUTE_MS = 60_000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
 
 /**
- * Per user limit of the AI features. Call it only right before calling the provider, so
- * reading a saved result is free. Kept in memory: it restarts with the API.
+ * Limit of the AI features per user, or per address for someone without a session. Call it only
+ * right before calling the provider, so reading a saved result is free. Kept in memory: it
+ * restarts with the API.
  */
 @Injectable()
 export class AiUsageLimiter {
@@ -15,8 +16,8 @@ export class AiUsageLimiter {
 
   constructor(@Inject(ENV) private readonly env: Env) {}
 
-  consume(userId: string, now = Date.now()): void {
-    const today = (this.calls.get(userId) ?? []).filter((time) => now - time < DAY_MS);
+  consume(requester: string, now = Date.now()): void {
+    const today = (this.calls.get(requester) ?? []).filter((time) => now - time < DAY_MS);
     const lastMinute = today.filter((time) => now - time < MINUTE_MS);
 
     if (today.length >= this.env.AI_DAILY_LIMIT) {
@@ -33,6 +34,6 @@ export class AiUsageLimiter {
       );
     }
 
-    this.calls.set(userId, [...today, now]);
+    this.calls.set(requester, [...today, now]);
   }
 }

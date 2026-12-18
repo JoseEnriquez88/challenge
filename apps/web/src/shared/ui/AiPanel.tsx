@@ -15,11 +15,15 @@ export interface AiPanelSession {
 
 interface AiPanelProps extends AiPanelSession {
   title: string;
-  loginLabel: string;
+  /** The invitation to sign in. Only a panel that can ask for a session needs it. */
+  loginLabel?: string;
   children: ReactNode;
 }
 
-/** Frame of everything an AI writes: the same warning and the same session rules. */
+/**
+ * Frame of everything an AI writes: the same warning and, when it needs one, the same session
+ * rules.
+ */
 export function AiPanel({
   title,
   loginLabel,

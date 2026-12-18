@@ -1,11 +1,20 @@
-import { expect, test } from './support';
+import { expect, signUp, test } from './support';
 
-test('signs in, searches, saves and asks for the AI context', async ({ page }) => {
-  await page.goto('/login');
-  await page.getByLabel('Correo electrónico').fill('demo@orbita.dev');
-  await page.getByLabel('Contraseña').fill('orbita-demo-2026');
-  await page.getByRole('button', { name: 'Iniciar sesión', exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Cuenta demo' })).toBeVisible();
+test('a visitor searches and reads the AI context, and signs in only to save', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Colecciones', exact: true })).toHaveCount(0);
+
+  await page.goto('/explorar?q=apollo');
+  await page.getByRole('link', { name: /Apollo Lunar Module/ }).click();
+  await page.getByRole('button', { name: 'Generar contexto' }).click();
+  await expect(page.getByRole('heading', { name: 'Datos curiosos' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Guardar' }).click();
+  await expect(page).toHaveURL(/\/login\?next=/);
+});
+
+test('signs up, searches, saves and asks for the AI context', async ({ page }) => {
+  await signUp(page);
 
   await page.getByRole('link', { name: 'Explorar', exact: true }).click();
   await page.getByLabel('Texto').fill('odyssey');

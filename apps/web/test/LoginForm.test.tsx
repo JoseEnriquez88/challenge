@@ -31,7 +31,6 @@ describe('LoginForm', () => {
   it('shows an error for each empty field and sends nothing', async () => {
     let requests = 0;
     server.use(
-      http.get('*/api/auth/config', () => HttpResponse.json({ demoEnabled: false })),
       http.post('*/api/auth/login', () => {
         requests++;
         return HttpResponse.json({});
@@ -48,7 +47,6 @@ describe('LoginForm', () => {
 
   it('shows the server message when the credentials are wrong', async () => {
     server.use(
-      http.get('*/api/auth/config', () => HttpResponse.json({ demoEnabled: false })),
       http.post('*/api/auth/login', () =>
         HttpResponse.json(
           {
@@ -75,7 +73,6 @@ describe('LoginForm', () => {
 
   it('blocks the button while the request is in flight, then opens the session', async () => {
     server.use(
-      http.get('*/api/auth/config', () => HttpResponse.json({ demoEnabled: false })),
       http.post('*/api/auth/login', async () => {
         await delay(100);
         return HttpResponse.json({ accessToken: 'token', user });
@@ -88,12 +85,5 @@ describe('LoginForm', () => {
     expect(screen.getByRole('button', { name: 'Iniciando sesión…' })).toBeDisabled();
     await screen.findByRole('button', { name: 'Iniciar sesión' });
     expect(store.getState().session.status).toBe('authenticated');
-  });
-
-  it('offers the demo account only when the server enables it', async () => {
-    server.use(http.get('*/api/auth/config', () => HttpResponse.json({ demoEnabled: true })));
-    renderForm();
-
-    expect(await screen.findByRole('button', { name: 'Entrar con la cuenta demo' })).toBeEnabled();
   });
 });

@@ -4,15 +4,14 @@ Aplicación web para explorar imágenes espaciales de la NASA, organizarlas en c
 
 - **Aplicación:** https://challenge-orbita-mindshore.vercel.app
 - **Manual de uso:** https://challenge-orbita-mindshore.vercel.app/manual
-- **Exhibición de ejemplo:** https://challenge-orbita-mindshore.vercel.app/exhibiciones/demo-marte-con-curiosity
 
-La demo usa planes gratuitos. Tras 15 minutos sin tráfico la API se duerme y la primera petición puede tardar cerca de un minuto; la aplicación lo avisa y reintenta sola.
+La aplicación publicada usa planes gratuitos. Tras 15 minutos sin tráfico la API se duerme y la primera petición puede tardar cerca de un minuto; la aplicación lo avisa y reintenta sola.
 
 ## Cómo se usa
 
 El [manual](https://challenge-orbita-mindshore.vercel.app/manual) explica paso a paso cómo registrarse, buscar, guardar, comparar, etiquetar, exportar y publicar. En local está en http://localhost:8080/manual.
 
-Buscar no requiere cuenta. Para guardar y usar la IA puedes registrarte o pulsar «Entrar con la cuenta demo» en la pantalla de ingreso.
+Buscar, ver el detalle de una imagen y pedir su contexto con IA no requieren cuenta. Para guardar en colecciones, etiquetar, comparar con IA, exportar y publicar hay que registrarse e iniciar sesión.
 
 ## Qué incluye
 
@@ -37,11 +36,9 @@ cd challenge
 docker compose up --build
 ```
 
-La aplicación queda en http://localhost:8080. Levanta la base de datos, la API y la web, aplica las migraciones y carga los datos de ejemplo.
+La aplicación queda en http://localhost:8080. Levanta la base de datos, la API y la web, aplica las migraciones y carga el catálogo de la búsqueda por descripción.
 
 Sin clave, la IA responde textos de ejemplo identificados como tales, y la búsqueda por descripción compara palabras, así que conviene escribir en inglés.
-
-Cuenta demo en local: `demo@orbita.dev` / `orbita-demo-2026`.
 
 ### Para desarrollar
 
@@ -171,7 +168,7 @@ Estado de la API publicada: https://challenge-orbita-mindshore.vercel.app/api/he
 
 ## Limitaciones conocidas
 
-- La primera visita puede tardar y la cuota de IA de la demo es limitada. Si se agota, lo ya generado sigue visible.
+- La primera visita puede tardar y la cuota de IA es limitada, por persona o, sin sesión, por dirección IP. Si se agota, lo ya generado sigue visible.
 - La búsqueda por descripción trabaja sobre un catálogo propio.
 - El PDF incluye la colección aunque haya un filtro por tags.
 - La selección del comparador se vacía al recargar la página.
@@ -189,7 +186,7 @@ Permitiría elegir el idioma de la interfaz. Incluye las pantallas, el manual, l
 
 ### Recuperación de contraseña y verificación de correo
 
-Es lo primero que falta para usuarios reales. El plan gratuito de Render bloquea los puertos de correo habituales, así que usaría un servicio de envío por HTTPS, con enlaces de un solo uso y con caducidad. La cuenta demo seguiría disponible para probar sin confirmar un correo.
+Es lo primero que falta para usuarios reales. El plan gratuito de Render bloquea los puertos de correo habituales, así que usaría un servicio de envío por HTTPS, con enlaces de un solo uso y con caducidad.
 
 ### Un asistente que arme colecciones
 

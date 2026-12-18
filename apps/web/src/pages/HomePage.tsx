@@ -1,7 +1,6 @@
 import { LIBRARY_QUERY_MAX_LENGTH } from '@orbita/contracts';
 import { type FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { DemoExhibitionLink } from '../features/exhibition';
 import { Button } from '../shared/ui/Button';
 import { Input } from '../shared/ui/Input';
 
@@ -44,7 +43,7 @@ export default function HomePage() {
         </h1>
         <p className="text-muted max-w-prose">
           Órbita reúne las fotografías públicas de NASA para que crees tus propias colecciones y las
-          conviertas en exhibiciones. Para buscar no hace falta una cuenta.
+          conviertas en exhibiciones. Para buscar y pedir contexto a la IA no hace falta una cuenta.
         </p>
         <form
           role="search"
@@ -64,7 +63,6 @@ export default function HomePage() {
           </div>
           <Button type="submit">Buscar</Button>
         </form>
-        <DemoExhibitionLink />
       </header>
 
       <ul className="grid gap-3 md:grid-cols-3">

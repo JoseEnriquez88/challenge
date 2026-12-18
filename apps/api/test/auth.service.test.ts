@@ -25,7 +25,6 @@ describe('AuthService: refresh token rotation', () => {
       repository.asRepository(),
       new PasswordHasher(),
       new JwtService({ secret: env.JWT_SECRET }),
-      env,
     );
   });
 

@@ -211,19 +211,3 @@ describe('sessions', () => {
     await api().post('/api/auth/refresh').set('Cookie', cookie).expect(401);
   });
 });
-
-describe('demo account', () => {
-  it('reports it as available and logs in', async () => {
-    await repository.createUser({
-      email: env.DEMO_USER_EMAIL!,
-      passwordHash: 'no-se-usa',
-      displayName: 'Cuenta demo',
-    });
-
-    const config = await api().get('/api/auth/config').expect(200);
-    expect(config.body).toEqual({ demoEnabled: true });
-
-    const response = await api().post('/api/auth/demo').expect(200);
-    expect(sessionResponseSchema.parse(response.body).user.email).toBe(env.DEMO_USER_EMAIL);
-  });
-});
