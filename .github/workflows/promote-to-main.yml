@@ -32,8 +32,11 @@ jobs:
     outputs:
       main: ${{ steps.main.outputs.sha }}
       dev: ${{ github.sha }}
+      changed: ${{ steps.main.outputs.changed }}
     steps:
       # Read once, so the checks and the promotion use the same main.
+      # If dev has the same content as main, for example after merging main into dev,
+      # there is nothing to test or promote and the other jobs are skipped.
       - name: Read the current main
         id: main
         if: github.event_name == 'push'
@@ -41,12 +44,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          main_tree=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq .commit.tree.sha)
+          dev_tree=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq .commit.tree.sha)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if [ "$main_tree" = "$dev_tree" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo 'dev has the same content as main: nothing to test or promote.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
   check:
     name: Lint, types, tests and build
     needs: refs
-    if: github.repository == 'JoseEnriquez88/challenge'
+    if: >-
+      github.repository == 'JoseEnriquez88/challenge' &&
+      (github.event_name == 'pull_request' || needs.refs.outputs.changed == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -97,7 +110,9 @@ jobs:
   e2e:
     name: End to end
     needs: refs
-    if: github.repository == 'JoseEnriquez88/challenge'
+    if: >-
+      github.repository == 'JoseEnriquez88/challenge' &&
+      (github.event_name == 'pull_request' || needs.refs.outputs.changed == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -150,7 +165,10 @@ jobs:
   promote:
     name: Merge into main
     needs: [refs, check, e2e]
-    if: github.repository == 'JoseEnriquez88/challenge' && github.event_name == 'push'
+    if: >-
+      github.repository == 'JoseEnriquez88/challenge' &&
+      github.event_name == 'push' &&
+      needs.refs.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
