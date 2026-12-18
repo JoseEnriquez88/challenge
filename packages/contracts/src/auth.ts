@@ -4,7 +4,11 @@ export const PASSWORD_MIN_LENGTH = 10;
 const PASSWORD_MAX_LENGTH = 128;
 
 /** Emails are compared in lowercase, so "Ana@x.com" and "ana@x.com" are the same account. */
-export const emailSchema = z.string().trim().toLowerCase().pipe(z.email('Ingresá un email válido'));
+export const emailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.email('Escribe un correo electrónico válido'));
 
 export const registerRequestSchema = z.object({
   email: emailSchema,
@@ -15,14 +19,14 @@ export const registerRequestSchema = z.object({
   displayName: z
     .string()
     .trim()
-    .min(1, 'Ingresá tu nombre')
+    .min(1, 'Escribe tu nombre')
     .max(50, 'El nombre admite hasta 50 caracteres'),
 });
 
 /** Login does not enforce the registration rules: an old account must still be able to enter. */
 export const loginRequestSchema = z.object({
   email: emailSchema,
-  password: z.string().min(1, 'Ingresá tu contraseña').max(PASSWORD_MAX_LENGTH),
+  password: z.string().min(1, 'Escribe tu contraseña').max(PASSWORD_MAX_LENGTH),
 });
 
 export const publicUserSchema = z.object({

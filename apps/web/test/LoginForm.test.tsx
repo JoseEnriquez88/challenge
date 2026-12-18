@@ -21,9 +21,9 @@ function renderForm() {
 
 async function fillAndSubmit() {
   const person = userEvent.setup();
-  await person.type(screen.getByLabelText('Email'), 'ana@example.com');
+  await person.type(screen.getByLabelText('Correo electrónico'), 'ana@example.com');
   await person.type(screen.getByLabelText('Contraseña'), 'una-clave-larga');
-  await person.click(screen.getByRole('button', { name: 'Ingresar' }));
+  await person.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
   return person;
 }
 
@@ -39,10 +39,10 @@ describe('LoginForm', () => {
     );
     renderForm();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
-    expect(await screen.findByText('Ingresá un email válido')).toBeInTheDocument();
-    expect(screen.getByText('Ingresá tu contraseña')).toBeInTheDocument();
+    expect(await screen.findByText('Escribe un correo electrónico válido')).toBeInTheDocument();
+    expect(screen.getByText('Escribe tu contraseña')).toBeInTheDocument();
     expect(requests).toBe(0);
   });
 
@@ -54,7 +54,7 @@ describe('LoginForm', () => {
           {
             error: {
               code: 'UNAUTHENTICATED',
-              message: 'Email o contraseña incorrectos',
+              message: 'Correo electrónico o contraseña incorrectos',
               details: [],
               requestId: 'r1',
             },
@@ -67,7 +67,9 @@ describe('LoginForm', () => {
 
     await fillAndSubmit();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Email o contraseña incorrectos');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Correo electrónico o contraseña incorrectos',
+    );
     expect(store.getState().session.status).toBe('anonymous');
   });
 
@@ -83,8 +85,8 @@ describe('LoginForm', () => {
 
     await fillAndSubmit();
 
-    expect(screen.getByRole('button', { name: 'Ingresando…' })).toBeDisabled();
-    await screen.findByRole('button', { name: 'Ingresar' });
+    expect(screen.getByRole('button', { name: 'Iniciando sesión…' })).toBeDisabled();
+    await screen.findByRole('button', { name: 'Iniciar sesión' });
     expect(store.getState().session.status).toBe('authenticated');
   });
 

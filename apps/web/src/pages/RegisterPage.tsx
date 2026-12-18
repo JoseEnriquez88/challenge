@@ -9,9 +9,9 @@ export default function RegisterPage() {
       <h1 className="text-3xl font-bold">Crear cuenta</h1>
       <RegisterForm />
       <p className="text-muted">
-        ¿Ya tenés cuenta?{' '}
+        ¿Ya tienes cuenta?{' '}
         <Link to={withNext('/login', params.get('next'))} className="text-accent underline">
-          Ingresá
+          Inicia sesión
         </Link>
       </p>
     </div>

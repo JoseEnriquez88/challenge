@@ -54,7 +54,7 @@ export const router = createBrowserRouter([
             children: [
               {
                 path: 'login',
-                handle: { title: 'Ingresar' },
+                handle: { title: 'Iniciar sesión' },
                 lazy: async () => ({ Component: (await import('../pages/LoginPage')).default }),
               },
               {
