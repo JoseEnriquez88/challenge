@@ -65,7 +65,7 @@ export class TagsService {
 
     if (result === 'missing') throw notFound();
     if (result === 'duplicate') {
-      const message = 'Ya tenés un tag con ese nombre';
+      const message = 'Ya tienes un tag con ese nombre';
       throw new AppError('CONFLICT', message, [{ path: 'name', message }]);
     }
 

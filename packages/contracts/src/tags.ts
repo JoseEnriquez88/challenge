@@ -28,7 +28,7 @@ const tagNameSchema = z
   .pipe(
     z
       .string()
-      .min(1, 'Escribí un tag')
+      .min(1, 'Escribe un tag')
       .max(TAG_MAX_LENGTH, `Un tag admite hasta ${TAG_MAX_LENGTH} caracteres`),
   );
 
