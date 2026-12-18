@@ -22,14 +22,14 @@ export class AiUsageLimiter {
     if (today.length >= this.env.AI_DAILY_LIMIT) {
       throw new AppError(
         'RATE_LIMITED',
-        `Llegaste a tu límite de ${this.env.AI_DAILY_LIMIT} generaciones con IA por día. ` +
+        `Has llegado a tu límite de ${this.env.AI_DAILY_LIMIT} generaciones con IA por día. ` +
           'Lo ya generado sigue visible',
       );
     }
     if (lastMinute.length >= this.env.AI_RATE_LIMIT_PER_MINUTE) {
       throw new AppError(
         'RATE_LIMITED',
-        'Pediste muchas generaciones seguidas. Esperá un minuto y probá de nuevo',
+        'Has pedido muchas generaciones seguidas. Espera un minuto e inténtalo de nuevo',
       );
     }
 
