@@ -86,7 +86,7 @@ export function FilterExplorer({ renderActions }: FilterExplorerProps) {
             </AsyncContent>
           ) : (
             <p role="alert" className="text-danger">
-              Revisá los filtros: {Object.values(search.errors).join('. ')}
+              Revisa los filtros: {Object.values(search.errors).join('. ')}
             </p>
           )}
         </section>
@@ -104,7 +104,7 @@ function Summary({ data }: { data: ImageSearchResponse }) {
   return (
     <>
       <p role="status" className="text-muted text-sm">
-        {data.total.toLocaleString('es-AR')} resultados
+        {data.total.toLocaleString('es-ES')} resultados
       </p>
       {data.stale && (
         <p className="rounded-card border-line bg-surface border p-3 text-sm">

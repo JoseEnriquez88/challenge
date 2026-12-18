@@ -77,7 +77,7 @@ describe('search by description', () => {
     expect(screen.getByText('Buscando imágenes…')).toBeInTheDocument();
     release();
     expect(await screen.findByRole('img', { name: 'Atardecer en Marte' })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('catálogo de 1.500 imágenes');
+    expect(screen.getByRole('status')).toHaveTextContent('catálogo de 1500 imágenes');
     expect(screen.getByRole('searchbox')).toHaveValue('Atardeceres en Marte');
   });
 

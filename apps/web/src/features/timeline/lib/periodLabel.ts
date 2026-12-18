@@ -1,7 +1,7 @@
 import type { TimelineScale } from '@orbita/contracts';
 import { formatDate } from '../../../shared/image/formatDate';
 
-const month = new Intl.DateTimeFormat('es-AR', {
+const month = new Intl.DateTimeFormat('es-ES', {
   month: 'long',
   year: 'numeric',
   timeZone: 'UTC',
