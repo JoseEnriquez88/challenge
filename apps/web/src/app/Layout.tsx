@@ -8,6 +8,7 @@ const LINKS = [
   { to: '/', label: 'Inicio' },
   { to: '/explorar', label: 'Explorar' },
   { to: '/colecciones', label: 'Colecciones' },
+  { to: '/manual', label: 'Manual' },
 ];
 
 export function Layout() {

@@ -6,6 +6,7 @@ import { expect, signInAsDemo, test } from './support';
 const PUBLIC_PAGES: [path: string, ready: (page: Page) => Locator][] = [
   ['/', (page) => page.getByRole('link', { name: /Curiosity llega a Marte/ })],
   ['/explorar?q=apollo', (page) => page.getByRole('article')],
+  ['/manual', (page) => page.getByRole('heading', { name: 'Qué es Órbita' })],
   ['/login', (page) => page.getByRole('button', { name: 'Entrar con la cuenta demo' })],
   [
     '/exhibiciones/demo-marte-con-curiosity',
