@@ -138,7 +138,7 @@ describe('collection list', () => {
     server.use(http.get('*/api/collections', () => list([])));
     renderPage(<CollectionsPage />);
 
-    expect(await screen.findByText('Todavía no tenés colecciones')).toBeInTheDocument();
+    expect(await screen.findByText('Todavía no tienes colecciones')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Nueva colección' })).toBeInTheDocument();
   });
 

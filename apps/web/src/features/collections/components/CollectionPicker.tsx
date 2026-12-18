@@ -20,7 +20,7 @@ export function CollectionPicker({ imageId, savedIn }: CollectionPickerProps) {
         onRetry={retry}
         errorMessage="No pudimos cargar tus colecciones."
         isEmpty={(list) => list.items.length === 0}
-        empty={<p>Todavía no tenés colecciones. Creá la primera.</p>}
+        empty={<p>Todavía no tienes colecciones. Crea la primera.</p>}
       >
         {(list) => <Options items={list.items} savedIn={savedIn} onToggle={setSaved} />}
       </AsyncContent>

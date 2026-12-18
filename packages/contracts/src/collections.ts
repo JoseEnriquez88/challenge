@@ -11,7 +11,7 @@ export const NOTE_MAX_LENGTH = 500;
 const nameSchema = z
   .string()
   .trim()
-  .min(1, 'Ingresá un nombre')
+  .min(1, 'Escribe un nombre')
   .max(
     COLLECTION_NAME_MAX_LENGTH,
     `El nombre admite hasta ${COLLECTION_NAME_MAX_LENGTH} caracteres`,

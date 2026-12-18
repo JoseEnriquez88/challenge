@@ -68,7 +68,7 @@ export class CollectionsService {
 
     if (result === 'duplicate') throw duplicateName();
     if (result === 'limit') {
-      throw new AppError('CONFLICT', `Podés tener hasta ${MAX_COLLECTIONS_PER_USER} colecciones`);
+      throw new AppError('CONFLICT', `Puedes tener hasta ${MAX_COLLECTIONS_PER_USER} colecciones`);
     }
 
     return this.summary(userId, result.id);
@@ -140,6 +140,6 @@ function notFound(): AppError {
 }
 
 function duplicateName(): AppError {
-  const message = 'Ya tenés una colección con ese nombre';
+  const message = 'Ya tienes una colección con ese nombre';
   return new AppError('CONFLICT', message, [{ path: 'name', message }]);
 }
