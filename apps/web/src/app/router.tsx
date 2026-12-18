@@ -15,6 +15,13 @@ export const router = createBrowserRouter([
     HydrateFallback: Spinner,
   },
   {
+    // Outside the layout: the manual has its own navigation.
+    path: 'manual/:chapter?',
+    lazy: async () => ({ Component: (await import('../pages/ManualPage')).default }),
+    ErrorBoundary: RouteError,
+    HydrateFallback: Spinner,
+  },
+  {
     Component: Layout,
     HydrateFallback: Spinner,
     children: [
