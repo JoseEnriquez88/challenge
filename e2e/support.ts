@@ -62,7 +62,9 @@ export async function collect(page: Page, text: string, name: string): Promise<v
       await picker.getByRole('button', { name: 'Crear y guardar' }).click();
       await expect(picker.getByText(`Guardada en «${name}»`)).toBeVisible();
     } else {
-      await picker.getByLabel(name).check();
+      // A click, not `check()`: the box is controlled and turns on a moment later, with the
+      // optimistic update. `check()` reads it right away and fails; the assertion waits.
+      await picker.getByLabel(name).click();
       await expect(picker.getByLabel(name)).toBeChecked();
     }
     await picker.getByRole('button', { name: 'Listo' }).click();
