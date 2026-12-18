@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useMatches } from 'react-router';
-import { AuthNav, useRestoreSession } from '../features/auth';
+import { AuthNav, useRestoreSession, useSession } from '../features/auth';
 import { CompareTray } from '../features/comparison';
 import { ServerStatusNotice } from '../features/system';
 import { usePageTitle } from '../shared/hooks/usePageTitle';
@@ -7,13 +7,16 @@ import { usePageTitle } from '../shared/hooks/usePageTitle';
 const LINKS = [
   { to: '/', label: 'Inicio' },
   { to: '/explorar', label: 'Explorar' },
-  { to: '/colecciones', label: 'Colecciones' },
+  // Only with a session: someone who has not signed up has no collections yet.
+  { to: '/colecciones', label: 'Colecciones', private: true },
   { to: '/manual', label: 'Manual' },
 ];
 
 export function Layout() {
   // Recovers the session once, whichever page the visit starts on.
   useRestoreSession();
+  const { status } = useSession();
+  const links = LINKS.filter((link) => !link.private || status === 'authenticated');
   // Each route names its own tab, in `router.tsx`.
   const handle = useMatches().at(-1)?.handle as { title?: string } | undefined;
   usePageTitle(handle?.title);
@@ -35,7 +38,7 @@ export function Layout() {
             Órbita
           </NavLink>
           <ul className="flex flex-wrap gap-x-4 [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center">
-            {LINKS.map((link) => (
+            {links.map((link) => (
               <li key={link.to}>
                 <NavLink
                   to={link.to}

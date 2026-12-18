@@ -1,17 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
-import { expect, signInAsDemo, test } from './support';
+import { collect, expect, signUp, test } from './support';
 
 /** Each page with what tells that its data is on screen. */
 const PUBLIC_PAGES: [path: string, ready: (page: Page) => Locator][] = [
-  ['/', (page) => page.getByRole('link', { name: /Curiosity llega a Marte/ })],
+  ['/', (page) => page.getByRole('heading', { level: 1 })],
   ['/explorar?q=apollo', (page) => page.getByRole('article')],
   ['/manual', (page) => page.getByRole('heading', { name: 'Qué es Órbita' })],
-  ['/login', (page) => page.getByRole('button', { name: 'Entrar con la cuenta demo' })],
-  [
-    '/exhibiciones/demo-marte-con-curiosity',
-    (page) => page.getByRole('heading', { name: 'Curiosity llega a Marte' }),
-  ],
+  ['/login', (page) => page.getByRole('button', { name: 'Iniciar sesión', exact: true })],
 ];
 
 /** No serious accessibility problem and nothing wider than a small phone. */
@@ -36,13 +32,14 @@ for (const [path, ready] of PUBLIC_PAGES) {
 }
 
 test('quality of the collections', async ({ page }) => {
-  await signInAsDemo(page);
+  await signUp(page);
+  await collect(page, 'nebula', 'Nebulosas E2E');
   await page.getByRole('link', { name: 'Colecciones', exact: true }).click();
-  await expect(page.getByRole('link', { name: /Marte con Curiosity/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Nebulosas E2E/ })).toBeVisible();
   await check(page);
 
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.getByRole('link', { name: /Marte con Curiosity/ }).click();
+  await page.getByRole('link', { name: /Nebulosas E2E/ }).click();
   await expect(page.getByRole('link', { name: 'Exhibición' })).toBeVisible();
   await check(page);
 });

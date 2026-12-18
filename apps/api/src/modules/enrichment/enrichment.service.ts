@@ -38,19 +38,22 @@ export class EnrichmentService {
     return saved && toPublicEnrichment(saved);
   }
 
-  /** Returns the saved result, or asks the provider once for all simultaneous requests. */
-  async generate(userId: string, imageId: string): Promise<ImageEnrichment> {
+  /**
+   * Returns the saved result, or asks the provider once for all simultaneous requests. The
+   * requester is a user id, or the address of someone without a session.
+   */
+  async generate(requester: string, imageId: string): Promise<ImageEnrichment> {
     const image = await this.images.getById(imageId);
 
-    return this.flight.run(imageId, () => this.findOrCreate(userId, image));
+    return this.flight.run(imageId, () => this.findOrCreate(requester, image));
   }
 
-  private async findOrCreate(userId: string, image: NasaImage): Promise<ImageEnrichment> {
+  private async findOrCreate(requester: string, image: NasaImage): Promise<ImageEnrichment> {
     const key = this.keyFor(image.id);
     const saved = await this.repository.find(key);
     if (saved) return toPublicEnrichment(saved);
 
-    this.usage.consume(userId);
+    this.usage.consume(requester);
     const content = await this.ai.generateObject({
       name: 'enrichment',
       schema: enrichmentContentSchema,

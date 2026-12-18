@@ -46,9 +46,12 @@ const failure = (status: number, code: string, message: string) =>
 
 const notGenerated = () => failure(404, 'NOT_FOUND', 'Todavía no hay contexto para esta imagen');
 
-function renderPage() {
+function renderPage(signedIn = true) {
+  const session = signedIn
+    ? ({ status: 'authenticated', accessToken: 'token', user } as const)
+    : ({ status: 'anonymous', accessToken: null, user: null } as const);
   render(
-    <Provider store={makeStore({ status: 'authenticated', accessToken: 'token', user })}>
+    <Provider store={makeStore(session)}>
       <ToastProvider>
         <MemoryRouter initialEntries={['/imagenes/img-1']}>
           <Routes>
@@ -93,6 +96,18 @@ describe('AI context panel', () => {
     expect(await screen.findByText(/Puede tardar varios segundos/)).toBeInTheDocument();
     expect(await screen.findByText('Un atardecer <b>azulado</b>.')).toBeInTheDocument();
     expect(calls).toBe(1);
+  });
+
+  it('lets someone without an account generate it', async () => {
+    server.use(
+      http.get('*/api/images/:id/enrichment', notGenerated),
+      http.post('*/api/images/:id/enrichment', () => HttpResponse.json(enrichment)),
+    );
+    renderPage(false);
+
+    await userEvent.click(await generateButton());
+
+    expect(await screen.findByText('Tomada por un rover.')).toBeInTheDocument();
   });
 
   it('shows saved content without asking to generate it', async () => {

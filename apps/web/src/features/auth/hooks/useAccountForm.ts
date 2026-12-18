@@ -28,5 +28,5 @@ export function useAccountForm<T extends Record<string, string>>(
     }
   }
 
-  return { ...form, formError, setFormError, submit };
+  return { ...form, formError, submit };
 }

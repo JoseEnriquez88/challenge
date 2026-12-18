@@ -4,6 +4,10 @@ const ASSETS = 'https://images-assets.nasa.gov/image';
 const images = [
   ['E2E0001', 'Mars Odyssey Orbiter'],
   ['E2E0002', 'Apollo Lunar Module'],
+  // Three of a kind, enough for a collection that can be exhibited.
+  ['E2E0003', 'Crab Nebula'],
+  ['E2E0004', 'Orion Nebula'],
+  ['E2E0005', 'Eagle Nebula'],
 ];
 
 const item = ([id, title]) => ({

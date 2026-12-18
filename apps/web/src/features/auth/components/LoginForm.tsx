@@ -1,10 +1,9 @@
 import { Button } from '../../../shared/ui/Button';
 import { Input } from '../../../shared/ui/Input';
 import { useLoginForm } from '../hooks/useLoginForm';
-import { DemoLoginButton } from './DemoLoginButton';
 
 export function LoginForm() {
-  const { formError, setFormError, submit, isLoading, ...form } = useLoginForm();
+  const { formError, submit, isLoading, ...form } = useLoginForm();
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
@@ -34,7 +33,6 @@ export function LoginForm() {
       <Button type="submit" disabled={isLoading}>
         {isLoading ? 'Iniciando sesión…' : 'Iniciar sesión'}
       </Button>
-      <DemoLoginButton disabled={isLoading} onError={setFormError} />
     </form>
   );
 }
