@@ -1,7 +1,6 @@
 import { LIBRARY_QUERY_MAX_LENGTH } from '@orbita/contracts';
 import { type FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { DemoExhibitionLink } from '../features/exhibition';
 import { Button } from '../shared/ui/Button';
 import { Input } from '../shared/ui/Input';
 
@@ -64,7 +63,6 @@ export default function HomePage() {
           </div>
           <Button type="submit">Buscar</Button>
         </form>
-        <DemoExhibitionLink />
       </header>
 
       <ul className="grid gap-3 md:grid-cols-3">

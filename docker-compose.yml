@@ -40,9 +40,6 @@ services:
       AI_REASONING_EFFORT: ${AI_REASONING_EFFORT-low}
       # Local use only. Production values live in the Render panel.
       JWT_SECRET: solo-para-docker-local-no-usar-en-produccion
-      DEMO_LOGIN_ENABLED: 'true'
-      DEMO_USER_EMAIL: demo@orbita.dev
-      DEMO_USER_PASSWORD: orbita-demo-2026
     depends_on:
       db:
         condition: service_healthy

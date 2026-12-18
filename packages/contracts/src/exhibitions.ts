@@ -6,8 +6,6 @@ export const MAX_EXHIBITION_IMAGES = 12;
 export const EXHIBITION_TITLE_MAX_LENGTH = 100;
 export const EXHIBITION_INTRODUCTION_MAX_LENGTH = 1000;
 export const EXHIBITION_TEXT_MAX_LENGTH = 600;
-/** Address of the exhibition the seed publishes for the demo account. */
-export const DEMO_EXHIBITION_SLUG = 'demo-marte-con-curiosity';
 
 const requiredText = (missing: string, max: number) =>
   z.string().trim().min(1, missing).max(max, `Admite hasta ${max} caracteres`);

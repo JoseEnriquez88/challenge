@@ -1,11 +1,7 @@
-import { expect, test } from './support';
+import { expect, signUp, test } from './support';
 
-test('signs in, searches, saves and asks for the AI context', async ({ page }) => {
-  await page.goto('/login');
-  await page.getByLabel('Correo electrónico').fill('demo@orbita.dev');
-  await page.getByLabel('Contraseña').fill('orbita-demo-2026');
-  await page.getByRole('button', { name: 'Iniciar sesión', exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Cuenta demo' })).toBeVisible();
+test('signs up, searches, saves and asks for the AI context', async ({ page }) => {
+  await signUp(page);
 
   await page.getByRole('link', { name: 'Explorar', exact: true }).click();
   await page.getByLabel('Texto').fill('odyssey');

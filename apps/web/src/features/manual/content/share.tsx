@@ -122,17 +122,14 @@ export const exhibition: ManualChapter = {
       id: 'compartir',
       title: 'Compartir, actualizar y retirar',
       body: (
-        <>
-          <List
-            items={[
-              '«Copiar enlace» copia la dirección pública. Cualquiera que la tenga puede verla.',
-              'Los cambios en la colección no se ven en la exhibición hasta pulsar «Publicar cambios».',
-              '«Retirar» desactiva el enlace de inmediato. La colección no cambia.',
-              'Tus notas y tus tags no se publican.',
-            ]}
-          />
-          <TryIt links={[['Ver un ejemplo', '/exhibiciones/demo-marte-con-curiosity']]} />
-        </>
+        <List
+          items={[
+            '«Copiar enlace» copia la dirección pública. Cualquiera que la tenga puede verla.',
+            'Los cambios en la colección no se ven en la exhibición hasta pulsar «Publicar cambios».',
+            '«Retirar» desactiva el enlace de inmediato. La colección no cambia.',
+            'Tus notas y tus tags no se publican.',
+          ]}
+        />
       ),
     },
   ],
