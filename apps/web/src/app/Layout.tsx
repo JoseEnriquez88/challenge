@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation, useMatches } from 'react-router';
-import { useRestoreSession } from '../features/auth';
+import { useRestoreSession, useSession } from '../features/auth';
 import { CompareTray } from '../features/comparison';
 import { ServerStatusNotice } from '../features/system';
 import { usePageTitle } from '../shared/hooks/usePageTitle';
@@ -20,6 +20,10 @@ export function Layout() {
   usePageTitle(handle?.title);
   const { pathname } = useLocation();
   const bleed = handle?.bleed ?? false;
+  const { status } = useSession();
+  // The home is a presentation page and a visitor is not told about the API. While the server
+  // wakes the session is still unknown, so the notice cannot wait for it to be confirmed.
+  const showServerNotice = pathname !== '/' && status !== 'anonymous';
 
   return (
     <div className="relative isolate flex min-h-dvh flex-col">
@@ -37,9 +41,7 @@ export function Layout() {
           bleed ? 'flex flex-1 flex-col' : 'page-shell flex flex-1 flex-col gap-6 py-8 sm:py-12'
         }
       >
-        <div className={bleed ? 'page-shell' : ''}>
-          <ServerStatusNotice />
-        </div>
+        {showServerNotice && <ServerStatusNotice />}
         {/*
           A new page rises a little as it arrives. Only the position moves, never the contrast.
           Not on a bleed page: a transform here would break the sections that page pins on scroll.

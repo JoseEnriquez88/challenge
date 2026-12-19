@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useSearchParams } from 'react-router';
 import { useSession } from '../hooks/useSession';
 import { SessionPending } from './SessionPending';
-import { safeNextPath } from '../lib/redirect';
+import { afterAuthPath } from '../lib/redirect';
 
 /**
  * Route wrapper for login and registration. While the session is being recovered it shows
@@ -14,7 +14,7 @@ export function GuestOnly() {
   if (status === 'unknown' || status === 'unavailable') return <SessionPending status={status} />;
 
   if (status === 'authenticated') {
-    return <Navigate to={safeNextPath(params.get('next'))} replace />;
+    return <Navigate to={afterAuthPath(params.get('next'))} replace />;
   }
 
   return <Outlet />;

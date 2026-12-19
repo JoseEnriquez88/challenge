@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loginPath, safeNextPath } from '../src/features/auth/lib/redirect';
+import { afterAuthPath, loginPath, safeNextPath } from '../src/features/auth/lib/redirect';
 
 describe('safeNextPath', () => {
   it('keeps internal paths with their query', () => {
@@ -18,6 +18,17 @@ describe('safeNextPath', () => {
     undefined,
   ])('falls back to the home page for %s', (value) => {
     expect(safeNextPath(value)).toBe('/');
+  });
+});
+
+describe('afterAuthPath', () => {
+  it('goes into the application when no page was asked for', () => {
+    expect(afterAuthPath(null)).toBe('/explorar');
+    expect(afterAuthPath('//evil.example')).toBe('/explorar');
+  });
+
+  it('returns to the page that was asked for', () => {
+    expect(afterAuthPath('/colecciones')).toBe('/colecciones');
   });
 });
 

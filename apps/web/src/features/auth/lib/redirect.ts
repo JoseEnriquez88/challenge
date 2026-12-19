@@ -16,6 +16,12 @@ export function safeNextPath(value: string | null | undefined): string {
   return value;
 }
 
+/** Where someone goes once signed in: the page they asked for, or else into the application. */
+export function afterAuthPath(next: string | null): string {
+  const destination = safeNextPath(next);
+  return destination === '/' ? '/explorar' : destination;
+}
+
 /** The login screen, remembering where the person was going. */
 export function loginPath(next: string): string {
   const destination = safeNextPath(next);
