@@ -1,7 +1,9 @@
 import {
   type ImageFiltersResponse,
   LIBRARY_QUERY_MAX_LENGTH,
+  ROVER_MISSIONS,
   ROVER_NAMES,
+  type Rover,
   type SearchMode,
 } from '@orbita/contracts';
 import { Select } from '../../../shared/ui/Select';
@@ -85,14 +87,14 @@ function MarsFilters({ values, errors, options, onChange }: SearchFiltersProps) 
   return (
     <>
       <Select
-        label="Rover"
+        label="Misión (rover)"
         value={values.rover ?? ''}
         onChange={(event) => onChange({ rover: event.target.value, camera: undefined })}
         error={errors.rover}
       >
-        {Object.entries(ROVER_NAMES).map(([id, name]) => (
+        {(Object.entries(ROVER_NAMES) as [Rover, string][]).map(([id, name]) => (
           <option key={id} value={id}>
-            {name}
+            {ROVER_MISSIONS[id]} · {name}
           </option>
         ))}
       </Select>

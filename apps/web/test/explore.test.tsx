@@ -122,7 +122,8 @@ describe('ExplorePage', () => {
     renderPage('/explorar?mode=mars&rover=curiosity&camera=MAST_LEFT');
     await screen.findByRole('img', { name: 'Atardecer en Marte' });
 
-    await userEvent.selectOptions(screen.getByLabelText('Rover'), 'perseverance');
+    expect(screen.getByRole('option', { name: 'Mars 2020 · Perseverance' })).toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByLabelText('Misión (rover)'), 'perseverance');
 
     expect(screen.getByTestId('url')).toHaveTextContent('?mode=mars&rover=perseverance');
     expect(screen.getByTestId('url')).not.toHaveTextContent('camera');
