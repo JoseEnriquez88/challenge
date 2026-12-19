@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { ImageSearchQuery } from '@orbita/contracts';
+import { type ImageSearchQuery, ROVER_MISSIONS } from '@orbita/contracts';
 import { z } from 'zod';
 import { applyFeedFilters } from './feed-conditions.js';
 import type { ImageSource, NewImage, SourceResult } from './image-source.js';
@@ -67,7 +67,7 @@ function toImage(item: z.infer<typeof itemSchema>): NewImage {
     title: item.title ?? `Perseverance ${item.imageid}`,
     description: item.caption ?? null,
     takenAt: toDate(item.date_taken_utc),
-    mission: 'Mars 2020',
+    mission: ROVER_MISSIONS.perseverance,
     rover: 'perseverance',
     camera: item.camera?.instrument ?? null,
     sol: item.sol ?? null,
