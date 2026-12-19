@@ -1,6 +1,7 @@
 import { PASSWORD_MIN_LENGTH } from '@orbita/contracts';
 import { Button } from '../../../shared/ui/Button';
 import { Input } from '../../../shared/ui/Input';
+import { PasswordInput } from '../../../shared/ui/PasswordInput';
 import { useRegisterForm } from '../hooks/useRegisterForm';
 
 export function RegisterForm() {
@@ -10,6 +11,7 @@ export function RegisterForm() {
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <Input
         label="Nombre visible"
+        autoFocus
         autoComplete="nickname"
         value={form.values.displayName}
         error={form.errors.displayName}
@@ -25,9 +27,8 @@ export function RegisterForm() {
         onChange={(event) => form.setField('email', event.target.value)}
         onBlur={() => form.validateField('email')}
       />
-      <Input
+      <PasswordInput
         label={`Contraseña (mínimo ${PASSWORD_MIN_LENGTH} caracteres)`}
-        type="password"
         autoComplete="new-password"
         value={form.values.password}
         error={form.errors.password}
