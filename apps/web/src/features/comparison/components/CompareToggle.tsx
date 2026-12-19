@@ -10,7 +10,7 @@ export function CompareToggle({ image }: { image: NasaImage }) {
   return (
     <Button
       variant="secondary"
-      className="aria-pressed:border-accent aria-pressed:text-accent"
+      className="aria-pressed:border-o-accent aria-pressed:bg-o-accent aria-pressed:text-o-void"
       aria-pressed={selected}
       aria-label={`Comparar ${image.title}`}
       title={blocked ? `Se comparan hasta ${MAX_COMPARED_IMAGES} imágenes` : undefined}

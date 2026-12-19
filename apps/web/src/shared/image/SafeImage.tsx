@@ -11,7 +11,7 @@ export function SafeImage({ src, alt, className = '', ...props }: SafeImageProps
       <div
         role="img"
         aria-label={alt}
-        className={`bg-line text-muted flex items-center justify-center p-2 text-center text-sm ${className}`}
+        className={`bg-o-raised text-o-muted flex items-center justify-center p-2 text-center text-sm ${className}`}
       >
         Imagen no disponible
       </div>

@@ -14,7 +14,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
       <Button variant="secondary" disabled={page <= 1} onClick={() => onChange(page - 1)}>
         Anterior
       </Button>
-      <span className="text-muted text-sm">
+      <span className="text-o-muted text-sm tabular-nums">
         Página {page} de {totalPages}
       </span>
       <Button variant="secondary" disabled={page >= totalPages} onClick={() => onChange(page + 1)}>

@@ -2,6 +2,7 @@ import { AI_CONTEXT_TITLE } from '@orbita/contracts';
 import { AiPanel } from '../../../shared/ui/AiPanel';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { GenerateWithAi } from '../../../shared/ui/GenerateWithAi';
+import { TextSkeleton } from '../../../shared/ui/Skeleton';
 import { useEnrichment } from '../hooks/useEnrichment';
 import { EnrichmentContent } from './EnrichmentContent';
 
@@ -24,6 +25,7 @@ function Enrichment({ imageId }: { imageId: string }) {
       isError={isError}
       errorMessage={errorMessage}
       onRetry={retry}
+      loading={<TextSkeleton lines={5} />}
       isEmpty={(data) => data === null}
       empty={
         <GenerateWithAi

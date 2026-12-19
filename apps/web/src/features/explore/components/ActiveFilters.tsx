@@ -45,7 +45,7 @@ export function ActiveFilters({ mode, values, options, onRemove }: ActiveFilters
           <button
             type="button"
             onClick={() => onRemove(name)}
-            className="border-line bg-surface hover:border-accent min-h-9 rounded-full border px-3 text-sm"
+            className="border-o-accent/60 bg-o-accent/10 text-o-ink hover:border-o-accent hover:bg-o-accent/20 min-h-11 rounded-full border px-4 text-sm transition-colors"
           >
             <span className="sr-only">Quitar filtro </span>
             {LABELS[name]}: {text(name, value)} <span aria-hidden="true">✕</span>

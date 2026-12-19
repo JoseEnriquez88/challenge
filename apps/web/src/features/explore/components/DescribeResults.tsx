@@ -5,8 +5,9 @@ import {
   type SemanticSearchResponse,
 } from '@orbita/contracts';
 import type { ReactNode } from 'react';
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 import { ImageGrid } from '../../../shared/image/ImageGrid';
+import { LinkButton } from '../../../shared/ui/Button';
 import { EmptyState } from '../../../shared/ui/EmptyState';
 import { Pagination } from './Pagination';
 
@@ -46,9 +47,9 @@ export function NoMatches({ data, query }: { data: SemanticSearchResponse; query
         title="Nada en el catálogo se parece a eso"
         description="El Archivo NASA es mucho más grande, pero busca por palabras en inglés."
         action={
-          <Link to={`/explorar?${search}`} className="text-accent underline">
+          <LinkButton to={`/explorar?${search}`} variant="secondary">
             Buscar lo mismo en el Archivo NASA
-          </Link>
+          </LinkButton>
         }
       />
     </>
@@ -59,12 +60,12 @@ export function NoMatches({ data, query }: { data: SemanticSearchResponse; query
 function CatalogNote({ data }: { data: SemanticSearchResponse }) {
   return (
     <>
-      <p role="status" className="text-muted text-sm">
+      <p role="status" className="text-o-muted text-sm">
         {data.total.toLocaleString('es-ES')} {data.total === 1 ? 'resultado' : 'resultados'} en un
         catálogo de {data.catalogSize.toLocaleString('es-ES')} imágenes
       </p>
       {data.mode === 'text' && (
-        <p className="rounded-card border-line bg-surface border p-3 text-sm">
+        <p className="rounded-card border-o-line bg-o-surface border p-4 text-sm">
           La búsqueda por significado no está disponible: se comparan palabras, así que conviene
           escribir en inglés.
         </p>

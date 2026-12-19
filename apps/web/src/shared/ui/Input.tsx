@@ -2,24 +2,27 @@ import { type ComponentProps, useId } from 'react';
 
 type InputProps = ComponentProps<'input'> & { label: string; error?: string };
 
+export const FIELD_CLASSES =
+  'rounded-card border border-o-field bg-o-canvas text-o-ink placeholder:text-o-muted transition-colors duration-200 hover:border-o-accent/80 focus:border-o-accent aria-invalid:border-o-danger';
+
 export function Input({ label, error, className = '', ...props }: InputProps) {
   const id = useId();
   const errorId = `${id}-error`;
 
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-muted text-sm">
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-o-muted text-sm font-medium">
         {label}
       </label>
       <input
         id={id}
-        className={`rounded-card border-field bg-surface min-h-11 border px-3 ${className}`}
+        className={`${FIELD_CLASSES} min-h-12 px-4 ${className}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         {...props}
       />
       {error && (
-        <p id={errorId} className="text-danger text-sm">
+        <p id={errorId} className="text-o-danger text-sm">
           {error}
         </p>
       )}

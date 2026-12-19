@@ -4,7 +4,7 @@ import { collect, expect, signUp, test } from './support';
 
 /** Each page with what tells that its data is on screen. */
 const PUBLIC_PAGES: [path: string, ready: (page: Page) => Locator][] = [
-  ['/', (page) => page.getByRole('heading', { level: 1 })],
+  ['/', (page) => page.getByRole('link', { name: /Crear cuenta gratis/ })],
   ['/explorar?q=apollo', (page) => page.getByRole('article')],
   ['/manual', (page) => page.getByRole('heading', { name: 'Qué es Órbita' })],
   ['/login', (page) => page.getByRole('button', { name: 'Iniciar sesión', exact: true })],

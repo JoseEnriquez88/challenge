@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { LinkButton } from '../shared/ui/Button';
 import { EmptyState } from '../shared/ui/EmptyState';
 
 export default function NotFoundPage() {
@@ -6,11 +6,7 @@ export default function NotFoundPage() {
     <EmptyState
       title="Esta página no existe"
       description="Revisa la dirección o vuelve al inicio."
-      action={
-        <Link to="/" className="text-accent underline">
-          Ir al inicio
-        </Link>
-      }
+      action={<LinkButton to="/">Ir al inicio</LinkButton>}
     />
   );
 }

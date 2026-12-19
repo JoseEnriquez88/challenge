@@ -39,10 +39,13 @@ function Figure({ image, className = '' }: { image: NasaImage; className?: strin
       <SafeImage
         src={image.mediumUrl}
         alt={image.title}
-        className="rounded-card bg-surface aspect-square w-full object-contain"
+        className="rounded-panel bg-o-surface aspect-square w-full object-contain"
       />
       <figcaption className="text-sm font-medium">
-        <Link to={`/imagenes/${image.id}`} className="text-accent underline">
+        <Link
+          to={`/imagenes/${image.id}`}
+          className="text-o-accent hover:text-o-accent-strong underline underline-offset-4"
+        >
           {image.title}
         </Link>
       </figcaption>

@@ -1,10 +1,10 @@
-import { Button } from '../../../shared/ui/Button';
+import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
 import type { ExploreMode } from '../lib/exploreMode';
 
-const MODES: { id: ExploreMode; label: string }[] = [
-  { id: 'library', label: 'Archivo NASA' },
-  { id: 'mars', label: 'Rovers en Marte' },
-  { id: 'describe', label: 'Describir' },
+const MODES: readonly { value: ExploreMode; label: string }[] = [
+  { value: 'library', label: 'Archivo NASA' },
+  { value: 'mars', label: 'Rovers en Marte' },
+  { value: 'describe', label: 'Describir' },
 ];
 
 interface ModeTabsProps {
@@ -13,18 +13,5 @@ interface ModeTabsProps {
 }
 
 export function ModeTabs({ mode, onChange }: ModeTabsProps) {
-  return (
-    <div role="group" aria-label="Dónde buscar" className="flex flex-wrap gap-2">
-      {MODES.map((item) => (
-        <Button
-          key={item.id}
-          variant={item.id === mode ? 'primary' : 'secondary'}
-          aria-pressed={item.id === mode}
-          onClick={() => onChange(item.id)}
-        >
-          {item.label}
-        </Button>
-      ))}
-    </div>
-  );
+  return <SegmentedControl label="Dónde buscar" options={MODES} value={mode} onChange={onChange} />;
 }

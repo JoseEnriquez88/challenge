@@ -1,5 +1,6 @@
 import { Button } from './Button';
-import { Spinner } from './Spinner';
+import { SparkleIcon } from './icons';
+import { LoadingStatus, Skeleton } from './Skeleton';
 
 interface GenerateWithAiProps {
   label: string;
@@ -21,21 +22,31 @@ export function GenerateWithAi({
 }: GenerateWithAiProps) {
   if (isGenerating) {
     return (
-      <div className="flex flex-col items-center gap-1">
-        <Spinner label={busyLabel} />
-        <p className="text-muted text-sm">{busyHint}</p>
-      </div>
+      <LoadingStatus label={busyLabel} className="flex flex-col gap-2.5">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-11/12" />
+        <Skeleton className="h-4 w-2/3" />
+        <p className="text-o-muted text-sm">{busyHint}</p>
+      </LoadingStatus>
     );
   }
 
   return (
     <div className="flex flex-col items-start gap-2">
       {errorMessage && (
-        <p role="alert" className="text-danger">
+        <p role="alert" className="text-o-danger">
           {errorMessage}
         </p>
       )}
-      <Button onClick={onGenerate}>{errorMessage ? 'Reintentar' : label}</Button>
+      {/* Nebula, the colour of everything the AI does, so it never competes with the main action. */}
+      <Button
+        variant="secondary"
+        className="border-o-nebula hover:border-o-nebula hover:bg-o-nebula hover:text-o-void"
+        onClick={onGenerate}
+      >
+        <SparkleIcon className="text-o-nebula group-hover/button:text-o-void size-4" />
+        {errorMessage ? 'Reintentar' : label}
+      </Button>
     </div>
   );
 }

@@ -27,7 +27,7 @@ function Root({ open, onClose, children }: DialogProps) {
       ref={ref}
       onClose={onClose}
       aria-labelledby={titleId}
-      className="rounded-card border-line bg-surface text-ink m-auto w-[min(90vw,32rem)] border p-6 backdrop:bg-black/70"
+      className="rounded-panel border-o-line bg-o-raised text-o-ink shadow-o-card backdrop:bg-o-void/80 m-auto w-[min(92vw,34rem)] border p-6 backdrop:backdrop-blur-sm motion-safe:open:animate-o-pop sm:p-8"
     >
       <TitleIdContext value={titleId}>
         {open && (
@@ -43,18 +43,24 @@ function Root({ open, onClose, children }: DialogProps) {
 
 function Title({ children }: { children: ReactNode }) {
   return (
-    <h2 id={use(TitleIdContext)} className="text-lg font-semibold">
+    <h2 id={use(TitleIdContext)} className="font-display text-xl font-semibold tracking-tight">
       {children}
     </h2>
   );
 }
 
 function Body({ children }: { children: ReactNode }) {
-  return <div className="text-muted mt-3">{children}</div>;
+  return <div className="text-o-muted mt-3">{children}</div>;
 }
 
-function Actions({ children }: { children: ReactNode }) {
-  return <div className="mt-6 flex flex-wrap justify-end gap-3">{children}</div>;
+/**
+ * The buttons of a dialog, always in one row: they share the width on a phone and sit to the
+ * right from there up.
+ */
+function Actions({ children, className = 'mt-6' }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`flex justify-end gap-3 *:flex-1 sm:*:flex-none ${className}`}>{children}</div>
+  );
 }
 
 export const Dialog = Object.assign(Root, { Title, Body, Actions });

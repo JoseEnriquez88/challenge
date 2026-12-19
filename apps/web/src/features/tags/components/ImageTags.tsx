@@ -1,6 +1,7 @@
 import { MAX_TAGS_PER_IMAGE, TAG_MAX_LENGTH } from '@orbita/contracts';
 import { useId } from 'react';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { LoadingStatus, Skeleton } from '../../../shared/ui/Skeleton';
 import { TagInput } from '../../../shared/ui/TagInput';
 import { useImageTags } from '../hooks/useImageTags';
 import { TagSuggestions } from './TagSuggestions';
@@ -24,11 +25,26 @@ export function ImageTags({ imageId }: { imageId: string }) {
   const titleId = useId();
 
   return (
-    <section aria-labelledby={titleId} className="flex flex-col gap-3">
+    <section
+      aria-labelledby={titleId}
+      className="rounded-panel border-o-line bg-o-surface/60 flex flex-col gap-4 border p-5 sm:p-6"
+    >
       <h2 id={titleId} className="text-lg font-bold">
         Tus tags
       </h2>
-      <AsyncContent data={tags} isError={isError} errorMessage={errorMessage} onRetry={retry}>
+      <AsyncContent
+        data={tags}
+        isError={isError}
+        errorMessage={errorMessage}
+        onRetry={retry}
+        loading={
+          <LoadingStatus className="flex flex-wrap gap-2">
+            <Skeleton className="h-11 w-24 rounded-full" />
+            <Skeleton className="h-11 w-32 rounded-full" />
+            <Skeleton className="h-11 w-20 rounded-full" />
+          </LoadingStatus>
+        }
+      >
         {(saved) => (
           <>
             <TagInput

@@ -1,3 +1,4 @@
+import { domMax, LazyMotion, MotionConfig } from 'motion/react';
 import type { ReactNode } from 'react';
 import { Provider } from 'react-redux';
 import { ToastProvider } from '../shared/ui/Toast';
@@ -8,7 +9,12 @@ const store = makeStore();
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <Provider store={store}>
-      <ToastProvider>{children}</ToastProvider>
+      {/* Small entrances and exits. They follow the reduced motion setting of the system. */}
+      <LazyMotion features={domMax} strict>
+        <MotionConfig reducedMotion="user">
+          <ToastProvider>{children}</ToastProvider>
+        </MotionConfig>
+      </LazyMotion>
     </Provider>
   );
 }

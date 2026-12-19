@@ -1,19 +1,26 @@
 import { Link, useSearchParams } from 'react-router';
 import { RegisterForm, withNext } from '../features/auth';
+import { AuthCard } from './AuthCard';
 
 export default function RegisterPage() {
   const [params] = useSearchParams();
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-6">
-      <h1 className="text-3xl font-bold">Crear cuenta</h1>
+    <AuthCard
+      title="Crear cuenta"
+      footer={
+        <>
+          ¿Ya tienes cuenta?{' '}
+          <Link
+            to={withNext('/login', params.get('next'))}
+            className="text-o-accent hover:text-o-accent-strong font-semibold underline underline-offset-4"
+          >
+            Inicia sesión
+          </Link>
+        </>
+      }
+    >
       <RegisterForm />
-      <p className="text-muted">
-        ¿Ya tienes cuenta?{' '}
-        <Link to={withNext('/login', params.get('next'))} className="text-accent underline">
-          Inicia sesión
-        </Link>
-      </p>
-    </div>
+    </AuthCard>
   );
 }

@@ -2,7 +2,6 @@ import { MAX_EXPORT_IMAGES } from '@orbita/contracts';
 import { useState } from 'react';
 import { Button } from '../../../shared/ui/Button';
 import { Dialog } from '../../../shared/ui/Dialog';
-import { Spinner } from '../../../shared/ui/Spinner';
 import { usePdfExport } from '../hooks/usePdfExport';
 
 interface ExportPanelProps {
@@ -36,13 +35,17 @@ export function ExportPanel({ collectionId, imageCount, onClose }: ExportPanelPr
             onChange={setIncludeAi}
           />
           {isGenerating && (
-            <div className="flex items-center gap-3">
-              <Spinner />
+            <div className="flex flex-col gap-2">
               <p>Generando el PDF. Puede tardar un minuto.</p>
+              <span aria-hidden="true" className="o-progress block" />
             </div>
           )}
           {isDone && <p role="status">Listo: la descarga empezó.</p>}
-          {errorMessage && <p role="alert">{errorMessage}</p>}
+          {errorMessage && (
+            <p role="alert" className="text-o-danger">
+              {errorMessage}
+            </p>
+          )}
         </div>
       </Dialog.Body>
       <Dialog.Actions>
@@ -78,9 +81,10 @@ function Option({
   onChange: (checked: boolean) => void;
 }) {
   return (
-    <label className="flex min-h-11 items-center gap-2">
+    <label className="text-o-ink flex min-h-11 cursor-pointer items-center gap-3">
       <input
         type="checkbox"
+        className="accent-o-accent size-5"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
       />

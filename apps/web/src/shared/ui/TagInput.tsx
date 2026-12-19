@@ -1,5 +1,6 @@
 import { type FormEvent, useId, useState } from 'react';
 import { Button } from './Button';
+import { FIELD_CLASSES } from './Input';
 
 interface TagInputProps {
   label: string;
@@ -46,12 +47,12 @@ export function TagInput({
           {values.map((value) => (
             <li
               key={value}
-              className="rounded-card border-line bg-surface flex items-center border pl-3"
+              className="border-o-field bg-o-surface flex items-center rounded-full border pl-4"
             >
               <span className="break-all">{value}</span>
               <button
                 type="button"
-                className="text-muted hover:text-ink min-h-11 min-w-11"
+                className="text-o-muted hover:text-o-ink min-h-11 min-w-11 rounded-full"
                 aria-label={`Quitar ${value}`}
                 onClick={() => onRemove(value)}
               >
@@ -62,7 +63,7 @@ export function TagInput({
         </ul>
       )}
       <form onSubmit={submit} className="flex flex-col gap-1">
-        <label htmlFor={id} className="text-muted text-sm">
+        <label htmlFor={id} className="text-o-muted text-sm font-medium">
           {label}
         </label>
         <div className="flex gap-2">
@@ -74,7 +75,7 @@ export function TagInput({
             disabled={full}
             autoComplete="off"
             onChange={(event) => setText(event.target.value)}
-            className="rounded-card border-field bg-surface min-h-11 min-w-0 flex-1 border px-3 disabled:opacity-50"
+            className={`${FIELD_CLASSES} min-h-12 min-w-0 flex-1 px-4 disabled:opacity-50`}
           />
           <Button type="submit" variant="secondary" disabled={full}>
             Agregar
@@ -85,7 +86,7 @@ export function TagInput({
             <option key={option} value={option} />
           ))}
         </datalist>
-        {full && <p className="text-muted text-sm">Has llegado al máximo de {maxValues}.</p>}
+        {full && <p className="text-o-muted text-sm">Has llegado al máximo de {maxValues}.</p>}
       </form>
     </div>
   );
