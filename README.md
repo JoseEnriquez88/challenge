@@ -17,7 +17,7 @@ Buscar, ver el detalle de una imagen y pedir su contexto con IA no requieren cue
 
 | Pide el reto | Qué hay |
 |---|---|
-| Búsqueda avanzada | Por texto, misión y años; y por rover, cámara, sol y fecha |
+| Búsqueda avanzada | Por texto, misión y años; y, en Marte, por misión (rover), cámara, sol y fecha |
 | Colecciones | Varias por persona, con descripción, notas y orden propio |
 | Enriquecimiento con IA | Resumen, datos curiosos y contexto histórico de cada imagen |
 | Autenticación | Registro, inicio de sesión y colecciones privadas |

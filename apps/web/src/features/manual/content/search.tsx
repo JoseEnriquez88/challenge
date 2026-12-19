@@ -36,7 +36,7 @@ export const search: ManualChapter = {
         <>
           <Steps
             items={[
-              'Elige el «Rover».',
+              'Elige la «Misión (rover)»: Curiosity o Perseverance.',
               'Si quieres, elige una «Cámara».',
               'Filtra por «Sol (día marciano)» o por «Desde la fecha» y «Hasta la fecha».',
             ]}
