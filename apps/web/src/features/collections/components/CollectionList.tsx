@@ -4,10 +4,13 @@ import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Button } from '../../../shared/ui/Button';
 import { EmptyState } from '../../../shared/ui/EmptyState';
 import { useToast } from '../../../shared/ui/Toast';
+import { CardGridSkeleton } from '../../../shared/ui/Skeleton';
 import { useCollectionList } from '../hooks/useCollectionList';
 import { CollectionCard } from './CollectionCard';
 import { DeleteCollectionDialog } from './DeleteCollectionDialog';
 import { EditCollectionDialog } from './EditCollectionDialog';
+
+const GRID = 'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5';
 
 export function CollectionList() {
   const { data, isError, errorMessage, retry, create } = useCollectionList();
@@ -18,7 +21,12 @@ export function CollectionList() {
   );
   const toast = useToast();
 
-  const newButton = <Button onClick={() => setCreating(true)}>Nueva colección</Button>;
+  const newButton = (
+    <Button onClick={() => setCreating(true)}>
+      <span aria-hidden="true">+</span>
+      Nueva colección
+    </Button>
+  );
 
   return (
     <>
@@ -27,6 +35,9 @@ export function CollectionList() {
         isError={isError}
         errorMessage={errorMessage}
         onRetry={retry}
+        loading={
+          <CardGridSkeleton count={8} gridClassName={GRID} cardClassName="aspect-[4/5] w-full" />
+        }
         isEmpty={(list) => list.items.length === 0}
         empty={
           <EmptyState
@@ -39,7 +50,7 @@ export function CollectionList() {
         {(list) => (
           <>
             <div>{newButton}</div>
-            <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+            <ul className={GRID}>
               {list.items.map((collection) => (
                 <li key={collection.id} className="grid">
                   <CollectionCard

@@ -26,11 +26,11 @@ export function LoginForm() {
         onBlur={() => form.validateField('password')}
       />
       {formError && (
-        <p role="alert" className="text-danger text-sm">
+        <p role="alert" className="text-o-danger text-sm">
           {formError}
         </p>
       )}
-      <Button type="submit" disabled={isLoading}>
+      <Button type="submit" size="lg" busy={isLoading}>
         {isLoading ? 'Iniciando sesión…' : 'Iniciar sesión'}
       </Button>
     </form>

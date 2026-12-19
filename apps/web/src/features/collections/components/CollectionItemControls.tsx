@@ -82,7 +82,12 @@ export function CollectionItemControls({
       {note.trim() !== item.note && (
         <Button onClick={() => onSaveNote(note.trim())}>Guardar nota</Button>
       )}
-      <Button variant="secondary" onClick={onRemove} aria-label={`Quitar ${title}`}>
+      <Button
+        variant="secondary"
+        className="hover:border-o-danger hover:bg-o-danger hover:text-o-void"
+        onClick={onRemove}
+        aria-label={`Quitar ${title}`}
+      >
         Quitar
       </Button>
     </div>

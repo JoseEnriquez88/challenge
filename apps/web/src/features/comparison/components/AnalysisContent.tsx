@@ -21,7 +21,7 @@ export function AnalysisContent({ comparison, images }: AnalysisContentProps) {
       <h3 className="font-semibold">Diferencias</h3>
       {differences.map((difference, index) => (
         <section key={index} className="flex flex-col gap-1">
-          <h4 className="text-muted font-medium">{difference.aspect}</h4>
+          <h4 className="text-o-muted font-medium">{difference.aspect}</h4>
           <dl className="flex flex-col gap-2">
             {/* In the order of the screen, not in the order the model answered. */}
             {images.map((image) => (

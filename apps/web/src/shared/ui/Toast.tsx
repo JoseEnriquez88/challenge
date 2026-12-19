@@ -1,3 +1,4 @@
+import { AnimatePresence, m } from 'motion/react';
 import {
   createContext,
   type ReactNode,
@@ -60,21 +61,41 @@ export function DialogToasts() {
 
   useEffect(() => register?.(), [register]);
 
-  return region && <Region toasts={region.toasts} />;
+  return region && <Region toasts={region.toasts} inDialog />;
 }
 
 /** Always rendered, so screen readers announce what is added to it. */
-function Region({ toasts }: { toasts: Toast[] }) {
+function Region({ toasts, inDialog = false }: { toasts: Toast[]; inDialog?: boolean }) {
   return (
-    <div role="status" className="fixed inset-x-4 bottom-4 flex flex-col items-center gap-2">
-      {toasts.map((toast) => (
-        <p
-          key={toast.id}
-          className="rounded-card border-accent bg-surface text-ink border px-4 py-3"
-        >
-          {toast.message}
-        </p>
-      ))}
+    <div
+      role="status"
+      // Inside a dialog it takes its own place: floating there, it would cover the buttons.
+      className={
+        inDialog
+          ? 'flex flex-col'
+          : 'pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-center gap-2'
+      }
+    >
+      <AnimatePresence initial={false}>
+        {toasts.map((toast) => (
+          <m.p
+            key={toast.id}
+            layout
+            initial={{ y: 16, scale: 0.96 }}
+            animate={{ y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            // In a dialog it reads as a message, not as one more button.
+            className={
+              inDialog
+                ? 'bg-o-surface text-o-ink rounded-card mt-3 px-4 py-2 text-center text-sm'
+                : 'border-o-accent/70 bg-o-raised text-o-ink shadow-o-card pointer-events-auto rounded-full border px-5 py-3'
+            }
+          >
+            {toast.message}
+          </m.p>
+        ))}
+      </AnimatePresence>
     </div>
   );
 }

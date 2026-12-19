@@ -1,13 +1,16 @@
-import { Link } from 'react-router';
 import { TagManager } from '../features/tags';
+import { BackLink } from '../shared/ui/BackLink';
+import { PageHeader } from '../shared/ui/PageHeader';
 
 export default function TagsPage() {
   return (
-    <div className="flex flex-col gap-4">
-      <Link to="/colecciones" className="text-accent self-start">
-        ← Volver a tus colecciones
-      </Link>
-      <h1 className="text-2xl font-bold sm:text-3xl">Tus tags</h1>
+    <div className="flex flex-col gap-6">
+      <BackLink to="/colecciones">Volver a tus colecciones</BackLink>
+      <PageHeader
+        eyebrow="Tu archivo"
+        title="Tus tags"
+        description="Los tags ordenan las imágenes de todas tus colecciones."
+      />
       <TagManager />
     </div>
   );

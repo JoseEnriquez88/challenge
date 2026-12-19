@@ -1,8 +1,9 @@
 import { AI_DISCLAIMER } from '@orbita/contracts';
 import { type ReactNode, useId } from 'react';
-import { Link } from 'react-router';
+import { LinkButton } from './Button';
 import { ErrorState } from './ErrorState';
-import { Spinner } from './Spinner';
+import { SparkleIcon } from './icons';
+import { TextSkeleton } from './Skeleton';
 
 export interface AiPanelSession {
   /** Set when there is no session: the panel only invites to sign in. */
@@ -22,7 +23,7 @@ interface AiPanelProps extends AiPanelSession {
 
 /**
  * Frame of everything an AI writes: the same warning and, when it needs one, the same session
- * rules.
+ * rules. Its nebula colour and dashed edge keep it apart from the NASA data.
  */
 export function AiPanel({
   title,
@@ -37,24 +38,25 @@ export function AiPanel({
   return (
     <section
       aria-labelledby={titleId}
-      className="rounded-card border-line bg-surface flex flex-col gap-3 border p-4"
+      className="rounded-panel border-o-nebula/60 bg-o-surface/70 flex flex-col gap-4 border border-dashed p-5 sm:p-6"
     >
-      <header>
-        <h2 id={titleId} className="text-lg font-bold">
+      <header className="flex flex-col gap-1">
+        <h2 id={titleId} className="flex items-center gap-2 text-lg font-bold">
+          <SparkleIcon className="text-o-nebula size-4" />
           {title}
         </h2>
-        <p className="text-muted text-sm">{AI_DISCLAIMER}</p>
+        <p className="text-o-muted text-sm">{AI_DISCLAIMER}</p>
       </header>
       {loginHref ? (
-        <Link to={loginHref} className="text-accent underline">
+        <LinkButton to={loginHref} variant="secondary" className="self-start">
           {loginLabel}
-        </Link>
+        </LinkButton>
       ) : onRetrySession ? (
         <ErrorState message="No pudimos comprobar tu sesión." onRetry={onRetrySession} />
       ) : ready ? (
         children
       ) : (
-        <Spinner />
+        <TextSkeleton />
       )}
     </section>
   );

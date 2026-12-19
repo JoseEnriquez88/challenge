@@ -1,13 +1,20 @@
-import { Link } from 'react-router';
 import { CollectionList } from '../features/collections';
+import { LinkButton } from '../shared/ui/Button';
+import { PageHeader } from '../shared/ui/PageHeader';
 
 export default function CollectionsPage() {
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold sm:text-3xl">Tus colecciones</h1>
-      <Link to="/etiquetas" className="text-accent self-start underline">
-        Administrar tags
-      </Link>
+    <div className="flex flex-col gap-8">
+      <PageHeader
+        eyebrow="Tu archivo"
+        title="Tus colecciones"
+        description="Agrupa imágenes, míralas en el tiempo, compáralas y arma exhibiciones."
+        actions={
+          <LinkButton to="/etiquetas" variant="secondary">
+            Administrar tags
+          </LinkButton>
+        }
+      />
       <CollectionList />
     </div>
   );

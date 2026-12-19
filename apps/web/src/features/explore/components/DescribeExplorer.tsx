@@ -16,7 +16,7 @@ export function DescribeExplorer({ renderActions }: DescribeExplorerProps) {
   return (
     <div className="flex flex-col gap-4">
       <DescribeForm query={search.q} onSearch={search.search} />
-      <p className="text-muted text-sm">
+      <p className="text-o-muted text-sm">
         La frase que escribas se envía a un servicio externo de IA para interpretarla.
       </p>
 

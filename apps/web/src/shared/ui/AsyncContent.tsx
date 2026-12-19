@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { EmptyState } from './EmptyState';
 import { ErrorState } from './ErrorState';
-import { Spinner } from './Spinner';
+import { TextSkeleton } from './Skeleton';
 
 interface AsyncContentProps<T> {
   data: T | undefined;
@@ -9,6 +9,7 @@ interface AsyncContentProps<T> {
   onRetry: () => void;
   children: (data: T) => ReactNode;
   isEmpty?: (data: T) => boolean;
+  /** A skeleton with the shape of the content. */
   loading?: ReactNode;
   empty?: ReactNode;
   errorMessage?: string;
@@ -21,7 +22,7 @@ export function AsyncContent<T>({
   onRetry,
   children,
   isEmpty,
-  loading = <Spinner />,
+  loading = <TextSkeleton />,
   empty = <EmptyState title="No hay nada para mostrar" />,
   errorMessage,
 }: AsyncContentProps<T>) {

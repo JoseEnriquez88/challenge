@@ -21,7 +21,7 @@ export function SearchFilters(props: SearchFiltersProps) {
     <form
       aria-label="Filtros de búsqueda"
       onSubmit={(event) => event.preventDefault()}
-      className="text-ink flex flex-col gap-4"
+      className="text-o-ink flex flex-col gap-4"
     >
       {props.mode === 'library' ? <LibraryFilters {...props} /> : <MarsFilters {...props} />}
     </form>

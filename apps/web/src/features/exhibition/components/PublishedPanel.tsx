@@ -34,17 +34,31 @@ export function PublishedPanel({ collectionId, slug }: { collectionId: string; s
   return (
     <section
       aria-label="Exhibición publicada"
-      className="rounded-card border-line bg-surface flex flex-col gap-3 border p-4"
+      className="rounded-panel border-o-accent/60 bg-o-surface flex flex-col gap-3 border p-5"
     >
-      <p className="font-medium">Publicada. Cualquiera con este enlace puede verla:</p>
-      <a href={link} target="_blank" rel="noreferrer" className="text-accent break-all underline">
+      <p className="font-medium">
+        <span aria-hidden="true" className="text-o-accent">
+          ●{' '}
+        </span>
+        Publicada. Cualquiera con este enlace puede verla:
+      </p>
+      <a
+        href={link}
+        target="_blank"
+        rel="noreferrer"
+        className="text-o-accent hover:text-o-accent-strong break-all underline underline-offset-4"
+      >
         {link}
       </a>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" onClick={copy}>
           Copiar enlace
         </Button>
-        <Button variant="secondary" onClick={() => setConfirming(true)}>
+        <Button
+          variant="secondary"
+          className="hover:border-o-danger hover:bg-o-danger hover:text-o-void"
+          onClick={() => setConfirming(true)}
+        >
           Retirar
         </Button>
       </div>
@@ -56,7 +70,7 @@ export function PublishedPanel({ collectionId, slug }: { collectionId: string; s
           <Button variant="secondary" onClick={() => setConfirming(false)}>
             Cancelar
           </Button>
-          <Button onClick={confirm} disabled={isLoading}>
+          <Button variant="danger" onClick={confirm} busy={isLoading}>
             {isLoading ? 'Retirando…' : 'Retirar'}
           </Button>
         </Dialog.Actions>

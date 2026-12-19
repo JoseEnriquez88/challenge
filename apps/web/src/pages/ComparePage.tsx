@@ -1,7 +1,9 @@
 import { MAX_COMPARED_IMAGES, MIN_COMPARED_IMAGES } from '@orbita/contracts';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { ComparisonView, parseComparedIds } from '../features/comparison';
+import { LinkButton } from '../shared/ui/Button';
 import { EmptyState } from '../shared/ui/EmptyState';
+import { PageHeader } from '../shared/ui/PageHeader';
 import { useAiPanelSession } from './useAiPanelSession';
 
 export default function ComparePage() {
@@ -10,19 +12,15 @@ export default function ComparePage() {
   const ids = parseComparedIds(params.get('ids'));
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold sm:text-3xl">Comparar</h1>
+    <div className="flex flex-col gap-8">
+      <PageHeader eyebrow="Lado a lado" title="Comparar" />
       {ids ? (
         <ComparisonView ids={ids} {...session} />
       ) : (
         <EmptyState
           title="No hay imágenes para comparar"
           description={`Elige de ${MIN_COMPARED_IMAGES} a ${MAX_COMPARED_IMAGES} imágenes.`}
-          action={
-            <Link to="/explorar" className="text-accent underline">
-              Explorar las imágenes
-            </Link>
-          }
+          action={<LinkButton to="/explorar">Explorar las imágenes</LinkButton>}
         />
       )}
     </div>

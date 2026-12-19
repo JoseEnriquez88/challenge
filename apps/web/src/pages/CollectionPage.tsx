@@ -1,10 +1,11 @@
 import type { NasaImage } from '@orbita/contracts';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { CollectionView } from '../features/collections';
 import { CompareToggle } from '../features/comparison';
 import { ExportButton } from '../features/export';
 import { TagFilter, useTagFilter } from '../features/tags';
 import { TimelineView, useViewMode, ViewToggle } from '../features/timeline';
+import { BackLink } from '../shared/ui/BackLink';
 import { LinkButton } from '../shared/ui/Button';
 
 const compare = (image: NasaImage) => <CompareToggle image={image} />;
@@ -15,10 +16,8 @@ export default function CollectionPage() {
   const { view, setView } = useViewMode();
 
   return (
-    <div className="flex flex-col gap-4">
-      <Link to="/colecciones" className="text-accent self-start">
-        ← Volver a tus colecciones
-      </Link>
+    <div className="flex flex-col gap-6">
+      <BackLink to="/colecciones">Volver a tus colecciones</BackLink>
       <TagFilter selected={selected} onToggle={toggle} onClear={clear} />
       <CollectionView
         id={id}

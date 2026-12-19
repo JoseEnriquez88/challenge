@@ -17,11 +17,12 @@ export function TimelineSummary({ groups, scale, activePeriod, onJump }: Timelin
           <li key={group.period ?? ''} className="shrink-0">
             <button
               type="button"
-              className="rounded-card border-line bg-surface hover:border-accent aria-[current]:border-accent aria-[current]:text-accent min-h-11 border px-3 text-sm transition-colors"
+              className="border-o-line bg-o-surface hover:border-o-field aria-[current]:border-o-accent aria-[current]:bg-o-accent/15 aria-[current]:text-o-accent-strong min-h-11 rounded-full border px-4 text-sm whitespace-nowrap transition-colors"
               aria-current={group.period === activePeriod ? 'true' : undefined}
               onClick={() => onJump(group.period)}
             >
-              {periodLabel(group.period, scale)} <span className="text-muted">({group.count})</span>
+              {periodLabel(group.period, scale)}{' '}
+              <span className="text-o-muted">({group.count})</span>
             </button>
           </li>
         ))}

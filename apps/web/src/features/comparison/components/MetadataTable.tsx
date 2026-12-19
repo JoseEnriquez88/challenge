@@ -12,11 +12,16 @@ const ROWS: [string, (image: NasaImage) => string | null][] = [
 
 export function MetadataTable({ images }: { images: NasaImage[] }) {
   return (
-    <div role="region" aria-label="Datos de las imágenes" tabIndex={0} className="overflow-x-auto">
+    <div
+      role="region"
+      aria-label="Datos de las imágenes"
+      tabIndex={0}
+      className="rounded-panel border-o-line bg-o-surface/60 overflow-x-auto border"
+    >
       <table className="w-full min-w-max text-left text-sm">
         <caption className="sr-only">Datos de las imágenes comparadas</caption>
-        <thead>
-          <tr className="border-line border-b">
+        <thead className="bg-o-surface">
+          <tr className="border-o-line border-b">
             <th scope="col" className="p-2">
               Dato
             </th>
@@ -29,8 +34,8 @@ export function MetadataTable({ images }: { images: NasaImage[] }) {
         </thead>
         <tbody>
           {ROWS.map(([label, read]) => (
-            <tr key={label} className="border-line border-b">
-              <th scope="row" className="text-muted p-2 font-normal">
+            <tr key={label} className="border-o-line border-b last:border-b-0">
+              <th scope="row" className="text-o-muted p-2 font-normal">
                 {label}
               </th>
               {images.map((image) => (

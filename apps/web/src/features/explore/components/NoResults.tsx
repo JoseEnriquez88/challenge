@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { LinkButton } from '../../../shared/ui/Button';
 import { EmptyState } from '../../../shared/ui/EmptyState';
 
 const SUGGESTIONS = [
@@ -16,12 +16,12 @@ export function NoResults() {
       title="No encontramos imágenes"
       description="El archivo de NASA está en inglés: prueba con palabras en ese idioma o quita algún filtro."
       action={
-        <ul className="flex flex-wrap justify-center gap-3">
+        <ul className="flex flex-wrap justify-center gap-2">
           {SUGGESTIONS.map((suggestion) => (
             <li key={suggestion.to}>
-              <Link to={suggestion.to} className="text-accent underline">
+              <LinkButton to={suggestion.to} variant="secondary">
                 {suggestion.label}
-              </Link>
+              </LinkButton>
             </li>
           ))}
         </ul>

@@ -4,6 +4,7 @@ import { readApiProblem } from '../../../shared/api/apiProblem';
 import { EmptyCollection } from '../../../shared/image/EmptyCollection';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
+import { LoadingStatus, Skeleton } from '../../../shared/ui/Skeleton';
 import { useTimeline } from '../hooks/useTimeline';
 import { TimelineAxis } from './TimelineAxis';
 import { TimelineSummary } from './TimelineSummary';
@@ -30,7 +31,7 @@ export function TimelineView({ collectionId, tagIds = [], renderActions }: Timel
     <div ref={containerRef} onKeyDown={onKeyDown} className="flex flex-col gap-4">
       {/* Outside the loading states, so changing the scale does not lose the focus. */}
       <SegmentedControl label="Escala" options={SCALES} value={scale} onChange={setScale} />
-      <p className="text-muted text-sm">
+      <p className="text-o-muted text-sm">
         En el Archivo NASA la fecha puede ser la de publicación y no la de captura.
       </p>
 
@@ -39,6 +40,7 @@ export function TimelineView({ collectionId, tagIds = [], renderActions }: Timel
         isError={isError}
         errorMessage={error ? readApiProblem(error).message : undefined}
         onRetry={() => void refetch()}
+        loading={<TimelineSkeleton />}
         isEmpty={(data) => data.groups.length === 0}
         empty={
           <EmptyCollection filteredOut={tagIds.length > 0 && (currentData?.imageCount ?? 0) > 0} />
@@ -63,5 +65,22 @@ export function TimelineView({ collectionId, tagIds = [], renderActions }: Timel
         )}
       </AsyncContent>
     </div>
+  );
+}
+
+/** Two periods of the axis, with their first pictures. */
+function TimelineSkeleton() {
+  return (
+    <LoadingStatus className="flex flex-col gap-6 md:flex-row">
+      {[0, 1].map((period) => (
+        <div key={period} className="flex flex-col gap-3">
+          <Skeleton className="h-5 w-24" />
+          <div className="flex flex-col gap-3 md:flex-row">
+            <Skeleton className="aspect-square w-full md:w-48" />
+            <Skeleton className="aspect-square w-full md:w-48" />
+          </div>
+        </div>
+      ))}
+    </LoadingStatus>
   );
 }

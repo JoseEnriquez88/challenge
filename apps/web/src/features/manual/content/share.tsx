@@ -42,7 +42,7 @@ export const compare: ManualChapter = {
           <Steps
             items={[
               'Pulsa «Comparar» en cada imagen. Puedes elegirlas desde distintas búsquedas y colecciones.',
-              'Abajo aparece una barra con las elegidas. «Vaciar» la limpia.',
+              'Abajo aparece una barra con las elegidas, salvo en «Inicio». «Vaciar» la limpia.',
               'Con dos o más, pulsa «Ver comparación».',
             ]}
           />
@@ -59,6 +59,7 @@ export const compare: ManualChapter = {
             items={[
               'Las imágenes se muestran lado a lado, con una tabla de sus datos.',
               'Con dos imágenes, el control deslizante de «Superponer» permite pasar de una a otra.',
+              'Elegir y comparar no pide cuenta.',
               '«Analizar con IA» describe parecidos y diferencias. Requiere sesión.',
             ]}
           />
@@ -73,7 +74,8 @@ export const pdf: ManualChapter = {
   slug: 'exportar-pdf',
   title: 'Exportar a PDF',
   group: 'Entender y compartir',
-  summary: 'Una portada y una ficha por imagen, para llevar una colección fuera de la aplicación.',
+  summary:
+    'Una portada y una ficha por imagen, para llevar una colección fuera de la aplicación. Necesitas una cuenta.',
   sections: [
     {
       id: 'descargar',
@@ -101,7 +103,8 @@ export const exhibition: ManualChapter = {
   slug: 'exhibiciones',
   title: 'Exhibiciones',
   group: 'Entender y compartir',
-  summary: 'Convierte una colección en un recorrido público que se ve sin cuenta.',
+  summary:
+    'Convierte una colección en un recorrido público. Publicarlo requiere cuenta; verlo, no.',
   sections: [
     {
       id: 'preparar',

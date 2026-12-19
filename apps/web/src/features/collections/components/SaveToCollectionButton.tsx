@@ -29,17 +29,20 @@ export function SaveToCollectionButton({
 
   return (
     <>
-      <Button variant="secondary" disabled={disabled} onClick={() => setOpen(true)}>
+      <Button
+        variant="secondary"
+        className={savedIn.length > 0 ? 'border-o-accent text-o-accent-strong' : ''}
+        disabled={disabled}
+        onClick={() => setOpen(true)}
+      >
+        {savedIn.length > 0 && <span aria-hidden="true">✓</span>}
         {savedIn.length > 0 ? 'Guardada' : 'Guardar'}
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)}>
         <Dialog.Title>Guardar en colecciones</Dialog.Title>
         <Dialog.Body>
-          <CollectionPicker imageId={imageId} savedIn={savedIn} />
+          <CollectionPicker imageId={imageId} savedIn={savedIn} onDone={() => setOpen(false)} />
         </Dialog.Body>
-        <Dialog.Actions>
-          <Button onClick={() => setOpen(false)}>Listo</Button>
-        </Dialog.Actions>
       </Dialog>
     </>
   );

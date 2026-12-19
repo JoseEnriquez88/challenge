@@ -2,6 +2,7 @@ import { SEARCH_DESCRIPTION_MAX_LENGTH, semanticSearchFormSchema } from '@orbita
 import { useState } from 'react';
 import { useSchemaForm } from '../../../shared/hooks/useSchemaForm';
 import { Button } from '../../../shared/ui/Button';
+import { SparkleIcon } from '../../../shared/ui/icons';
 import { Input } from '../../../shared/ui/Input';
 
 const EXAMPLES = [
@@ -34,7 +35,7 @@ export function DescribeForm({ query, onSearch }: DescribeFormProps) {
       <form
         role="search"
         noValidate
-        className="flex flex-col gap-2 sm:flex-row sm:items-start"
+        className="flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-start"
         onSubmit={(event) => {
           event.preventDefault();
           const values = form.validate();
@@ -52,7 +53,9 @@ export function DescribeForm({ query, onSearch }: DescribeFormProps) {
             error={form.errors.q}
           />
         </div>
-        <Button type="submit" className="sm:mt-6">
+        {/* Level with the field: under its label, and as tall. */}
+        <Button type="submit" className="sm:mt-[1.625rem] sm:min-h-12">
+          <SparkleIcon />
           Buscar
         </Button>
       </form>
@@ -63,7 +66,7 @@ export function DescribeForm({ query, onSearch }: DescribeFormProps) {
             <button
               type="button"
               onClick={() => onSearch(example)}
-              className="border-line bg-surface hover:border-accent min-h-9 rounded-full border px-3 text-sm"
+              className="border-o-line bg-o-surface text-o-muted hover:border-o-nebula hover:text-o-ink min-h-11 rounded-full border px-4 text-sm transition-colors"
             >
               {example}
             </button>

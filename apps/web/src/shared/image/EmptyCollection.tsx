@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { LinkButton } from '../ui/Button';
 import { EmptyState } from '../ui/EmptyState';
 
 /** What any view of a collection shows when it has no images to show. */
@@ -16,11 +16,7 @@ export function EmptyCollection({ filteredOut }: { filteredOut: boolean }) {
     <EmptyState
       title="Esta colección está vacía"
       description="Guarda imágenes desde la búsqueda."
-      action={
-        <Link to="/explorar" className="text-accent underline">
-          Explorar las imágenes
-        </Link>
-      }
+      action={<LinkButton to="/explorar">Explorar las imágenes</LinkButton>}
     />
   );
 }

@@ -1,35 +1,42 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { makeStore } from '../src/app/store';
 import HomePage from '../src/pages/HomePage';
 
-function CurrentSearch() {
-  return <p>{useLocation().search}</p>;
-}
+const user = { id: 'u1', email: 'ana@example.com', displayName: 'Ana' };
 
-function open() {
+function open(signedIn = false) {
+  const session = signedIn
+    ? ({ status: 'authenticated', accessToken: 'token', user } as const)
+    : ({ status: 'anonymous', accessToken: null, user: null } as const);
   render(
-    <Provider store={makeStore({ status: 'anonymous', accessToken: null, user: null })}>
+    <Provider store={makeStore(session)}>
       <MemoryRouter>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/explorar" element={<CurrentSearch />} />
-        </Routes>
+        <HomePage />
       </MemoryRouter>
     </Provider>,
   );
 }
 
+const archive = () => screen.getByRole('link', { name: /Ver las imágenes/ });
+
 describe('home', () => {
-  it('searches without a session', async () => {
+  it('leads to the archive and invites a visitor to sign up', () => {
     open();
 
-    await userEvent.type(screen.getByRole('searchbox'), 'apollo 11');
-    await userEvent.click(screen.getByRole('button', { name: 'Buscar' }));
+    expect(archive()).toHaveAttribute('href', '/explorar');
+    expect(screen.getByRole('link', { name: /Crear cuenta gratis/ })).toHaveAttribute(
+      'href',
+      '/registro',
+    );
+  });
 
-    expect(screen.getByText('?q=apollo+11')).toBeInTheDocument();
+  it('does not ask someone signed in to sign up', () => {
+    open(true);
+
+    expect(screen.queryByRole('link', { name: /Crear/ })).not.toBeInTheDocument();
+    expect(archive()).toHaveAttribute('href', '/explorar');
   });
 });

@@ -1,4 +1,5 @@
-import { Button } from './Button';
+import { m } from 'motion/react';
+import { useId } from 'react';
 
 interface SegmentedControlProps<T extends string> {
   label: string;
@@ -8,26 +9,45 @@ interface SegmentedControlProps<T extends string> {
   onChange: (value: T) => void;
 }
 
-/** A few exclusive options side by side. */
+/** A few exclusive options side by side. The highlight slides to the one chosen. */
 export function SegmentedControl<T extends string>({
   label,
   options,
   value,
   onChange,
 }: SegmentedControlProps<T>) {
+  // One highlight per control, so two of them on a screen do not share it.
+  const highlightId = useId();
+
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
-      {options.map((option) => (
-        <Button
-          key={option.value}
-          variant="secondary"
-          className="aria-pressed:border-accent aria-pressed:text-accent"
-          aria-pressed={option.value === value}
-          onClick={() => onChange(option.value)}
-        >
-          {option.label}
-        </Button>
-      ))}
+    <div
+      role="group"
+      aria-label={label}
+      className="border-o-line bg-o-surface/70 inline-flex max-w-full flex-wrap gap-1 self-start rounded-3xl border p-1"
+    >
+      {options.map((option) => {
+        const pressed = option.value === value;
+
+        return (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={pressed}
+            onClick={() => onChange(option.value)}
+            className={`relative isolate min-h-11 rounded-full px-4 text-sm font-semibold transition-colors duration-200 ${pressed ? 'text-o-canvas' : 'text-o-muted hover:text-o-ink'}`}
+          >
+            {pressed && (
+              <m.span
+                layoutId={highlightId}
+                aria-hidden="true"
+                className="bg-o-accent absolute inset-0 -z-10 rounded-full"
+                transition={{ type: 'spring', bounce: 0.2, duration: 0.45 }}
+              />
+            )}
+            {option.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

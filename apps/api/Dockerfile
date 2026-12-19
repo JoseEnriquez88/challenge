@@ -31,6 +31,6 @@ COPY apps/api/catalog apps/api/catalog
 WORKDIR /app/apps/api
 USER node
 EXPOSE 3000
-# Migrations first, then the demo user (idempotent; a failure must not stop the API).
+# Migrations first, then the seed with the search catalog (idempotent; a failure must not stop the API).
 # `exec` lets Node receive SIGTERM directly.
-CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && (node dist/database/seed.js || echo 'Seed fallido: se continua sin usuario demo') && exec node dist/main.js"]
+CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && (node dist/database/seed.js || echo 'Seed fallido: se continua sin el catálogo') && exec node dist/main.js"]

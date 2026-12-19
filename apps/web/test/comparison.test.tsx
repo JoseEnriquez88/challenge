@@ -88,6 +88,32 @@ describe('comparison', () => {
     expect(toggle(5)).toBeEnabled();
   });
 
+  it('does not show the tray on the home, and keeps the choice', async () => {
+    server.use(
+      http.get('*/api/images/filters', () => HttpResponse.json({ rovers: [], missions: [] })),
+      http.get('*/api/images/search', () =>
+        HttpResponse.json({ items: [image(1)], page: 1, pageSize: 24, total: 1, stale: false }),
+      ),
+    );
+    render(
+      <Provider store={makeStore({ status: 'anonymous', accessToken: null, user: null })}>
+        {/* The explorer under the address of the home: the tray only looks at the address. */}
+        <MemoryRouter initialEntries={['/']}>
+          <ExplorePage />
+          <CompareTray />
+        </MemoryRouter>
+      </Provider>,
+    );
+    await screen.findByRole('img', { name: 'Imagen 1' });
+
+    await userEvent.click(toggle(1));
+
+    expect(toggle(1)).toHaveAttribute('aria-pressed', 'true');
+    expect(
+      screen.queryByRole('complementary', { name: 'Imágenes para comparar' }),
+    ).not.toBeInTheDocument();
+  });
+
   it('asks to choose images when the URL cannot be compared', () => {
     renderCompare('/comparar?ids=img-1');
 

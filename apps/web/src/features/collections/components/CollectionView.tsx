@@ -7,6 +7,7 @@ import { ImageCard } from '../../../shared/image/ImageCard';
 import { imagesLabel } from '../../../shared/image/imagesLabel';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Button } from '../../../shared/ui/Button';
+import { LoadingStatus, Skeleton } from '../../../shared/ui/Skeleton';
 import { useToast } from '../../../shared/ui/Toast';
 import { useGetCollectionQuery, useUpdateCollectionMutation } from '../api';
 import { useCollectionItems } from '../hooks/useCollectionItems';
@@ -44,6 +45,7 @@ export function CollectionView({
       isError={isError}
       errorMessage={error ? readApiProblem(error).message : undefined}
       onRetry={() => void refetch()}
+      loading={<CollectionSkeleton />}
     >
       {(collection) => (
         <>
@@ -71,18 +73,26 @@ function Header({ collection, actions }: { collection: CollectionDetail; actions
   const close = () => setDialog(null);
 
   return (
-    <header className="flex flex-col gap-2">
-      <h1 className="text-2xl font-bold break-words sm:text-3xl">{name}</h1>
-      {description && <p className="whitespace-pre-line">{description}</p>}
-      <p className="text-muted text-sm">{imagesLabel(imageCount)}</p>
-      <div className="flex flex-wrap gap-2">
+    <header className="border-o-line flex flex-col gap-5 border-b pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex min-w-0 flex-col gap-3">
+        <p className="eyebrow">Colección · {imagesLabel(imageCount)}</p>
+        <h1 className="font-display text-3xl font-semibold tracking-tight break-words sm:text-4xl lg:text-5xl">
+          {name}
+        </h1>
+        {description && <p className="text-o-muted max-w-3xl whitespace-pre-line">{description}</p>}
+      </div>
+      <div className="flex shrink-0 flex-wrap gap-2">
+        {actions}
         <Button variant="secondary" onClick={() => setDialog('edit')}>
           Editar
         </Button>
-        <Button variant="secondary" onClick={() => setDialog('delete')}>
+        <Button
+          variant="secondary"
+          className="hover:border-o-danger hover:bg-o-danger hover:text-o-void"
+          onClick={() => setDialog('delete')}
+        >
           Eliminar
         </Button>
-        {actions}
       </div>
 
       <EditCollectionDialog
@@ -109,6 +119,24 @@ function Header({ collection, actions }: { collection: CollectionDetail; actions
   );
 }
 
+/** The header and the first cards, while the collection arrives. */
+function CollectionSkeleton() {
+  return (
+    <LoadingStatus className="flex flex-col gap-6">
+      <div className="flex flex-col gap-3">
+        <Skeleton className="h-3 w-40" />
+        <Skeleton className="h-10 w-2/3 max-w-lg sm:h-12" />
+        <Skeleton className="h-4 w-full max-w-2xl" />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        {Array.from({ length: 4 }, (_, index) => (
+          <Skeleton key={index} className="aspect-[3/4] w-full" />
+        ))}
+      </div>
+    </LoadingStatus>
+  );
+}
+
 function Items({
   collection,
   filtered,
@@ -125,7 +153,7 @@ function Items({
   }
 
   return (
-    <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
       {collection.items.map((item) => (
         <li key={item.image.id} className="grid">
           <ImageCard

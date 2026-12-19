@@ -8,6 +8,7 @@ import { type FormEvent, useState } from 'react';
 import { readApiProblem } from '../../../shared/api/apiProblem';
 import { useSchemaForm } from '../../../shared/hooks/useSchemaForm';
 import { Button } from '../../../shared/ui/Button';
+import { Dialog } from '../../../shared/ui/Dialog';
 import { Input } from '../../../shared/ui/Input';
 import { Textarea } from '../../../shared/ui/Textarea';
 
@@ -17,6 +18,7 @@ interface CollectionFormProps {
   /** Rejects with the API error, which the form shows. */
   onSubmit: (values: CreateCollectionRequest) => Promise<void>;
   onCancel?: () => void;
+  cancelLabel?: string;
 }
 
 export function CollectionForm({
@@ -24,6 +26,7 @@ export function CollectionForm({
   submitLabel,
   onSubmit,
   onCancel,
+  cancelLabel = 'Cancelar',
 }: CollectionFormProps) {
   const form = useSchemaForm(createCollectionRequestSchema, initial);
   const [formError, setFormError] = useState<string | null>(null);
@@ -49,7 +52,7 @@ export function CollectionForm({
   }
 
   return (
-    <form onSubmit={submit} noValidate className="text-ink flex flex-col gap-3">
+    <form onSubmit={submit} noValidate className="text-o-ink flex flex-col gap-4">
       <Input
         label="Nombre"
         maxLength={COLLECTION_NAME_MAX_LENGTH}
@@ -65,20 +68,20 @@ export function CollectionForm({
         onChange={(event) => form.setField('description', event.target.value)}
       />
       {formError && (
-        <p role="alert" className="text-danger text-sm">
+        <p role="alert" className="text-o-danger text-sm">
           {formError}
         </p>
       )}
-      <div className="flex flex-wrap justify-end gap-3">
+      <Dialog.Actions className="mt-2">
         {onCancel && (
           <Button variant="secondary" onClick={onCancel}>
-            Cancelar
+            {cancelLabel}
           </Button>
         )}
-        <Button type="submit" disabled={saving}>
+        <Button type="submit" busy={saving}>
           {saving ? 'Guardando…' : submitLabel}
         </Button>
-      </div>
+      </Dialog.Actions>
     </form>
   );
 }

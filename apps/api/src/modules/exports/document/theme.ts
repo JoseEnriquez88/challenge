@@ -15,19 +15,20 @@ Font.register({
 Font.registerHyphenationCallback((word) => [word]);
 
 /**
- * The identity of the web: its dark colours on the cover. The sheets stay light, so they can
- * be printed, with a darker accent to be readable on white.
+ * The colours of the web: the dark ones on the cover and around the pictures. The sheets stay
+ * light, so they can be printed, with a darker accent to be readable on white.
  */
-const COLORS = {
-  canvas: '#0b0e14',
-  ink: '#e8ecf2',
-  muted: '#9aa4b2',
-  accent: '#6ea8fe',
-  text: '#111827',
-  textMuted: '#4b5563',
-  accentOnWhite: '#1d4ed8',
-  line: '#d1d5db',
-  tint: '#eef4ff',
+export const COLORS = {
+  canvas: '#050b1f',
+  ink: '#eaf0ff',
+  muted: '#9db0d8',
+  accent: '#3fb6ff',
+  nebula: '#8c7cff',
+  text: '#0b1636',
+  textMuted: '#47557a',
+  accentOnWhite: '#0a5c96',
+  line: '#d5dcee',
+  tint: '#eef2fc',
 };
 
 export const styles = StyleSheet.create({
@@ -36,16 +37,27 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 1.45,
     color: COLORS.text,
-    paddingTop: 40,
+    paddingTop: 58,
     paddingHorizontal: 40,
     paddingBottom: 56,
   },
   coverPage: { backgroundColor: COLORS.canvas, color: COLORS.ink },
-  cover: { flexGrow: 1, justifyContent: 'center', gap: 12 },
-  brand: { color: COLORS.accent, fontSize: 12, fontWeight: 'bold', letterSpacing: 3 },
+  header: {
+    position: 'absolute',
+    top: 22,
+    right: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  mark: { width: 20, height: 20 },
+  brand: { fontSize: 11, fontWeight: 'bold', letterSpacing: 1 },
+  brandOnDark: { color: COLORS.ink },
+  cover: { flexGrow: 1, justifyContent: 'flex-end', gap: 12, paddingBottom: 12 },
   coverTitle: { fontSize: 30, fontWeight: 'bold', lineHeight: 1.2 },
   coverRule: { width: 64, height: 3, backgroundColor: COLORS.accent },
-  coverPicture: { height: 300, objectFit: 'cover', borderRadius: 8 },
+  coverDescription: { fontSize: 12 },
+  coverPicture: { height: 400, objectFit: 'cover', borderRadius: 10, marginBottom: 12 },
   coverMuted: { color: COLORS.muted },
   title: { fontSize: 17, fontWeight: 'bold', lineHeight: 1.25 },
   titleRule: {
@@ -64,7 +76,9 @@ export const styles = StyleSheet.create({
   },
   paragraph: { marginBottom: 4 },
   muted: { color: COLORS.textMuted },
-  picture: { height: 300, objectFit: 'contain', marginBottom: 10 },
+  // A dark mat: whatever the shape of the picture, it takes the whole width.
+  frame: { marginBottom: 12, borderRadius: 10, backgroundColor: COLORS.canvas, padding: 8 },
+  picture: { height: 410, objectFit: 'contain' },
   missingPicture: {
     height: 80,
     marginBottom: 10,
@@ -76,13 +90,20 @@ export const styles = StyleSheet.create({
   facts: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    paddingVertical: 8,
+    paddingTop: 8,
     borderTopWidth: 1,
     borderBottomWidth: 1,
     borderColor: COLORS.line,
   },
-  fact: { width: '50%', paddingRight: 8, color: COLORS.textMuted },
-  factLabel: { fontWeight: 'bold' },
+  fact: { width: '33.33%', paddingRight: 10, paddingBottom: 8 },
+  factLabel: { fontSize: 8, fontWeight: 'bold', color: COLORS.textMuted },
+  noteHeading: { marginTop: 0 },
+  note: {
+    marginTop: 12,
+    paddingLeft: 10,
+    borderLeftWidth: 3,
+    borderColor: COLORS.accentOnWhite,
+  },
   ai: {
     marginTop: 12,
     paddingHorizontal: 12,
@@ -99,6 +120,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 8,
     // Readable on the white sheets and on the dark cover.
-    color: '#6b7280',
+    color: '#66769c',
   },
 });

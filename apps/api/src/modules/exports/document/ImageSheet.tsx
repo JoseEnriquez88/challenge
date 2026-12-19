@@ -2,6 +2,7 @@ import { AI_CONTEXT_TITLE, AI_DISCLAIMER, type EnrichmentContent } from '@orbita
 import { Image, Link, Page, Text, View } from '@react-pdf/renderer';
 import type { ExportSheet } from '../export-document.js';
 import { PageFooter } from './PageFooter.js';
+import { PageHeader } from './PageHeader.js';
 import { styles } from './theme.js';
 
 /** One image per page; long texts continue on the next one. */
@@ -10,10 +11,13 @@ export function ImageSheet({ sheet, name }: { sheet: ExportSheet; name: string }
 
   return (
     <Page size="A4" style={styles.page}>
+      <PageHeader />
       <Text style={styles.title}>{title}</Text>
       <View style={styles.titleRule} />
       {picture ? (
-        <Image src={picture} style={styles.picture} />
+        <View style={styles.frame}>
+          <Image src={picture} style={styles.picture} />
+        </View>
       ) : (
         <View style={styles.missingPicture}>
           <Text style={styles.muted}>No pudimos descargar esta imagen.</Text>
@@ -21,10 +25,10 @@ export function ImageSheet({ sheet, name }: { sheet: ExportSheet; name: string }
       )}
       <View style={styles.facts}>
         {facts.map(({ label, value }) => (
-          <Text key={label} style={styles.fact}>
-            <Text style={styles.factLabel}>{label}: </Text>
-            {value}
-          </Text>
+          <View key={label} style={styles.fact}>
+            <Text style={styles.factLabel}>{label}</Text>
+            <Text>{value}</Text>
+          </View>
         ))}
       </View>
       {description ? (
@@ -34,10 +38,10 @@ export function ImageSheet({ sheet, name }: { sheet: ExportSheet; name: string }
         </>
       ) : null}
       {note ? (
-        <>
-          <Text style={styles.heading}>Tu nota</Text>
+        <View style={styles.note}>
+          <Text style={[styles.heading, styles.noteHeading]}>Tu nota</Text>
           <Text style={styles.paragraph}>{note}</Text>
-        </>
+        </View>
       ) : null}
       {ai ? <AiContext content={ai} /> : null}
       <Link src={originalUrl} style={styles.link}>

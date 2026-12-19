@@ -11,6 +11,7 @@ import { Button } from '../../../shared/ui/Button';
 import { EmptyState } from '../../../shared/ui/EmptyState';
 import { GenerateWithAi } from '../../../shared/ui/GenerateWithAi';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
+import { TextSkeleton } from '../../../shared/ui/Skeleton';
 import { useGetExhibitionQuery } from '../api';
 import { useExhibitionEditor } from '../hooks/useExhibitionEditor';
 import { ExhibitionForm } from './ExhibitionForm';
@@ -36,6 +37,7 @@ export function ExhibitionEditor({ collectionId, images }: ExhibitionEditorProps
       isError={isError}
       errorMessage={error ? readApiProblem(error).message : undefined}
       onRetry={() => void refetch()}
+      loading={<TextSkeleton lines={4} />}
     >
       {(saved) => (
         <>
@@ -63,13 +65,13 @@ function Workspace({
   const editor = useExhibitionEditor(collectionId, images, saved);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <SegmentedControl label="Vista" options={MODES} value={mode} onChange={setMode} />
 
       {mode === 'edit' ? (
         <>
-          <div className="flex flex-col gap-2">
-            <p className="text-muted text-sm">
+          <div className="rounded-panel border-o-nebula/60 bg-o-surface/60 flex flex-col gap-3 border border-dashed p-5">
+            <p className="text-o-muted text-sm">
               Puedes escribir todo a mano o pedir una propuesta, que reemplaza lo escrito. A la IA
               se le envían el nombre de la colección y los datos de NASA. Tus notas no se envían.
             </p>
@@ -86,7 +88,7 @@ function Workspace({
         </>
       ) : (
         <ExhibitionTour
-          className="rounded-card border-line h-[75dvh] border"
+          className="rounded-panel border-o-line bg-o-void h-[75dvh] overflow-hidden border"
           exhibition={{
             title: editor.title,
             introduction: editor.introduction,
@@ -97,8 +99,10 @@ function Workspace({
       )}
 
       <Button
+        size="lg"
         className="self-start"
-        disabled={editor.isPublishing || editor.isProposing}
+        disabled={editor.isProposing}
+        busy={editor.isPublishing}
         onClick={() => void editor.publish()}
       >
         {editor.isPublishing ? 'Publicando…' : saved ? 'Publicar cambios' : 'Publicar'}

@@ -1,61 +1,70 @@
-import { NavLink, Outlet, useMatches } from 'react-router';
-import { AuthNav, useRestoreSession, useSession } from '../features/auth';
+import { Link, Outlet, useLocation, useMatches } from 'react-router';
+import { useRestoreSession } from '../features/auth';
 import { CompareTray } from '../features/comparison';
 import { ServerStatusNotice } from '../features/system';
 import { usePageTitle } from '../shared/hooks/usePageTitle';
+import { BrandMark } from '../shared/ui/Brand';
+import { SiteHeader } from './SiteHeader';
 
-const LINKS = [
-  { to: '/', label: 'Inicio' },
-  { to: '/explorar', label: 'Explorar' },
-  // Only with a session: someone who has not signed up has no collections yet.
-  { to: '/colecciones', label: 'Colecciones', private: true },
-  { to: '/manual', label: 'Manual' },
-];
+interface RouteHandle {
+  title?: string;
+  /** The page uses the whole width of the window, edge to edge, and lays out its own sides. */
+  bleed?: boolean;
+}
 
 export function Layout() {
   // Recovers the session once, whichever page the visit starts on.
   useRestoreSession();
-  const { status } = useSession();
-  const links = LINKS.filter((link) => !link.private || status === 'authenticated');
   // Each route names its own tab, in `router.tsx`.
-  const handle = useMatches().at(-1)?.handle as { title?: string } | undefined;
+  const handle = useMatches().at(-1)?.handle as RouteHandle | undefined;
   usePageTitle(handle?.title);
+  const { pathname } = useLocation();
+  const bleed = handle?.bleed ?? false;
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <a
-        href="#content"
-        className="bg-surface sr-only p-3 focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
-      >
+    <div className="relative isolate flex min-h-dvh flex-col">
+      <a href="#content" className="skip-link">
         Saltar al contenido
       </a>
-      <header className="border-line border-b">
-        <nav
-          aria-label="Principal"
-          className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3"
+      <div
+        aria-hidden="true"
+        className="o-aurora pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem]"
+      />
+      <SiteHeader />
+      <main
+        id="content"
+        className={
+          bleed ? 'flex flex-1 flex-col' : 'page-shell flex flex-1 flex-col gap-6 py-8 sm:py-12'
+        }
+      >
+        <div className={bleed ? 'page-shell' : ''}>
+          <ServerStatusNotice />
+        </div>
+        {/*
+          A new page rises a little as it arrives. Only the position moves, never the contrast.
+          Not on a bleed page: a transform here would break the sections that page pins on scroll.
+        */}
+        <div
+          key={pathname}
+          className={`flex flex-1 flex-col gap-6 ${bleed ? '' : 'motion-safe:animate-o-enter'}`}
         >
-          <NavLink to="/" className="text-lg font-bold">
-            Órbita
-          </NavLink>
-          <ul className="flex flex-wrap gap-x-4 [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center">
-            {links.map((link) => (
-              <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  className={({ isActive }) => (isActive ? 'text-accent' : 'text-muted')}
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-            <AuthNav />
-          </ul>
-        </nav>
-      </header>
-      <main id="content" className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8">
-        <ServerStatusNotice />
-        <Outlet />
+          <Outlet />
+        </div>
       </main>
+      <footer className="border-o-line border-t">
+        <div className="page-shell text-o-muted flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-2">
+            <BrandMark className="size-5" />
+            Imágenes y datos de la NASA, de dominio público. Lo que escribe la IA va marcado.
+          </p>
+          <Link
+            to="/manual"
+            className="text-o-accent hover:text-o-accent-strong underline-offset-4 hover:underline"
+          >
+            Leer el manual de uso
+          </Link>
+        </div>
+      </footer>
       <CompareTray />
     </div>
   );

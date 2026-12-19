@@ -5,7 +5,8 @@ export const search: ManualChapter = {
   slug: 'buscar',
   title: 'Buscar imágenes',
   group: 'Buscar',
-  summary: 'En «Explorar» hay tres formas de buscar. Elige una con los botones de arriba.',
+  summary:
+    'En «Explorar» hay tres formas de buscar. Elige una con los botones de arriba. El Archivo NASA y los rovers no piden cuenta; «Describir», sí.',
   sections: [
     {
       id: 'archivo',

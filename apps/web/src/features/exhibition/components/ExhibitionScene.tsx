@@ -23,31 +23,33 @@ export function ExhibitionScene({ image, text, aiAssisted, label }: ExhibitionSc
   return (
     <section
       aria-label={label}
-      className="flex min-h-full snap-start flex-col items-center justify-center gap-4 p-4 md:flex-row md:gap-8 md:p-8"
+      className="flex min-h-full snap-start flex-col items-center justify-center gap-6 p-4 md:flex-row md:gap-12 md:p-10"
     >
       <SafeImage
         src={image.mediumUrl}
         alt={image.title}
         loading="lazy"
-        className="max-h-[45dvh] w-full min-w-0 object-contain md:max-h-[75dvh] md:flex-[3]"
+        className="rounded-card max-h-[45dvh] w-full min-w-0 object-contain md:max-h-[78dvh] md:flex-[3]"
       />
-      <div className="flex w-full flex-col gap-4 md:flex-[2]">
-        <div className="flex flex-col gap-1">
-          <p className="text-accent text-xs font-medium uppercase">
+      <div className="flex w-full flex-col gap-5 md:flex-[2]">
+        <div className="flex flex-col gap-2">
+          <p className={`eyebrow ${aiAssisted ? 'text-o-nebula!' : ''}`}>
             {aiAssisted ? 'Texto preparado con ayuda de IA' : 'Texto de la exhibición'}
           </p>
-          <p className="text-lg whitespace-pre-line">{text}</p>
+          <p className="text-lg whitespace-pre-line sm:text-xl">{text}</p>
         </div>
-        <div className="border-line text-muted flex flex-col gap-1 border-t pt-3 text-sm">
-          <p className="text-accent text-xs font-medium uppercase">Datos de NASA</p>
-          <h2 className="text-ink font-semibold">{image.title}</h2>
+        <div className="border-o-line text-o-muted flex flex-col gap-1 border-t pt-4 text-sm">
+          <p className="eyebrow">Datos de NASA</p>
+          <h2 className="text-o-ink font-display mt-1 font-semibold tracking-tight">
+            {image.title}
+          </h2>
           {facts.length > 0 && <p>{facts.join(' · ')}</p>}
           {image.credit && <p>Crédito: {image.credit}</p>}
           <a
             href={image.originalUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-accent self-start underline"
+            className="text-o-accent hover:text-o-accent-strong mt-1 self-start underline underline-offset-4"
           >
             Ver la imagen original
           </a>
