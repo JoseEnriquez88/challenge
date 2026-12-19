@@ -4,6 +4,12 @@ export const imageSourceSchema = z.enum(['LIBRARY', 'MARS_RAW']);
 export const searchModeSchema = z.enum(['library', 'mars']);
 export const roverSchema = z.enum(['curiosity', 'perseverance']);
 
+/** Each rover belongs to one NASA mission, so choosing a rover also chooses the mission. */
+export const ROVER_MISSIONS = {
+  curiosity: 'Mars Science Laboratory',
+  perseverance: 'Mars 2020',
+} as const satisfies Record<z.infer<typeof roverSchema>, string>;
+
 export const ROVER_NAMES = {
   curiosity: 'Curiosity',
   perseverance: 'Perseverance',
