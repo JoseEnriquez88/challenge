@@ -150,7 +150,7 @@ Contraseñas con Argon2id; consultas privadas filtradas por dueño (lo ajeno res
 
 La API se prueba con Vitest y Supertest, la web con Testing Library y MSW, y los recorridos completos con Playwright y axe, incluida la accesibilidad y el ancho de 360 px. Ninguna prueba llama a la NASA ni a un proveedor de IA.
 
-**Costo:** las pruebas de la API usan repositorios en memoria, para correr sin base de datos; el SQL y las restricciones se comprobaron a mano y con las pruebas de extremo a extremo. No hay integración continua.
+**Costo:** las pruebas de la API usan repositorios en memoria, para correr sin base de datos; el SQL y las restricciones se comprobaron a mano y con las pruebas de extremo a extremo.
 
 ## Despliegue
 
@@ -175,10 +175,6 @@ Estado de la API publicada: https://challenge-orbita-mindshore.vercel.app/api/he
 - No hay verificación de correo ni recuperación de contraseña.
 
 ## Qué haría con más tiempo
-
-### Integración y entrega continuas
-
-Hoy las comprobaciones se corren a mano antes de publicar. Añadiría un flujo de GitHub Actions sobre la pull request de `dev` a `main` con lint, tipos, pruebas, build y las pruebas de extremo a extremo. Solo si todo pasa, los cambios llegan a `main`, y desde ahí Vercel y Render ya publican solos. Al ser un repositorio público, los ejecutores estándar de GitHub no tienen coste.
 
 ### Español e inglés
 
