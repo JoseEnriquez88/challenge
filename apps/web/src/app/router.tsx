@@ -1,8 +1,17 @@
 import { createBrowserRouter } from 'react-router';
 import { GuestOnly, RequireAuth } from '../features/auth';
-import { Spinner } from '../shared/ui/Spinner';
+import { PageSkeleton } from '../shared/ui/Skeleton';
 import { Layout } from './Layout';
 import { RouteError } from './RouteError';
+
+/** While the first screen downloads, its shape is already there. */
+function HydrateFallback() {
+  return (
+    <div className="page-shell py-8 sm:py-12">
+      <PageSkeleton />
+    </div>
+  );
+}
 
 export const router = createBrowserRouter([
   {
@@ -12,18 +21,18 @@ export const router = createBrowserRouter([
       Component: (await import('../pages/PublicExhibitionPage')).default,
     }),
     ErrorBoundary: RouteError,
-    HydrateFallback: Spinner,
+    HydrateFallback,
   },
   {
     // Outside the layout: the manual has its own navigation.
     path: 'manual/:chapter?',
     lazy: async () => ({ Component: (await import('../pages/ManualPage')).default }),
     ErrorBoundary: RouteError,
-    HydrateFallback: Spinner,
+    HydrateFallback,
   },
   {
     Component: Layout,
-    HydrateFallback: Spinner,
+    HydrateFallback,
     children: [
       {
         ErrorBoundary: RouteError,
@@ -31,6 +40,8 @@ export const router = createBrowserRouter([
           // Each page downloads only its own code.
           {
             index: true,
+            // The home goes edge to edge: its scenes lay out their own sides.
+            handle: { bleed: true },
             lazy: async () => ({ Component: (await import('../pages/HomePage')).default }),
           },
           {

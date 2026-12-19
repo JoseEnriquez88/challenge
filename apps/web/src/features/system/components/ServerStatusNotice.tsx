@@ -11,8 +11,9 @@ export function ServerStatusNotice() {
   return (
     <div role="status">
       {status === 'waking' && (
-        <p className="rounded-card border-line bg-surface border p-4">
+        <p className="rounded-card border-o-accent/50 bg-o-surface flex flex-col gap-3 border p-4">
           El servidor está iniciando. Puede tardar cerca de un minuto.
+          <span aria-hidden="true" className="o-progress block" />
         </p>
       )}
     </div>

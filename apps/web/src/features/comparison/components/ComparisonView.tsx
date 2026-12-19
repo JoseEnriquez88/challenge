@@ -1,7 +1,7 @@
 import { readApiProblem } from '../../../shared/api/apiProblem';
 import type { AiPanelSession } from '../../../shared/ui/AiPanel';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
-import { Skeleton } from '../../../shared/ui/Skeleton';
+import { LoadingStatus, Skeleton } from '../../../shared/ui/Skeleton';
 import { useGetComparedImagesQuery } from '../api';
 import { AnalysisPanel } from './AnalysisPanel';
 import { ImageSlider } from './ImageSlider';
@@ -17,17 +17,22 @@ export function ComparisonView({ ids, ...session }: AiPanelSession & { ids: stri
       isError={isError}
       errorMessage={error ? readApiProblem(error).message : undefined}
       onRetry={() => void refetch()}
-      loading={<Skeleton className="h-96 w-full" />}
+      loading={
+        <LoadingStatus className="grid gap-4 md:grid-cols-2">
+          <Skeleton className="aspect-square w-full" />
+          <Skeleton className="aspect-square w-full" />
+        </LoadingStatus>
+      }
     >
       {({ items }) => {
         const [first, second] = items;
 
         return (
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-8">
             <SideBySide images={items} />
             {items.length === 2 && first && second && (
-              <section aria-labelledby="slider-title" className="flex flex-col gap-2">
-                <h2 id="slider-title" className="text-lg font-bold">
+              <section aria-labelledby="slider-title" className="flex flex-col gap-3">
+                <h2 id="slider-title" className="font-display text-xl font-semibold tracking-tight">
                   Superponer
                 </h2>
                 <ImageSlider

@@ -36,7 +36,11 @@ export function FilterExplorer({ renderActions }: FilterExplorerProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <Button variant="secondary" className="md:hidden" onClick={() => setFiltersOpen(true)}>
+      <Button
+        variant="secondary"
+        className="self-start md:hidden"
+        onClick={() => setFiltersOpen(true)}
+      >
         Filtros
       </Button>
       <Dialog open={filtersOpen} onClose={() => setFiltersOpen(false)}>
@@ -47,8 +51,11 @@ export function FilterExplorer({ renderActions }: FilterExplorerProps) {
         </Dialog.Actions>
       </Dialog>
 
-      <div className="grid gap-6 md:grid-cols-[16rem_1fr]">
-        <aside className="hidden md:block">{filters}</aside>
+      <div className="grid gap-6 md:grid-cols-[15rem_1fr] lg:gap-10 xl:grid-cols-[17rem_1fr]">
+        {/* Stays at hand while the results go by. */}
+        <aside className="rounded-panel border-o-line bg-o-surface/60 hidden self-start border p-5 md:sticky md:top-24 md:block md:max-h-[calc(100dvh-7rem)] md:overflow-y-auto">
+          {filters}
+        </aside>
 
         <section aria-label="Resultados" className="flex min-w-0 flex-col gap-4">
           <ActiveFilters
@@ -85,7 +92,7 @@ export function FilterExplorer({ renderActions }: FilterExplorerProps) {
               )}
             </AsyncContent>
           ) : (
-            <p role="alert" className="text-danger">
+            <p role="alert" className="text-o-danger">
               Revisa los filtros: {Object.values(search.errors).join('. ')}
             </p>
           )}
@@ -103,11 +110,11 @@ function countPages({ total, pageSize }: ImageSearchResponse, isLibrary: boolean
 function Summary({ data }: { data: ImageSearchResponse }) {
   return (
     <>
-      <p role="status" className="text-muted text-sm">
+      <p role="status" className="text-o-muted text-sm">
         {data.total.toLocaleString('es-ES')} resultados
       </p>
       {data.stale && (
-        <p className="rounded-card border-line bg-surface border p-3 text-sm">
+        <p className="rounded-card border-o-flare/50 bg-o-surface border p-4 text-sm">
           NASA no responde. Estos son resultados guardados de una búsqueda anterior.
         </p>
       )}

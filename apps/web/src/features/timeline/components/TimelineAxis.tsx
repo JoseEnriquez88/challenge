@@ -32,22 +32,26 @@ export function TimelineAxis({
         return (
           <Fragment key={group.period ?? ''}>
             {gap && (
-              <li className="text-muted border-line shrink-0 border-l-2 border-dashed pl-4 text-sm md:w-24 md:border-t-2 md:border-l-0 md:pt-3 md:pl-0">
+              <li className="text-o-muted border-o-line shrink-0 border-l-2 border-dashed pl-4 text-sm md:w-24 md:border-t-2 md:border-l-0 md:pt-3 md:pl-0">
                 {gap}
               </li>
             )}
             <li
               data-period={group.period ?? ''}
-              className={`motion-safe:animate-appear flex shrink-0 flex-col gap-3 border-l-2 pl-4 transition-colors md:border-t-2 md:border-l-0 md:pt-3 md:pl-0 ${active ? 'border-accent' : 'border-line'}`}
+              className={`motion-safe:animate-appear flex shrink-0 flex-col gap-3 border-l-2 pl-4 transition-colors md:border-t-2 md:border-l-0 md:pt-3 md:pl-0 ${active ? 'border-o-accent' : 'border-o-line'}`}
               onFocus={() => onFocusPeriod(group.period)}
             >
-              <h2 className={`font-semibold ${active ? 'text-accent' : ''}`}>{label}</h2>
+              <h2
+                className={`font-display font-semibold tracking-tight ${active ? 'text-o-accent-strong' : ''}`}
+              >
+                {label}
+              </h2>
               <ul aria-label={label} className="flex flex-col gap-3 md:flex-row">
                 {group.items.map((image) => (
                   <li
                     key={image.id}
                     data-timeline-item
-                    className="rounded-card border-line bg-surface flex flex-col overflow-hidden border md:w-48"
+                    className="group rounded-card border-o-line bg-o-surface hover:border-o-field flex flex-col overflow-hidden border transition-colors md:w-48"
                   >
                     <TimelineImage image={image} />
                     {renderActions && (
@@ -79,11 +83,11 @@ function TimelineImage({ image }: { image: NasaImage }) {
         src={image.thumbUrl}
         alt=""
         loading="lazy"
-        className="aspect-square w-full object-cover"
+        className="ease-orbit aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <span className="flex flex-col gap-1 p-3">
         <span className="line-clamp-2 text-sm font-medium">{image.title}</span>
-        <span className="text-muted text-xs">{date}</span>
+        <span className="text-o-muted text-xs">{date}</span>
       </span>
     </Link>
   );

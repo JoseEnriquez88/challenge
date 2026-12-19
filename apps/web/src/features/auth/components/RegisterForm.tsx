@@ -35,11 +35,11 @@ export function RegisterForm() {
         onBlur={() => form.validateField('password')}
       />
       {formError && (
-        <p role="alert" className="text-danger text-sm">
+        <p role="alert" className="text-o-danger text-sm">
           {formError}
         </p>
       )}
-      <Button type="submit" disabled={isLoading}>
+      <Button type="submit" size="lg" busy={isLoading}>
         {isLoading ? 'Creando cuenta…' : 'Crear cuenta'}
       </Button>
     </form>

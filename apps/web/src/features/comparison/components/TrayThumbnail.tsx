@@ -33,7 +33,7 @@ export function TrayThumbnail({ id, place, onRemove }: TrayThumbnailProps) {
       {/* Outside the content, so an image that fails to load can still be removed. */}
       <button
         type="button"
-        className="bg-canvas border-line absolute -top-2 -right-2 size-7 rounded-full border"
+        className="bg-o-canvas border-o-field hover:border-o-danger hover:text-o-danger absolute -top-2 -right-2 size-7 rounded-full border"
         aria-label={`Quitar ${currentData?.title ?? `la imagen ${place}`} de la comparación`}
         onClick={onRemove}
       >

@@ -51,12 +51,12 @@ export function ExhibitionForm({
         {items.map(({ image, text }, index) => (
           <li
             key={image.id}
-            className="rounded-card border-line bg-surface flex flex-col gap-3 border p-3 sm:flex-row"
+            className="rounded-panel border-o-line bg-o-surface flex flex-col gap-4 border p-4 sm:flex-row"
           >
             <SafeImage
               src={image.thumbUrl}
               alt=""
-              className="aspect-square w-24 shrink-0 object-cover"
+              className="rounded-card aspect-square w-24 shrink-0 object-cover sm:w-32"
             />
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <Textarea

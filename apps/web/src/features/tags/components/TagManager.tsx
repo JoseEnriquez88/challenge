@@ -8,6 +8,7 @@ import { Button } from '../../../shared/ui/Button';
 import { Dialog } from '../../../shared/ui/Dialog';
 import { EmptyState } from '../../../shared/ui/EmptyState';
 import { Input } from '../../../shared/ui/Input';
+import { ListSkeleton } from '../../../shared/ui/Skeleton';
 import { useToast } from '../../../shared/ui/Toast';
 import { useDeleteTagMutation, useGetTagsQuery, useRenameTagMutation } from '../api';
 
@@ -23,6 +24,7 @@ export function TagManager() {
         isError={isError}
         errorMessage={error ? readApiProblem(error).message : undefined}
         onRetry={() => void refetch()}
+        loading={<ListSkeleton rows={5} />}
         isEmpty={(list) => list.items.length === 0}
         empty={
           <EmptyState
@@ -32,14 +34,17 @@ export function TagManager() {
         }
       >
         {(list) => (
-          <ul className="flex flex-col gap-2">
+          <ul className="grid gap-3 lg:grid-cols-2">
             {list.items.map((tag) => (
               <li
                 key={tag.id}
-                className="rounded-card border-line bg-surface flex flex-wrap items-center gap-3 border p-3"
+                className="rounded-card border-o-line bg-o-surface hover:border-o-field flex flex-wrap items-center gap-3 border p-4 transition-colors"
               >
-                <span className="min-w-0 flex-1 break-all">{tag.name}</span>
-                <span className="text-muted text-sm">{imagesLabel(tag.count)}</span>
+                <span aria-hidden="true" className="text-o-accent font-semibold">
+                  #
+                </span>
+                <span className="min-w-0 flex-1 font-semibold break-all">{tag.name}</span>
+                <span className="text-o-muted text-sm">{imagesLabel(tag.count)}</span>
                 <Button
                   variant="secondary"
                   aria-label={`Renombrar ${tag.name}`}
@@ -49,6 +54,7 @@ export function TagManager() {
                 </Button>
                 <Button
                   variant="secondary"
+                  className="hover:border-o-danger hover:bg-o-danger hover:text-o-void"
                   aria-label={`Eliminar ${tag.name}`}
                   onClick={() => setDeleting(tag)}
                 >
@@ -93,7 +99,7 @@ function RenameForm({ tag, onDone }: { tag: Tag; onDone: () => void }) {
   const problem = error ? readApiProblem(error) : undefined;
 
   return (
-    <form onSubmit={submit} noValidate className="text-ink flex flex-col gap-3">
+    <form onSubmit={submit} noValidate className="text-o-ink flex flex-col gap-4">
       <Input
         label="Nombre"
         maxLength={TAG_MAX_LENGTH}
@@ -103,18 +109,18 @@ function RenameForm({ tag, onDone }: { tag: Tag; onDone: () => void }) {
       />
       {/* A problem with the name already shows under the field. */}
       {problem && !problem.fields.name && (
-        <p role="alert" className="text-danger text-sm">
+        <p role="alert" className="text-o-danger text-sm">
           {problem.message}
         </p>
       )}
-      <div className="flex flex-wrap justify-end gap-3">
+      <Dialog.Actions className="mt-2">
         <Button variant="secondary" onClick={onDone}>
           Cancelar
         </Button>
-        <Button type="submit" disabled={isLoading}>
+        <Button type="submit" busy={isLoading}>
           {isLoading ? 'Guardando…' : 'Guardar'}
         </Button>
-      </div>
+      </Dialog.Actions>
     </form>
   );
 }
@@ -145,7 +151,7 @@ function DeleteTagDialog({ tag, onClose }: { tag: Tag | null; onClose: () => voi
             <Button variant="secondary" onClick={onClose}>
               Cancelar
             </Button>
-            <Button onClick={() => void confirm(tag.id)} disabled={isLoading}>
+            <Button variant="danger" onClick={() => void confirm(tag.id)} busy={isLoading}>
               {isLoading ? 'Eliminando…' : 'Eliminar'}
             </Button>
           </Dialog.Actions>

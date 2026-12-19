@@ -34,23 +34,23 @@ export function TagSuggestions({
   }
 
   if (suggestions.length === 0) {
-    return <p className="text-muted text-sm">No quedan sugerencias.</p>;
+    return <p className="text-o-muted text-sm">No quedan sugerencias.</p>;
   }
 
   return (
-    <div className="flex flex-col items-start gap-2">
-      <p className="text-muted text-sm">
+    <div className="flex flex-col items-start gap-3">
+      <p className="text-o-muted text-sm">
         Sugeridos por IA, todavía sin guardar. Pueden estar equivocados.
       </p>
       <ul className="flex flex-wrap gap-2">
         {suggestions.map((name) => (
           <li
             key={name}
-            className="rounded-card border-accent flex items-center border border-dashed"
+            className="border-o-nebula flex items-center rounded-full border border-dashed"
           >
             <button
               type="button"
-              className="text-accent min-h-11 px-3 break-all"
+              className="text-o-ink hover:text-o-accent-strong min-h-11 rounded-full pl-4 pr-2 break-all"
               aria-label={`Aceptar ${name}`}
               onClick={() => onAccept([name])}
             >
@@ -58,7 +58,7 @@ export function TagSuggestions({
             </button>
             <button
               type="button"
-              className="text-muted hover:text-ink min-h-11 min-w-11"
+              className="text-o-muted hover:text-o-ink min-h-11 min-w-11 rounded-full"
               aria-label={`Descartar ${name}`}
               onClick={() => onDismiss(name)}
             >

@@ -15,20 +15,23 @@ export function TagFilter({ selected, onToggle, onClear }: TagFilterProps) {
 
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="text-muted mb-2 text-sm">Filtrar por tags</legend>
+      <legend className="text-o-muted mb-2 text-sm font-medium">Filtrar por tags</legend>
       <div className="flex flex-wrap gap-2">
         {tags.map((tag) => (
           <Button
             key={tag.id}
-            variant={selected.includes(tag.id) ? 'primary' : 'secondary'}
+            variant="secondary"
+            // A check besides the colour, so the choice does not depend on colour alone.
+            className="aria-pressed:border-o-accent aria-pressed:bg-o-accent aria-pressed:text-o-void"
             aria-pressed={selected.includes(tag.id)}
             onClick={() => onToggle(tag.id)}
           >
+            {selected.includes(tag.id) && <span aria-hidden="true">✓</span>}
             {tag.name}
           </Button>
         ))}
         {selected.length > 0 && (
-          <Button variant="secondary" onClick={onClear}>
+          <Button variant="tertiary" onClick={onClear}>
             Limpiar filtro
           </Button>
         )}

@@ -15,7 +15,7 @@ export function EnrichmentContent({ enrichment }: { enrichment: ImageEnrichment 
       </ul>
       <h3 className="font-semibold">Contexto histórico</h3>
       <p>{historicalContext}</p>
-      {caveat && <p className="text-muted text-sm">Para tener en cuenta: {caveat}</p>}
+      {caveat && <p className="text-o-muted text-sm">Para tener en cuenta: {caveat}</p>}
     </div>
   );
 }

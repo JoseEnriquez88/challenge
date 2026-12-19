@@ -48,7 +48,7 @@ export function DeleteCollectionDialog({
         <Button variant="secondary" onClick={onClose}>
           Cancelar
         </Button>
-        <Button onClick={confirm} disabled={isLoading}>
+        <Button variant="danger" onClick={confirm} busy={isLoading}>
           {isLoading ? 'Eliminando…' : 'Eliminar'}
         </Button>
       </Dialog.Actions>
