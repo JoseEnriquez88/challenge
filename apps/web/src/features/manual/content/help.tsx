@@ -32,7 +32,7 @@ export const troubleshooting: ManualChapter = {
             ],
             [
               'Has llegado al límite de generaciones con IA',
-              'Cada persona puede pedir 10 por minuto y 50 por día.',
+              'El máximo es de 10 por minuto y 50 por día. Con sesión es personal; sin sesión, lo comparten quienes usan la misma conexión a internet.',
             ],
             ['El botón «Comparar» está desactivado', 'Ya hay 4 imágenes elegidas. Quita una.'],
             ['No se puede publicar una exhibición', 'La colección necesita de 3 a 12 imágenes.'],

@@ -5,7 +5,8 @@ export const collections: ManualChapter = {
   slug: 'colecciones',
   title: 'Colecciones',
   group: 'Organizar',
-  summary: 'Cómo guardar imágenes y cómo crear, editar, ordenar y eliminar colecciones.',
+  summary:
+    'Cómo guardar imágenes y cómo crear, editar, ordenar y eliminar colecciones. Necesitas una cuenta.',
   sections: [
     {
       id: 'guardar',
@@ -22,6 +23,10 @@ export const collections: ManualChapter = {
           />
           <P>
             El botón pasa a decir «Guardada». Para sacarla de una colección, ábrelo y desmárcala.
+          </P>
+          <P>
+            Sin sesión, «Guardar» te lleva a iniciarla o a crear una cuenta, y después vuelves a la
+            página donde estabas.
           </P>
         </>
       ),
