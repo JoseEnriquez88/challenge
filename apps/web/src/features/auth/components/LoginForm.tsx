@@ -1,5 +1,6 @@
 import { Button } from '../../../shared/ui/Button';
 import { Input } from '../../../shared/ui/Input';
+import { PasswordInput } from '../../../shared/ui/PasswordInput';
 import { useLoginForm } from '../hooks/useLoginForm';
 
 export function LoginForm() {
@@ -9,6 +10,7 @@ export function LoginForm() {
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <Input
         label="Correo electrónico"
+        autoFocus
         type="email"
         autoComplete="email"
         value={form.values.email}
@@ -16,9 +18,8 @@ export function LoginForm() {
         onChange={(event) => form.setField('email', event.target.value)}
         onBlur={() => form.validateField('email')}
       />
-      <Input
+      <PasswordInput
         label="Contraseña"
-        type="password"
         autoComplete="current-password"
         value={form.values.password}
         error={form.errors.password}

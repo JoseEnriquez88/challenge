@@ -45,6 +45,23 @@ describe('LoginForm', () => {
     expect(requests).toBe(0);
   });
 
+  it('starts on the email field', () => {
+    renderForm();
+
+    expect(screen.getByLabelText('Correo electrónico')).toHaveFocus();
+  });
+
+  it('shows and hides the password', async () => {
+    renderForm();
+    const password = screen.getByLabelText('Contraseña');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Mostrar contraseña' }));
+    expect(password).toHaveAttribute('type', 'text');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ocultar contraseña' }));
+    expect(password).toHaveAttribute('type', 'password');
+  });
+
   it('shows the server message when the credentials are wrong', async () => {
     server.use(
       http.post('*/api/auth/login', () =>
